@@ -35,7 +35,6 @@ scripts/
 - **Always import a component by its folder, never by reaching into `index`** — `import Main from '../main'`, never `.../main/index`.
 - Non-component helpers (e.g. `src/hooks/use-language.js`) live outside `components/` and don't need the folder+`index.jsx` treatment — plain kebab-case files are fine.
 - Enforced automatically by ESLint's `unicorn/filename-case` rule for the naming half of this; the folder+`index.jsx`+import-by-folder structure is not machine-checked, just convention.
-- Non-component helpers live outside `components/` as plain kebab-case files.
 
 ## Package identity
 

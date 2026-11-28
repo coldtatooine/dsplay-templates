@@ -55,6 +55,7 @@ The 33 templates (each has its own README with its variables and screen formats)
 | [`rss`](templates/rss/) | RSS Template |
 | [`simple-calendar`](templates/simple-calendar/) | Simple Calendar Template |
 | [`skitter-slider`](templates/skitter-slider/) | Skitter Slider |
+| [`starter-clock`](templates/starter-clock/) | Starter Clock (onboarding: the first screen of a new account) |
 | [`tide-sheet`](templates/tide-sheet/) | Tide Sheet Template |
 | [`twitter-basic`](templates/twitter-basic/) | Twitter Basic Template |
 | [`voice-ai`](templates/voice-ai/) | Voice AI Template |
