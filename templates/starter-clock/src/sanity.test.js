@@ -23,6 +23,10 @@ describe('legacy WebView invariants', () => {
     expect(read('vite.config.js')).toMatch(/minify:\s*'terser'/);
   });
 
+  it('keeps the CSS target at Chrome 30, so the -webkit- entrance prefixes survive minification', () => {
+    expect(read('vite.config.js')).toMatch(/cssTarget:\s*'chrome30'/);
+  });
+
   it('does not depend directly on @dsplay/template-utils', () => {
     expect({ ...pkg.dependencies, ...pkg.devDependencies }).not.toHaveProperty('@dsplay/template-utils');
   });

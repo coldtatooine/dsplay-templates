@@ -55,6 +55,9 @@ export default defineConfig({
     outDir: 'build',
     // oxc's minifier ignores the legacy chunk's target and reintroduces ?./?? after Babel expands them; terser doesn't.
     minify: 'terser',
+    // the CSS minifier drops the vendor prefixes the default (modern) target does not need; the oldest players' WebView (Chrome 30)
+    // needs the -webkit-animation / @-webkit-keyframes of the entrance
+    cssTarget: 'chrome30',
   },
   server: {
     port: 3000,
