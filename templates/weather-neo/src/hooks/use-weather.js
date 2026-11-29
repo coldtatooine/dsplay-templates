@@ -36,7 +36,8 @@ export default function useWeather(now) {
       }));
     return {
       ok: true,
-      city: String(weather.city || ''),
+      // the city with its country, as the current template writes it ("Torres Vedras - PT")
+      city: [weather.city, weather.country].filter(Boolean).map(String).join(' - '),
       unit: unitOf(weather.unit),
       temp: Number(current.temp),
       min: isNumber(current.min) ? Number(current.min) : null,

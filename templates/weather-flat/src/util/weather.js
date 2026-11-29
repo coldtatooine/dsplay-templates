@@ -162,7 +162,8 @@ export function readWeather(media, now) {
     .filter((day) => day && number(day.max) !== null && number(day.min) !== null);
   return {
     ok: true,
-    city: plainText(weather.city),
+    // the city with its country, as the current template writes it ("Torres Vedras - PT")
+    city: plainText([weather.city, weather.country].filter(Boolean).join(' - ')),
     unit: unitOf(weather.unit),
     current,
     forecast,

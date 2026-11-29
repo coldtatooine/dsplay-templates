@@ -41,7 +41,7 @@ export const SIZES = {
   },
   strip: {
     now: {
-      city: 4.4, icon: 20, temp: 18, minmax: 4.2, desc: 3.6,
+      city: 4.4, icon: 17, temp: 13.5, minmax: 4.2, desc: 3.6,
     },
     pill: {
       day: 3.8, date: 2.6, icon: 8, max: 4.6, min: 3.8,

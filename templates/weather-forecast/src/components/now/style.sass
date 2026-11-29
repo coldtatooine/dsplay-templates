@@ -26,7 +26,7 @@
     margin-top: 1.4rem
     font-size: 4.2rem
     text-transform: capitalize
-  // the icon on the left, the temperature with min and max on the right: together they take the whole width and the room between the header and the cards
+  // the icon and the temperature with min and max, side by side and together, centered in the room between the header and the cards
   .hero
     -webkit-flex: 1 1 auto
     flex: 1 1 auto
@@ -35,8 +35,8 @@
     display: flex
     -webkit-align-items: center
     align-items: center
-    -webkit-justify-content: space-between
-    justify-content: space-between
+    -webkit-justify-content: center
+    justify-content: center
   .reading
     display: -webkit-flex
     display: flex
@@ -44,6 +44,7 @@
     flex-direction: column
     -webkit-align-items: flex-end
     align-items: flex-end
+    margin-left: 5rem
   .temp
     font-size: 30rem
     line-height: 1
