@@ -7,11 +7,10 @@ var dsplay_config = {
   appVersion: 99,
 };
 
-var dsplay_template = {
-  // temperature unit shown in the template: 'celsius' or 'fahrenheit'
-  // (media values are always in celsius; the template converts when needed)
-  unit: 'celsius',
-};
+var dsplay_template = {};
+
+// The unit is chosen in the media (not a template variable): ?unit=F in the address tries Fahrenheit.
+var unitFromAddress = /[?&]unit=f/i.test(window.location.search) ? 'F' : 'C';
 
 var dsplay_media = {
   duration: 30000,
@@ -23,6 +22,8 @@ var dsplay_media = {
       //Weather media parameters
       lang: "pt",
       weather: {
+        // what the service sends for the media's unit; the values below stay Celsius, the template converts
+        display: { unit: unitFromAddress },
         city: "Auerbach in der Oberpfalz",
         country: "DS",
         current: {

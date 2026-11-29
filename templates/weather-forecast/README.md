@@ -20,9 +20,10 @@ A [React](https://reactjs.org/) [HTML-based template](https://developers.dsplay.
 
 ## Template variables
 
+**Temperature unit:** not a template variable. It is chosen in the Weather media and the service sends it in `weather.display.unit` (`C` or `F`). The `current` and `forecast` values stay in Celsius; `src/hooks/use-temperature.js` converts for `F`, and the main temperature shows the unit letter (`23ºC`, `73ºF`). Without `weather.display` it is Celsius.
+
 | Key    | Type   | Default   | Description                                                        |
 |--------|--------|-----------|----------------------------------------------------------------------|
-| `unit` | string | `celsius` | Temperature unit to display: `celsius` or `fahrenheit`. Media values from the weather service are always in Celsius; `src/hooks/use-temperature.js` converts when `unit` is `fahrenheit`. |
 
 > Remember to also register these as Template Vars (same name and type) when configuring this template in the DSPLAY CMS.
 

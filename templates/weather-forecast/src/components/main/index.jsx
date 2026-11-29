@@ -4,7 +4,7 @@ import moment from 'moment';
 import { useMedia, useConfig, FitText } from '@dsplay/react-template-utils';
 import Icon from '../icon';
 import { useBackground } from '../../hooks/use-background';
-import { useTemperature } from '../../hooks/use-temperature';
+import { useTemperature, useTemperatureUnit } from '../../hooks/use-temperature';
 import ForecastItem from '../forecast-item';
 import './style.sass';
 
@@ -39,11 +39,12 @@ function Main() {
     },
   } = useMedia();
 
+  const unit = useTemperatureUnit();
   const temperature = useTemperature(temp);
   const minTemperature = useTemperature(min);
   const maxTemperature = useTemperature(max);
 
-  const tempText = useMemo(() => `${Math.round(temperature)}º`, [temperature]);
+  const tempText = useMemo(() => `${Math.round(temperature)}º${unit}`, [temperature, unit]);
   const minText = useMemo(() => `${Math.round(minTemperature)}º`, [minTemperature]);
   const maxText = useMemo(() => `${Math.round(maxTemperature)}º`, [maxTemperature]);
 
