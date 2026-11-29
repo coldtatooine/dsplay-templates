@@ -32,25 +32,16 @@
     font-size: 3.8rem
     margin-left: 3rem
     opacity: 0.9
+  // the details take the room that is left, on one line: what does not fit ends in an ellipsis
   .details-line
-    -webkit-flex: 1 1 0
-    flex: 1 1 0
+    -webkit-flex: 1 1 0px
+    flex: 1 1 0px
     min-width: 0
-    display: -webkit-flex
-    display: flex
-    -webkit-flex-wrap: wrap
-    flex-wrap: wrap
-    -webkit-align-content: flex-start
-    align-content: flex-start
-    line-height: 1.5
-    height: 1.5em
     overflow: hidden
+    text-overflow: ellipsis
     font-size: 3.8rem
     margin-left: 4rem
     opacity: 0.95
-  .detail
-    margin-right: 4.5rem
-
   // maximum and minimum with a small triangle each (up = warm, down = cool): plain CSS, no glyph from a font
   .tri
     display: inline-block

@@ -6,7 +6,7 @@ import './style.sass';
 
 /**
  * Horizontal bar (12 rem tall: 1920x56, 1920x81, 1920x120, 1920x240): the icon, the temperature with its unit, the city, min and max, the
- * details in one line (an item that does not fit goes away whole). Today only, no forecast days.
+ * details in one line (what does not fit ends in an ellipsis). Today only, no forecast days.
  */
 function BarH() {
   const { t } = useTranslation();
@@ -27,7 +27,7 @@ function BarH() {
       <div className="temp">{`${weather.temp}°${weather.unit}`}</div>
       <div className="city">{weather.city}</div>
       {weather.min !== null && weather.max !== null && <div className="minmax"><span className="hi"><i className="tri up" />{`${weather.max}°`}</span><span className="lo"><i className="tri down" />{`${weather.min}°`}</span></div>}
-      <div className="details-line">{details.map((d) => <span className="detail" key={d}>{d}</span>)}</div>
+      <div className="details-line">{details.join('   ·   ')}</div>
     </div>
   );
 }
