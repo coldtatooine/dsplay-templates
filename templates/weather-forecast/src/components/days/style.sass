@@ -1,0 +1,99 @@
+.days
+  -webkit-flex: 1 1 0
+  flex: 1 1 0
+  min-width: 0
+  min-height: 0
+  box-sizing: border-box
+  background: #efeff1
+  color: #555
+  display: -webkit-flex
+  display: flex
+  font-family: 'Roboto Regular', sans-serif
+
+  .day
+    -webkit-flex: 1 1 0
+    flex: 1 1 0
+    min-width: 0
+    min-height: 0
+    display: -webkit-flex
+    display: flex
+    -webkit-align-items: center
+    align-items: center
+    box-sizing: border-box
+  .dn
+    display: -webkit-flex
+    display: flex
+    -webkit-flex-direction: column
+    flex-direction: column
+    line-height: 1.15
+    b
+      font-weight: 400
+      font-size: 3.6rem
+    span
+      font-size: 2.4rem
+      opacity: 0.7
+  .mm
+    display: -webkit-flex
+    display: flex
+    font-size: 4rem
+  .mn
+    color: #3b8f8f
+    margin-right: 2.4rem
+  .mx
+    color: #c0605f
+
+.days.rows
+  -webkit-flex-direction: column
+  flex-direction: column
+  padding: 1.6rem 3.6rem
+  .day
+    border-bottom: 0.1rem solid #dcdce0
+    &:last-child
+      border-bottom: 0
+  .dn
+    -webkit-flex: 1 1 auto
+    flex: 1 1 auto
+  .weather-icon
+    margin: 0 3rem
+
+.days.cols
+  -webkit-flex: 0 0 auto
+  flex: 0 0 auto
+  padding: 1.6rem 2rem
+  .day
+    -webkit-flex-direction: column
+    flex-direction: column
+    -webkit-justify-content: center
+    justify-content: center
+    text-align: center
+    border-left: 0.1rem solid #dcdce0
+    &:first-child
+      border-left: 0
+  .dn
+    -webkit-align-items: center
+    align-items: center
+  .weather-icon
+    margin: 1rem 0
+  .mm
+    font-size: 3.6rem
+
+.format-portrait .days.rows
+  .dn b
+    font-size: 4rem
+  .dn span
+    font-size: 2.8rem
+  .mm
+    font-size: 4.6rem
+
+.format-square .days.cols
+  height: 30%
+
+.format-wide .days.cols
+  -webkit-flex: 1 1 0
+  flex: 1 1 0
+  .dn b
+    font-size: 3rem
+  .dn span
+    font-size: 2rem
+  .mm
+    font-size: 3.2rem

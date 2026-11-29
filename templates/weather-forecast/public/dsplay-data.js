@@ -1,84 +1,73 @@
-var dsplay_config = {
-  // config parameters
-  locale: 'pt_BR',
-  // Android SDK version
-  osVersion: 19,
-  // DSPLAY App version code
-  appVersion: 99,
-};
-
-var dsplay_template = {};
-
-// The unit is chosen in the media (not a template variable): ?unit=F in the address tries Fahrenheit.
-var unitFromAddress = /[?&]unit=f/i.test(window.location.search) ? 'F' : 'C';
-
-var dsplay_media = {
-  duration: 30000,
-
-  // for json service based media
-  result: {
-    "validity": "2020-12-13T18:22:55.238Z", "showOutdated": true, "data":
-    {
-      //Weather media parameters
-      lang: "pt",
-      weather: {
-        // what the service sends for the media's unit; the values below stay Celsius, the template converts
-        display: { unit: unitFromAddress },
-        city: "Auerbach in der Oberpfalz",
-        country: "DS",
-        current: {
-          code: 800,
-          description: "Thunderstorm with heavy drizzle",
-          icon: "t04",
-          humidity: 78,
-          wind: 4.58,
-          date: "2020-07-27",
-          value: 23.00,
-          temp: 23.00,
-          min: 12.00,
-          max: 27.00,
-          sunrise: "05:00",
-          sunset: "18:00"
-        },
-        forecast: [
-          {
-            code: 300,
-            description: "clear sky",
-            icon: "c01",
-            humidity: 56,
-            wind: 3.99,
-            date: "2020-04-09",
-            value: 29.21,
-            min: 29.21,
-            max: 33.21
-          },
-          {
-            code: 300,
-            description: "Few clouds",
-            icon: "c02",
-            humidity: 60,
-            wind: 5.77,
-            date: "2020-04-10",
-            value: 29.52,
-            min: 25.52,
-            max: 31.52
-          },
-          {
-            code: 800,
-            description: "Unknown Precipitation",
-            icon: "u00",
-            humidity: 63,
-            wind: 5.64,
-            date: "2020-04-11",
-            value: 28.11,
-            min: 23.11,
-            max: 28.11
-          }
-        ]
-      }
-
+// Mock data for local development. Scenarios by URL, e.g. http://localhost:5304/?code=500&night=1&unit=F&days=5&locale=en_US
+//   code=800|801|804|500|600|700|300|200|900   night=1   unit=C|F (the media's unit)   days=0..5   empty=1 (no media.result)   locale=pt_BR|en_US|es_ES...
+//   old=1: an older answer (no weather.display: Celsius, three days, UTC sun times)
+(function () {
+  var query = {};
+  window.location.search.replace(/^\?/, '').split('&').forEach(function (pair) {
+    if (pair) {
+      var kv = pair.split('=');
+      query[decodeURIComponent(kv[0])] = decodeURIComponent((kv[1] || '').replace(/\+/g, ' '));
     }
+  });
 
-  },
+  function pad(n) { return n < 10 ? '0' + n : String(n); }
+  function ymd(date) { return date.getFullYear() + '-' + pad(date.getMonth() + 1) + '-' + pad(date.getDate()); }
 
-};
+  // The unit is chosen in the media: the platform sends the values already in it, plus which unit it is (unit=C|F here).
+  var unit = String(query.unit || 'C').toUpperCase().charAt(0) === 'F' ? 'F' : 'C';
+  function inUnit(celsius) { return unit === 'F' ? Math.round(celsius * 9 / 5 + 32) : celsius; }
+
+  var code = Number(query.code || 801);
+  var night = query.night === '1';
+  var days = query.days === undefined ? 5 : Number(query.days);
+  var codes = [803, 500, 800, 600, 804];
+  var forecast = [];
+  for (var i = 0; i < days; i += 1) {
+    var d = new Date();
+    d.setDate(d.getDate() + i + 1);
+    forecast.push({ code: codes[i % codes.length], description: 'forecast', date: ymd(d), min: 12 + i, max: 27 + i * 2 - (i % 2) * 3 });
+  }
+  // the first answer ever sent had three days; `display` has up to five
+  var legacyForecast = forecast.slice(0, 3);
+
+  var sunrise = night ? '23:58' : '00:01';
+  var sunset = night ? '23:59' : '23:57';
+  var weather = {
+    city: query.city || 'Auerbach in der Oberpfalz',
+    country: 'DE',
+    timezone: 'Europe/Berlin',
+    current: {
+      code: code,
+      description: 'Few clouds',
+      icon: 'c02',
+      humidity: 78,
+      wind: 4.58,
+      date: ymd(new Date()),
+      value: 23,
+      temp: 23,
+      min: 12,
+      max: 27,
+      sunrise: sunrise,
+      sunset: sunset,
+    },
+    forecast: legacyForecast,
+  };
+  if (query.old !== '1') {
+    weather.display = {
+      unit: unit,
+      current: { temp: inUnit(23), min: inUnit(12), max: inUnit(27), sunrise: '06:18', sunset: '17:02' },
+      forecast: forecast.map(function (f) { return { code: f.code, date: f.date, min: inUnit(f.min), max: inUnit(f.max) }; }),
+    };
+  }
+
+  window.dsplay_config = { locale: query.locale || 'pt_BR', osVersion: 23, appVersion: 99 };
+  window.dsplay_media = {
+    duration: 30000,
+    result: query.empty === '1' ? undefined : {
+      validity: new Date(Date.now() + 3600000).toISOString(),
+      showOutdated: true,
+      data: { lang: 'pt', weather: weather },
+    },
+  };
+  window.dsplay_template = {};
+}());

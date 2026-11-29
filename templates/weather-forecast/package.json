@@ -1,7 +1,7 @@
 {
   "name": "dsplay-template-weather-forecast",
-  "version": "2.2.0",
-  "description": "DSPLAY Weather (current system template)",
+  "version": "3.0.0",
+  "description": "DSPLAY Weather (system template): gradient by weather, details and five days",
   "private": true,
   "type": "module",
   "engines": {
