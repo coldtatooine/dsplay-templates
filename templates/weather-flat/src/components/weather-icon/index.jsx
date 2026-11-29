@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { recolor } from '../../util/palette';
-import { animateSvg, iconsMove } from '../../util/icon-motion';
+import { animateSvg, iconsMove, withAir } from '../../util/icon-motion';
 import { useView } from '../../hooks/view-context';
 import './style.sass';
 
@@ -22,7 +22,7 @@ function WeatherIcon({ name, size, light }) {
   const moving = iconsMove(settings.animationEnabled);
   const markup = useMemo(() => {
     const svg = ICONS[name] || ICONS.clouds;
-    return recolor(moving ? animateSvg(name, svg) : svg, light);
+    return withAir(recolor(moving ? animateSvg(name, svg) : svg, light));
   }, [name, light, moving]);
   return (
     <span

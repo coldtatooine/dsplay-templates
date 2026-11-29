@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { recolor } from '../../util/palette';
-import { animateSvg, iconsMove } from '../../util/icon-motion';
+import { animateSvg, iconsMove, withAir } from '../../util/icon-motion';
 
 // the nine icons of the set, as text (our own bundled files, never user content)
 const FILES = import.meta.glob('../../assets/weather/*.svg', { query: '?raw', import: 'default', eager: true });
@@ -14,7 +14,7 @@ const ICONS = Object.keys(FILES).reduce((all, path) => ({ ...all, [path.replace(
 function WeatherIcon({ name, size, light }) {
   const markup = useMemo(() => {
     const svg = ICONS[name] || ICONS.clouds;
-    return recolor(iconsMove(true) ? animateSvg(name, svg) : svg, light);
+    return withAir(recolor(iconsMove(true) ? animateSvg(name, svg) : svg, light));
   }, [name, light]);
   return (
     <span

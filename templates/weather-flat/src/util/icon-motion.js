@@ -48,3 +48,8 @@ export function prefersReducedMotion() {
 
 /** Whether the icons move: the template's animation switch on and no request for less motion. */
 export const iconsMove = (animationEnabled) => Boolean(animationEnabled) && !prefersReducedMotion();
+
+/** The drawing has 4 units of air around it (viewBox -4 -4 72 72): the cloud that drifts and the rays that turn never touch the edge of the image and are never cut. */
+export function withAir(svg) {
+  return svg.replace('viewBox="0 0 64 64"', 'viewBox="-4 -4 72 72"');
+}

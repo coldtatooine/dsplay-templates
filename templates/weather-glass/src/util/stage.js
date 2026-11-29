@@ -1,5 +1,8 @@
 // The stage is the design screen of each format (spec, section 2), in rem. 1 rem = 10 px on the design screen.
 
+/** The height (rem) a strip is designed for: below it the strip scales by its height instead of its width. */
+const STRIP_H = 165;
+
 export const FORMATS = {
   landscape: { w: 192, h: 108 },
   portrait: { w: 108, h: 192 },
@@ -50,7 +53,10 @@ export function stageOf(width, height) {
     remPx = Math.min(height / ref.h, width / 192);
   } else if (format === 'bar-v') {
     remPx = height / ref.h;
-  } else if (format === 'bar-vt' || format === 'strip') {
+  } else if (format === 'strip') {
+    // 60 rem across, but a strip that is not very tall (ratio up to 0.5) scales by its height (165 rem), so its content always fits
+    remPx = Math.min(width / ref.w, height / STRIP_H);
+  } else if (format === 'bar-vt') {
     remPx = width / ref.w;
   } else {
     remPx = Math.min(width / ref.w, height / ref.h);

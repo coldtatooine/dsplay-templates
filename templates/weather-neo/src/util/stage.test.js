@@ -26,3 +26,12 @@ describe('bars at every reference size', () => {
     expect(setOf(600, 1000)).toBe('port');
   });
 });
+
+describe('a strip that is not very tall', () => {
+  it('scales by its height (165 rem) so its content fits, and is wider than 60 rem', () => {
+    const s = stageOf(650, 1400);
+    expect(s.h).toBeCloseTo(165, 5);
+    expect(s.w).toBeCloseTo(76.6, 1);
+    expect(stageOf(330, 1000).w).toBeCloseTo(60, 5);
+  });
+});

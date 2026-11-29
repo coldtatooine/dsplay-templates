@@ -45,8 +45,13 @@
 .days.rows
   -webkit-flex-direction: column
   flex-direction: column
+  -webkit-justify-content: center
+  justify-content: center
   padding: 1.6rem 3.6rem
+  // a day is at most 21 rem tall: with five days the column is full, with fewer they stay together in the middle
   .day
+    -webkit-flex: 0 1 21rem
+    flex: 0 1 21rem
     border-bottom: 0.1rem solid #dcdce0
     &:last-child
       border-bottom: 0

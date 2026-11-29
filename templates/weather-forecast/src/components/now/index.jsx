@@ -6,7 +6,7 @@ import Details from '../details';
 import './style.sass';
 
 const ICON = {
-  landscape: 44, portrait: 34, square: 30, wide: 26, strip: 26,
+  landscape: 36, portrait: 30, square: 26, wide: 24, strip: 24,
 };
 
 /** The current conditions on the gradient of the weather: today, the city, the condition, the icon with the temperature and its unit, min and max, and the details. */

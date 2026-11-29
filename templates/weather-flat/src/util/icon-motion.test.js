@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 const FILES = import.meta.glob('../assets/weather/*.svg', { query: '?raw', import: 'default', eager: true });
 const ICONS = Object.keys(FILES).reduce((all, path) => ({ ...all, [path.replace(/^.*\//, '').replace(/\.svg$/, '')]: FILES[path] }), {});
-import { animateSvg } from './icon-motion';
+import { animateSvg, withAir } from './icon-motion';
 
 const NAMES = ['clear-day', 'clear-night', 'clouds', 'few-clouds-day', 'few-clouds-night', 'mist', 'rain', 'snow', 'thunder'];
 
@@ -26,5 +26,15 @@ describe('animateSvg', () => {
 
   it('an unknown icon is left as it is', () => {
     expect(animateSvg('nothing', '<svg/>')).toBe('<svg/>');
+  });
+});
+
+describe('withAir', () => {
+  it('gives the drawing air so a drifting cloud or a turning ray is never cut by the image edge', () => {
+    NAMES.forEach((name) => {
+      const padded = withAir(animateSvg(name, ICONS[name]));
+      expect(padded).toContain('viewBox="-4 -4 72 72"');
+      expect(padded).not.toContain('viewBox="0 0 64 64"');
+    });
   });
 });
