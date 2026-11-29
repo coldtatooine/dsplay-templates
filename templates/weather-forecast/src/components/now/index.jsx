@@ -6,7 +6,7 @@ import Details from '../details';
 import './style.sass';
 
 const ICON = {
-  landscape: 32, portrait: 30, square: 26, wide: 22, strip: 24,
+  landscape: 44, portrait: 34, square: 30, wide: 26, strip: 26,
 };
 
 /** The current conditions on the gradient of the weather: today, the city, the condition, the icon with the temperature and its unit, min and max, and the details. */
@@ -22,25 +22,25 @@ function Now() {
       </div>
       <div className="desc">{weather.description}</div>
       <div className="hero">
-        <div className="big">
-          <WeatherIcon name={iconOf(weather.code, weather.day)} size={ICON[format] || 22} />
+        <WeatherIcon name={iconOf(weather.code, weather.day)} size={ICON[format] || 24} />
+        <div className="reading">
           <div className="temp">
             {weather.temp}
             <small>{`°${weather.unit}`}</small>
           </div>
+          {weather.min !== null && weather.max !== null && (
+            <div className="minmax">
+              <span>
+                <i>{t('Min')}</i>
+                {` ${weather.min}°`}
+              </span>
+              <span>
+                <i>{t('Max')}</i>
+                {` ${weather.max}°`}
+              </span>
+            </div>
+          )}
         </div>
-        {weather.min !== null && weather.max !== null && (
-          <div className="minmax">
-            <span>
-              <i>{t('Min')}</i>
-              {` ${weather.min}°`}
-            </span>
-            <span>
-              <i>{t('Max')}</i>
-              {` ${weather.max}°`}
-            </span>
-          </div>
-        )}
       </div>
       <Details />
     </div>
