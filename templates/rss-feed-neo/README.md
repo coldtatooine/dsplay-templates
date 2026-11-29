@@ -31,16 +31,16 @@ Shows three news of an RSS feed at once, with different weight: the lead (large 
 | `show_category` | boolean | `true` | Category chip/label (hidden when it is the feed name or the same in every item). |
 | `show_description` | boolean | `true` | Descriptions. |
 | `show_qr_code` | boolean | `true` | QR code of the lead (not in the square). |
-| `logo` | image | empty | **Company logo** (legacy `sponsor_logo`), tile of the footer. Upload wins over `logo_url`; with neither, the standard DSPLAY logo (bundled, shows offline) on white. |
-| `logo_url` | text | empty | Company logo by public `http(s)` link (8 s; a bad link falls back to the DSPLAY logo). Uploads work offline; links do not. |
+| `logo` | image | empty | **Company logo** (legacy `sponsor_logo`), tile of the footer. Upload wins over `logo_url`; with neither (or if both fail) no tile is drawn: there is no default logo. |
+| `logo_url` | text | empty | Company logo by public `http(s)` link (8 s; a bad link means no logo). Uploads work offline; links do not. |
 | `show_logo` | boolean | `true` | Show the company logo tile. |
-| `rss_logo`, `rss_logo_url` | image, text | empty | Logo of the feed: a small circle before the lead's category. No default: without it the circle is not drawn. |
+| `rss_logo`, `rss_logo_url` | image, text | empty | Logo of the feed: a small circle before the lead's category. Upload wins over the link; without them the channel's own logo is used (the feed declares it), and if the channel has none, a default RSS icon bundled with the template. |
 | `photo_fit` | `auto` \| `cover` \| `contain` | `auto` | Photo framing: Automatic / Fill / Whole photo over a blurred background (use it for feeds that publish collages). |
 | `theme` | `light` \| `dark` \| `custom` | empty = `light` (or `custom` when a color below is set) | Color preset. |
 | `color_primary` | color | empty | Accent (chip, marker). Legacy: `title_bg_color`. |
 | `color_text` | color | empty | Text color (replaced by black/white below 4.5:1). Legacy: `text_color`. |
 | `background_color` | color | empty | Base color. Legacy: `bg_color`, `text_bg_color`. |
-| `color_logo_background` | color | `#FFFFFF` | Background of the company logo tile (the DSPLAY logo always stays on white). |
+| `color_logo_background` | color | `#FFFFFF` | Background of the company logo tile . |
 | `background_image` | image | empty | Default photo for a lead without image. Legacy: `bg`. |
 | `background_image_portrait` | image | empty | Same, for portrait and square. |
 | `rounded_corners` | boolean | `true` | Rounded corners. |

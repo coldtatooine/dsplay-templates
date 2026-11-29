@@ -2,7 +2,7 @@
 // Try a scenario by URL, e.g. http://localhost:5183/?layout=cards&theme=dark&headline=140&items=4
 //   layout=hero|cards   theme=light|dark|custom   bg=<css color> (with theme=custom)   clock=0|1   h12=1
 //   dlen=short|mid|long (description length)   headline=40|90|140 (characters)   items=0|1|2|4|8 (gateway items; 0 = flat keys only)   iteration=<n>
-//   feed=real[&feed_file=cnn] (real feed saved by `npm run feed`; iteration=<n> picks the news)   image=0|1|white|collage|vertical|3x2 (item photo)   photo_fit=auto|cover|contain   link=0|1   desc=0|1   category=0|1   logo=1|broken (default: none = DSPLAY logo)   showlogo=0   rsslogo=0|broken   rsslogourl=<url>   logourl=<public url>|bad   photo=<url> (default photo)   legacy=1
+//   channellogo=1 (the channel's own logo in the gateway body; without it and without rss_logo the default RSS icon shows)   feed=real[&feed_file=cnn] (real feed saved by `npm run feed`; iteration=<n> picks the news)   image=0|1|white|collage|vertical|3x2 (item photo)   photo_fit=auto|cover|contain   link=0|1   desc=0|1   category=0|1   logo=1|broken (default: none = DSPLAY logo)   showlogo=0   rsslogo=0|broken   rsslogourl=<url>   logourl=<public url>|bad   photo=<url> (default photo)   legacy=1
 var query = {};
 (typeof location !== 'undefined' ? location.search.replace(/^\?/, '') : '').split('&').forEach(function (pair) {
   if (pair) {
@@ -105,7 +105,7 @@ var dsplay_media = {
   duration: 15000,
   title: feed ? feed.channel.title : 'Notícias da Cidade',
   // the gateway's own body; with items=0 the flat keys below are used (as the Android player sends them)
-  result: count ? { validity: '2026-11-15T12:00:00.000Z', showOutdated: true, data: { title: feed ? feed.channel.title : 'Notícias da Cidade', link: feed ? feed.channel.link : 'https://dsplay.tv', items: items } } : undefined,
+  result: count ? { validity: '2026-11-15T12:00:00.000Z', showOutdated: true, data: { title: feed ? feed.channel.title : 'Notícias da Cidade', link: feed ? feed.channel.link : 'https://dsplay.tv', logo: q('channellogo', '0') === '1' ? 'https://placehold.co/200x200/0f766e/ffffff/png?text=CH' : null, items: items } } : undefined,
 };
 if (!count) {
   var flat = item(0);
@@ -126,9 +126,9 @@ var dsplay_template = {
   show_description: q('desc', '1') === '1' ? 'true' : 'false',
   show_category: 'true',
   show_qr_code: 'true',
-  // logo: none (default), the test upload ('1') or an upload that fails ('broken'); logourl: public link (valid, or 'bad' = javascript:), tried when the upload is absent/fails
-  // no operator logo by default, so the standard DSPLAY logo shows; ?logo=1 sends the test logo
-  logo: q('logo', '0') === '1' ? 'https://placehold.co/480x160/ffffff/1f5fa3/png?text=Your+logo' : (q('logo', '0') === 'broken' ? 'test-assets/missing-logo.png' : ''),
+  // logo: the example logo (default '1'), none ('0') or an upload that fails ('broken'); logourl: public link (valid, or 'bad' = javascript:), tried when the upload is absent/fails
+  // the example logo is sent by default (a public image); ?logo=0 sends none, so there is no logo tile at all
+  logo: q('logo', '1') === '1' ? 'https://placehold.co/480x160/ffffff/1f5fa3/png?text=Your+logo' : (q('logo', '1') === 'broken' ? 'test-assets/missing-logo.png' : ''),
   logo_url: q('logourl', '') === 'bad' ? 'javascript:alert(1)' : q('logourl', ''),
   background_image: q('photo', ''),
   photo_fit: q('photo_fit', 'auto'),

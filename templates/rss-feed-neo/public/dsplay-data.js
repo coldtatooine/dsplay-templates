@@ -2,7 +2,7 @@
 // Try a scenario by URL, e.g. http://localhost:5184/?feed=real&iteration=3&theme=dark
 //   theme=light|dark|custom   bg=<css color> (with theme=custom)   clock=0|1   h12=1
 //   dlen=short|mid|long (description length)   headline=40|90|140 (characters)   items=0|1|2|4|8 (gateway items; 0 = flat keys only)   iteration=<n>
-//   feed=real[&feed_file=cnn] (real feed saved by `npm run feed`; iteration=<n> picks the news)   image=0|1|white (item photo)   link=0|1   desc=0|1   category=0|1   logo=0|1|broken   showlogo=0   logourl=<public url>|bad   photo=<url> (default photo)   legacy=1
+//   channellogo=1 (the channel's own logo in the gateway body; without it and without rss_logo the default RSS icon shows)   feed=real[&feed_file=cnn] (real feed saved by `npm run feed`; iteration=<n> picks the news)   image=0|1|white (item photo)   link=0|1   desc=0|1   category=0|1   logo=0|1|broken   showlogo=0   logourl=<public url>|bad   photo=<url> (default photo)   legacy=1
 var query = {};
 (typeof location !== 'undefined' ? location.search.replace(/^\?/, '') : '').split('&').forEach(function (pair) {
   if (pair) {
@@ -95,7 +95,7 @@ var dsplay_media = {
   duration: 15000,
   title: feed ? feed.channel.title : 'Notícias da Cidade',
   // the gateway's own body; with items=0 the flat keys below are used (as the Android player sends them)
-  result: count ? { validity: '2026-11-15T12:00:00.000Z', showOutdated: true, data: { title: feed ? feed.channel.title : 'Notícias da Cidade', link: feed ? feed.channel.link : 'https://dsplay.tv', items: items } } : undefined,
+  result: count ? { validity: '2026-11-15T12:00:00.000Z', showOutdated: true, data: { title: feed ? feed.channel.title : 'Notícias da Cidade', link: feed ? feed.channel.link : 'https://dsplay.tv', logo: q('channellogo', '0') === '1' ? 'https://placehold.co/200x200/0f766e/ffffff/png?text=CH' : null, items: items } } : undefined,
 };
 if (!count) {
   var flat = item(0);
@@ -116,7 +116,7 @@ var dsplay_template = {
   show_category: 'true',
   show_qr_code: 'true',
   // logo: upload ('1'), none ('0') or an upload that fails ('broken'); logourl: public link (valid, or 'bad' = javascript:), tried when the upload is absent/fails
-  logo: q('logo', '0') === '1' ? 'https://placehold.co/480x160/ffffff/1f5fa3/png?text=Your+logo' : (q('logo', '0') === 'broken' ? 'test-assets/missing-logo.png' : ''),
+  logo: q('logo', '1') === '1' ? 'https://placehold.co/480x160/ffffff/1f5fa3/png?text=Your+logo' : (q('logo', '1') === 'broken' ? 'test-assets/missing-logo.png' : ''),
   logo_url: q('logourl', '') === 'bad' ? 'javascript:alert(1)' : q('logourl', ''),
   background_image: q('photo', ''),
   photo_fit: q('fit', ''),

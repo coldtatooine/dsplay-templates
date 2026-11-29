@@ -14,7 +14,7 @@ import './style.sass';
 function BarH({ news }) {
   const { t } = useTranslation();
   const {
-    theme, stage, settings, feedLogo,
+    theme, stage, settings, logo,
   } = useView();
   const headline = news.headline || t('No news');
   const kicker = settings.showCategory ? news.kicker : '';
@@ -24,12 +24,11 @@ function BarH({ news }) {
   const chipSize = 3.6;
   const circle = 5.6;
   const tileW = 20;
-  const hasTile = settings.showLogo;
-  const hasCircle = feedLogo.pending || Boolean(feedLogo.src);
+  const hasTile = settings.showLogo && (logo.pending || Boolean(logo.src));
   const layout = barLayout({
     stageW: stage.w,
     tile: hasTile ? tileW : 0,
-    circle: hasCircle ? circle : 0,
+    circle,
     chip: kicker ? chipWidth(kicker, chipSize) : 0,
   });
 

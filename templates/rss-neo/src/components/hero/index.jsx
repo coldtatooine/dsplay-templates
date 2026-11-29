@@ -16,8 +16,7 @@ import './style.sass';
 /** hero: the cover with the headline, a description card and a QR card on the base. Wide: cover on the left, one card. */
 function Hero({ news, photos }) {
   const { t } = useTranslation();
-  const { theme, stage, settings, feedLogo } = useView();
-  const showFeedCircle = feedLogo.pending || Boolean(feedLogo.src);
+  const { theme, stage, settings } = useView();
   const { format } = stage;
   const link = settings.showQrCode ? news.link : '';
   const kicker = settings.showCategory ? news.kicker : '';
@@ -29,7 +28,7 @@ function Hero({ news, photos }) {
     const description = settings.showDescription ? news.description : '';
     const withQr = Boolean(link);
     const width = geo.card.w - 9 - (withQr ? 26 : 0);
-    const used = (kicker || showFeedCircle ? 5.6 : 0) + (description ? 2 * 3.6 * 1.35 + 1 : 0);
+    const used = 5.6 + (description ? 2 * 3.6 * 1.35 + 1 : 0);
     return (
       <>
         {geo.cover && (
@@ -45,7 +44,7 @@ function Hero({ news, photos }) {
         <Card rect={geo.card} marker delay={160}>
           <MarkedText>
             <div className={`text${anim ? ' fade-in' : ''}`}>
-            {(kicker || showFeedCircle) && (
+            {(
               <div className="kicker-line">
                 <FeedLogo size={4.4} />
                 {kicker && <div className="kicker-text" style={{ color: theme.accentText }}>{kicker}</div>}

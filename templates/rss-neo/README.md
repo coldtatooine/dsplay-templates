@@ -35,10 +35,10 @@ Each format has a design screen in rem (1 rem = 10 px on it); the root `font-siz
 | `show_category` | boolean | `true` | First category (or the media title) as a pill. |
 | `show_description` | boolean | `true` | Description in the card. |
 | `show_qr_code` | boolean | `true` | QR code with the item link. |
-| `logo` | image | empty | Company logo (upload; wins over `logo_url`). Legacy: `sponsor_logo`. Without logo or link (or if both fail) the tile shows the standard DSPLAY logo bundled with the template. |
+| `logo` | image | empty | Company logo (upload; wins over `logo_url`). Legacy: `sponsor_logo`. There is no default logo: without logo or link (or if both fail) no tile is drawn. |
 | `logo_url` | text | empty | Company logo by public image link (`http(s)` only, no credentials, 8 s timeout, tried when the upload is absent or fails). Prefer the upload: it works offline. |
 | `show_logo` | boolean | `true` | Show the company logo tile. |
-| `rss_logo` | image | empty | Logo of the feed (source of the news): a small circle next to the category (hero) or at the left of the bar. Wins over `rss_logo_url`. No default: without logo the circle is not shown. |
+| `rss_logo` | image | empty | Logo of the feed (source of the news): a small circle next to the category (hero) or at the left of the bar. Wins over `rss_logo_url`. Without it the channel's own logo is used (the feed declares it); if the channel has none, a default RSS icon bundled with the template is shown. |
 | `rss_logo_url` | text | empty | Feed logo by public image link (same rules as `logo_url`). |
 | `theme` | `light` \| `dark` \| `custom` | empty = `light` (or `custom` when any color below is set) | Color preset. Colors below only apply with `custom`. |
 | `color_primary` | color | empty (`#1F5FA3` light, `#6DB3F2` dark) | Accent. Legacy: `title_bg_color`. |

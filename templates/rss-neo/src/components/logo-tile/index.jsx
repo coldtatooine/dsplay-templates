@@ -1,36 +1,30 @@
+import { useState } from 'react';
 import { useView } from '../../hooks/view-context';
-import { contrast } from '../../util/color';
 import Logo from '../logo';
 import './style.sass';
 
-// the ink of the DSPLAY logo: its tile stays white unless the operator's tile color keeps 3:1 with it
-const DSPLAY_INK = '#54595C';
-
 /**
  * The company logo on a flat tile (`color_logo_background`, white by default). The tile keeps its room while the operator's
- * logo resolves (max 8 s); if there is none or it fails, the tile shows the standard DSPLAY logo at the same size (white tile
- * unless the operator's color reads against its ink). `show_logo=false` removes the block.
+ * logo resolves (max 8 s); with no logo, or if it fails, there is no tile at all (no default logo). `show_logo=false` removes it too.
  * @param {{ height: number, minWidth: number, inset?: number }} props rem; the logo is `height - inset` tall (breathing room, 2.4 by default)
  */
 function LogoTile({ height, minWidth, inset }) {
   const { settings, logo } = useView();
-  if (!settings.showLogo) {
+  const [failed, setFailed] = useState(false);
+  if (!settings.showLogo || failed || (!logo.pending && !logo.src)) {
     return null;
   }
-  const isDefault = !logo.pending && !logo.src;
-  const operatorBg = settings.logoBackground;
-  const background = isDefault && contrast(operatorBg, DSPLAY_INK) < 3 ? '#FFFFFF' : operatorBg;
   return (
     <div
       className="logo-tile"
       style={{
         height: `${height}rem`,
         minWidth: `${minWidth}rem`,
-        backgroundColor: background,
+        backgroundColor: settings.logoBackground,
         borderRadius: `${settings.rounded ? 1.2 : 0.4}rem`,
       }}
     >
-      {!logo.pending && <Logo height={height - (inset === undefined ? 2.4 : inset)} maxWidth={minWidth - 2.4} />}
+      {!logo.pending && <Logo height={height - (inset === undefined ? 2.4 : inset)} maxWidth={minWidth - 2.4} onFail={() => setFailed(true)} />}
     </div>
   );
 }

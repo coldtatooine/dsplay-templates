@@ -7,6 +7,7 @@ import ViewContext from '../../hooks/view-context';
 import useSettings from '../../hooks/use-settings';
 import useStage from '../../hooks/use-stage';
 import useLogo from '../../hooks/use-logo';
+import { validLogoUrl } from '../../util/logo-url';
 import { feedStories } from '../../util/feed';
 import './style.sass';
 import '../../entrance.css';
@@ -31,7 +32,14 @@ function Screen() {
 
   // the logo is resolved by useLogo (8 s timeout, never blocks the screen), so the Loader does not wait for it
   const logo = useLogo(settings.logoSources);
-  const feedLogo = useLogo(settings.feedLogoSources);
+  const media = useMedia();
+  // the feed's circle: the operator's logo, then the channel's own (the gateway body carries it), else the default RSS icon
+  const channelLogo = validLogoUrl(media && media.result && media.result.data && media.result.data.logo);
+  const feedSources = useMemo(
+    () => [...settings.feedLogoSources, channelLogo].filter((src, i, list) => src && list.indexOf(src) === i),
+    [settings.feedLogoSources, channelLogo],
+  );
+  const feedLogo = useLogo(feedSources);
   const view = useMemo(
     () => ({
       theme: settings.theme, stage, settings, remPx: stage.remPx, logo, feedLogo,
@@ -40,7 +48,6 @@ function Screen() {
   );
   // the photo of the first story is the picture of the first frame; the Loader never waits for it past its 4 s cap, and the photo's box is
   // reserved (fixed size in rem) so a late photo only fades in
-  const media = useMedia();
   const leadImage = useMemo(() => {
     const [lead] = feedStories(media, config);
     return lead && lead.image ? [lead.image] : [];

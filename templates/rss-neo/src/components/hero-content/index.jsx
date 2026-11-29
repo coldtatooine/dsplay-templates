@@ -15,13 +15,12 @@ function HeroContent({
   news, kicker, geo, coverH, bottomY, ink, onPhoto, animated,
 }) {
   const { t } = useTranslation();
-  const { stage, feedLogo } = useView();
+  const { stage } = useView();
   const hl = geo.headline;
   // feed circle diameter by format (5.0 landscape, 4.8 portrait, 4.4 square), 3 rem before the category
   const circle = { landscape: 5, portrait: 4.8, square: 4.4 }[stage.format] || 5;
-  const showCircle = feedLogo.pending || Boolean(feedLogo.src);
   const headline = news.headline || t('No news');
-  const room = bottomY - (kicker || showCircle ? Math.max(3.5, circle + 1.2) : 0) - hl.top;
+  const room = bottomY - Math.max(3.5, circle + 1.2) - hl.top;
   return (
     <div className="hero-content">
       <div className="top-left"><LogoTile height={7} minWidth={14} inset={2.4} /></div>
@@ -30,7 +29,7 @@ function HeroContent({
         className={`bottom${animated ? ' fade-in' : ''}`}
         style={{ left: '4rem', width: `${hl.width}rem`, bottom: `${coverH - bottomY}rem` }}
       >
-        {(kicker || showCircle) && (
+        {(
           <div className="kicker-row">
             <FeedLogo size={circle} onPhoto />
             {kicker && (onPhoto
