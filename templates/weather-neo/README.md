@@ -17,7 +17,7 @@ A React [HTML-based template](https://developers.dsplay.tv/docs/html-templates) 
 | `relief_strength` | `normal` \| `strong` | `normal` | Intensidade do relevo / Relief strength / Intensidad del relieve |
 | `color_primary`, `color_text`, `background_color` | color | by theme | Only used with theme `custom` |
 | `weather_background` | `auto` \| `solid` | `auto` | `auto`: tint of the base color per weather family, day/night by the sun; `solid`: `background_color` |
-| `logo`, `logo_url`, `show_logo`, `color_logo_background` | image / text / bool / color | DSPLAY logo | Company logo: upload, then public `http(s)` link, then the bundled DSPLAY logo (always on a white tile). Legacy `sponsor_logo` is read |
+| `logo`, `logo_url`, `show_logo`, `color_logo_background` | image / text / bool / color | none | Company logo, optional: upload, else a public `http(s)` link. With neither (or `show_logo` off, or a logo that fails to load) there is no tile and the layout uses the room. Legacy `sponsor_logo` is read. |
 | `animation_enabled` | bool | `true` | Animations / Animações |
 | `debug` | bool | `false` | Advanced |
 

@@ -32,10 +32,10 @@ Weather forecast for old devices (Android 6 / Chrome 45): flat colors, thin bord
 | `color_text` | color | theme | Text color (only `custom`). |
 | `background_color` | color | `#EEF1F5` / `#15181D` | Base color. |
 | `weather_background` | `auto` \| `solid` | `auto` | `auto`: `now` and bars take the weather family color; `solid`: `color_primary`. |
-| `logo` | image | empty | Company logo (upload; wins over `logo_url`; legacy `sponsor_logo`). Without logo or link the standard DSPLAY logo shows. |
+| `logo` | image | empty | Company logo (upload; wins over `logo_url`; legacy `sponsor_logo`). The logo is optional: without a logo or link there is no tile and the layout uses the room. |
 | `logo_url` | text | empty | Company logo by public image link (`http(s)` only, 8 s timeout). Prefer the upload: it works offline. |
 | `show_logo` | boolean | `true` | Show the company logo tile. |
-| `color_logo_background` | color | `#FFFFFF` | Tile of the logo (the DSPLAY logo always sits on white). |
+| `color_logo_background` | color | `#FFFFFF` | Tile of the logo. |
 | `rounded_corners` | boolean | `true` | Rounded corners. |
 | `animation_enabled` | boolean | `true` | Fade-in (opacity only). |
 | `debug` | boolean | `false` | Reserved. |
