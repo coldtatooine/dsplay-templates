@@ -66,3 +66,13 @@ describe('bars at every reference size', () => {
     expect(formatOf(200, 1920)).toBe('bar-v');
   });
 });
+
+describe('tall narrow regions', () => {
+  it('a tall narrow window is a strip, scaled by its width (60 rem across)', () => {
+    expect(formatOf(330, 1000)).toBe('strip');
+    expect(formatOf(270, 960)).toBe('strip');
+    expect(stageOf(330, 1000).w).toBeCloseTo(60, 5);
+    expect(formatOf(600, 1000)).toBe('portrait');
+    expect(formatOf(240, 1920)).toBe('bar-v');
+  });
+});

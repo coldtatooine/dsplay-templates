@@ -16,8 +16,8 @@ export const cityScale = (city) => {
   return 1;
 };
 
-const DISC = { land: 28, port: 28, sq: 20, wide: 16 };
-const TEMP = { land: 24, port: 22, sq: 18, wide: 14 };
+const DISC = { land: 28, port: 28, sq: 20, wide: 16, strip: 22 };
+const TEMP = { land: 24, port: 22, sq: 18, wide: 14, strip: 17 };
 
 /** The `now` card (elevated 2): city, disc with the icon, temperature, condition, min/max and details. */
 function Now() {
@@ -49,7 +49,7 @@ function Now() {
     backgroundColor: theme.base,
     boxShadow: reliefShadow(theme, 'elevated2'),
   };
-  const cityStyle = { fontSize: `${cityScale(weather.city) * (set === 'wide' ? 4.5 : 5.5)}rem` };
+  const cityStyle = { fontSize: `${cityScale(weather.city) * (set === 'wide' ? 4.5 : (set === 'strip' ? 4.4 : 5.5))}rem` };
 
   return (
     <div className={`now ${set}${set === 'land' && daysShown(weather) === 0 ? ' alone' : ''}`} style={card}>

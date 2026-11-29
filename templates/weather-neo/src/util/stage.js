@@ -8,9 +8,10 @@ export const DESIGN = {
   wide: { w: 192, h: 48 },
   v: { w: 20, h: 192 },
   vt: { w: 8 },
+  strip: { w: 60 },
 };
 
-/** land = landscape, 4:3, 16:9; port = portrait; sq = square; wide = 1920x480; a = 1920x52 (and any bar under 70 px tall); b = 1920x120 (and taller bars, e.g. 1920x81, 1920x240); v = 200x1920; vt = a thin vertical bar (up to 130 px wide: 120x1920, 81x1920, 56x1920) */
+/** land = landscape, 4:3, 16:9; port = portrait; sq = square; wide = 1920x480; a = 1920x52 (and any bar under 70 px tall); b = 1920x120 (and taller bars, e.g. 1920x81, 1920x240); v = 200x1920; strip = a tall narrow region (below half as wide as tall, over 130 px wide); vt = a thin vertical bar (up to 130 px wide: 120x1920, 81x1920, 56x1920) */
 export function setOf(width, height) {
   const ratio = width / Math.max(1, height);
   if (ratio >= 6) {
@@ -18,6 +19,10 @@ export function setOf(width, height) {
   }
   if (ratio <= 1 / 6) {
     return width <= 130 ? 'vt' : 'v';
+  }
+  if (ratio < 0.5) {
+    // a tall narrow region (a side column of a channel): scaled by its width, laid out as one column
+    return 'strip';
   }
   if (ratio >= 3) {
     return 'wide';
@@ -38,8 +43,8 @@ export default function stageOf(width, height) {
   if (set === 'a' || set === 'b') {
     // 12 rem tall by default; a bar taller than its width allows (1920x240) scales by the 192 rem the row needs, centered
     remPx = Math.min(height / 12, width / 192);
-  } else if (set === 'vt') {
-    remPx = width / DESIGN.vt.w;
+  } else if (set === 'vt' || set === 'strip') {
+    remPx = width / DESIGN[set].w;
   } else {
     remPx = Math.min(width / DESIGN[set].w, height / DESIGN[set].h);
   }
@@ -49,6 +54,6 @@ export default function stageOf(width, height) {
     set,
     remPx,
     w: bar ? width / remPx : DESIGN[set].w,
-    h: bar ? 12 : (set === 'vt' ? height / remPx : DESIGN[set].h),
+    h: bar ? 12 : (set === 'vt' || set === 'strip' ? height / remPx : DESIGN[set].h),
   };
 }

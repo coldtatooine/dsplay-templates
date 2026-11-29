@@ -70,6 +70,14 @@ function Screen() {
     content = <VBar />;
   } else if (set === 'vt') {
     content = <VThin />;
+  } else if (set === 'strip') {
+    content = (
+      <div className="strip-col">
+        <Now />
+        {settings.showDetails && <div className="details-row"><Details variant="wells" /></div>}
+        <Forecast />
+      </div>
+    );
   } else {
     content = (
       <>

@@ -14,7 +14,7 @@ export const MARGIN = 4;
 export const SIZES = {
   landscape: {
     now: {
-      city: 5.5, icon: 26, temp: 24, minmax: 4.5, desc: 4.5,
+      city: 6, icon: 34, temp: 32, minmax: 5.6, desc: 5,
     },
     pill: {
       day: 4.5, date: 3, icon: 9, max: 5.5, min: 4.4,
@@ -23,7 +23,7 @@ export const SIZES = {
   },
   portrait: {
     now: {
-      city: 6, icon: 24, temp: 22, minmax: 5, desc: 4.5,
+      city: 6.4, icon: 30, temp: 28, minmax: 5.6, desc: 5,
     },
     pill: {
       day: 4.5, date: 0, icon: 11, max: 5.5, min: 4.6,
@@ -32,12 +32,21 @@ export const SIZES = {
   },
   square: {
     now: {
-      city: 5, icon: 16, temp: 18, minmax: 4.2, desc: 4.5, line: 3.6,
+      city: 5.4, icon: 20, temp: 22, minmax: 4.8, desc: 4.5, line: 3.8,
     },
     pill: {
       day: 3.6, date: 0, icon: 8, max: 4.5, min: 3.8,
     },
     stat: null,
+  },
+  strip: {
+    now: {
+      city: 4.4, icon: 20, temp: 18, minmax: 4.2, desc: 3.6,
+    },
+    pill: {
+      day: 3.8, date: 2.6, icon: 8, max: 4.6, min: 3.8,
+    },
+    stat: { label: 2.4, value: 5.4, sun: 4.2 },
   },
   wide: {
     now: {
@@ -69,12 +78,35 @@ const LOGO_W = 18;
  * @param {{ w: number, h: number }} stage
  * @param {{ pills: number, stats: number }} count
  */
-export function fullLayout(format, { w, h }, { pills, stats }) {
+export function fullLayout(format, { w, h }, { pills, stats, logo: settingsLogo }) {
   const bottom = h - MARGIN;
   const logo = {
     x: w - MARGIN - LOGO_W, y: MARGIN, w: LOGO_W, h: LOGO_H,
   };
   const belowLogo = MARGIN + LOGO_H + GAP;
+  if (format === 'strip') {
+    // a tall narrow region (60 rem across, as tall as the window): the logo (optional) on top, the `now` card, the three detail cards stacked, the five days as rows
+    const statH = 13;
+    const statsH = stats ? stats * statH + (stats - 1) * 2 : 0;
+    const pillsH = pills ? (h - 2 * MARGIN) * 0.34 : 0;
+    const pillH = pills ? (pillsH - GAP * (pills - 1)) / pills : 0;
+    const pillTop = bottom - pillsH;
+    const statTop = pillTop - (pills ? GAP : 0) - statsH;
+    const nowTop = settingsLogo ? belowLogo : MARGIN;
+    return {
+      logo,
+      now: {
+        x: MARGIN, y: nowTop, w: w - 2 * MARGIN, h: statTop - (stats ? GAP : 0) - nowTop,
+      },
+      stats: Array.from({ length: stats }, (_, i) => ({
+        x: MARGIN, y: statTop + i * (statH + 2), w: w - 2 * MARGIN, h: statH,
+      })),
+      pills: Array.from({ length: pills }, (_, i) => ({
+        x: MARGIN, y: pillTop + i * (pillH + GAP), w: w - 2 * MARGIN, h: pillH,
+      })),
+      horizontalPills: true,
+    };
+  }
   if (format === 'portrait') {
     const statH = 26;
     const pillH = 54;

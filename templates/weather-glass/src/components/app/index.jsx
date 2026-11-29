@@ -12,6 +12,7 @@ import Wide from '../screen-wide';
 import BarH from '../bar-h';
 import BarV from '../bar-v';
 import BarVT from '../bar-vt';
+import Strip from '../screen-strip';
 import i18n from '../../i18n';
 import ViewContext from '../../hooks/view-context';
 import useSettings from '../../hooks/use-settings';
@@ -26,7 +27,7 @@ import '../../entrance.css';
 const fonts = [{ family: 'Oswald', weight: 400 }, { family: 'Roboto Condensed', weight: 400 }];
 
 const LAYOUTS = {
-  landscape: Landscape, portrait: Portrait, square: Square, wide: Wide, 'bar-h': BarH, 'bar-v': BarV, 'bar-vt': BarVT,
+  landscape: Landscape, portrait: Portrait, square: Square, wide: Wide, 'bar-h': BarH, 'bar-v': BarV, 'bar-vt': BarVT, strip: Strip,
 };
 
 function Screen() {

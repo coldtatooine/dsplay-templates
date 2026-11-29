@@ -27,7 +27,7 @@ function FullScreen() {
       key: 'sun', label: 'Sun', value: d.sun, small: true,
     },
   ].filter(Boolean) : [];
-  const layout = fullLayout(format, stage, { pills, stats: stats.length });
+  const layout = fullLayout(format, stage, { pills, stats: stats.length, logo: settings.showLogo });
   const anim = settings.animationEnabled ? ' fade-in' : '';
 
   return (

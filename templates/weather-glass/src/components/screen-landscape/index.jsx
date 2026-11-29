@@ -6,7 +6,7 @@ import Panel from '../panel';
 import CompanyTile from '../company-tile';
 
 const SIZES = {
-  city: 5.5, temp: 24, icon: 26, minmax: 4.5, desc: 4.5, padding: 3,
+  city: 6, temp: 32, icon: 34, minmax: 5.6, desc: 5, padding: 4,
 };
 const DAY = {
   day: 4.5, date: 3, icon: 9, max: 5.5, min: 4.4,

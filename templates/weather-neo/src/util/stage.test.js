@@ -19,4 +19,10 @@ describe('bars at every reference size', () => {
     expect(setOf(240, 1920)).toBe('v');
     expect(setOf(200, 1920)).toBe('v');
   });
+  it('a tall narrow region is a strip, scaled by its width (60 rem across)', () => {
+    expect(setOf(330, 1000)).toBe('strip');
+    expect(setOf(270, 960)).toBe('strip');
+    expect(stageOf(330, 1000).w).toBeCloseTo(60, 5);
+    expect(setOf(600, 1000)).toBe('port');
+  });
 });

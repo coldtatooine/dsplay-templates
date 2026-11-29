@@ -26,7 +26,7 @@ function Forecast() {
   };
 
   return (
-    <div className={`forecast ${stage.set === 'land' ? 'rows' : 'cols'}`} style={card}>
+    <div className={`forecast ${stage.set === 'land' || stage.set === 'strip' ? 'rows' : 'cols'}`} style={card}>
       {days.map((day) => {
         const label = dayLabel(day.date, locale);
         return (
@@ -35,7 +35,7 @@ function Forecast() {
               <div className="name">{label.day}</div>
               <div className="date" style={{ color: theme.muted }}>{label.date}</div>
             </div>
-            <Icon name={day.condition.icon} size={stage.set === 'land' ? 10 : 8} />
+            <Icon name={day.condition.icon} size={stage.set === 'land' ? 10 : (stage.set === 'strip' ? 7 : 8)} />
             <div className="temps">
               <span className="max">{tempShort(day.max)}</span>
               <span className="min" style={{ color: theme.muted }}>{tempShort(day.min)}</span>

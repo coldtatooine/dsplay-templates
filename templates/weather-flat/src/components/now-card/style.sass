@@ -2,8 +2,11 @@
   position: absolute
   box-sizing: border-box
   padding: 3rem
-  // the content stacks from the top: if it overflows, what is left is below, never the city cut at the top
-  display: block
+  // the city on top, the icon and the temperature in the middle of what is left, min/max and the lines below
+  display: -webkit-flex
+  display: flex
+  -webkit-flex-direction: column
+  flex-direction: column
 
   .city
     font-family: Oswald, sans-serif
@@ -13,6 +16,9 @@
     text-overflow: ellipsis
 
   .main
+    -webkit-flex: 1 1 auto
+    flex: 1 1 auto
+    min-height: 0
     display: flex
     align-items: center
     margin-top: 0.6rem
