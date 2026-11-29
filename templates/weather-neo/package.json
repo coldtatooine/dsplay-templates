@@ -1,6 +1,7 @@
 {
   "name": "dsplay-template-weather-neo",
   "version": "1.0.0",
+  "description": "DSPLAY Weather (neomorphism)",
   "private": true,
   "type": "module",
   "engines": {

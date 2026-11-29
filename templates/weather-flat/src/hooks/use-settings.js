@@ -3,6 +3,7 @@ import {
 } from '@dsplay/react-template-utils';
 import buildTheme from '../util/theme';
 import { logoSources, validLogoUrl } from '../util/logo-url';
+import { withHash } from '../util/color';
 
 const first = (...values) => values.find((v) => v !== undefined && v !== null && v !== '');
 
@@ -22,14 +23,14 @@ export default function useSettings() {
   const showMinMax = useTemplateBoolVal('show_min_max', true);
   const showDetails = useTemplateBoolVal('show_details', true);
   const themeVar = useTemplateVal('theme', '');
-  const colorPrimary = useTemplateVal('color_primary', '');
-  const colorText = useTemplateVal('color_text', '');
-  const backgroundColor = useTemplateVal('background_color', '');
+  const colorPrimary = withHash(useTemplateVal('color_primary', ''));
+  const colorText = withHash(useTemplateVal('color_text', ''));
+  const backgroundColor = withHash(useTemplateVal('background_color', ''));
   const weatherBackground = useTemplateVal('weather_background', 'auto');
   const logoUpload = first(useTemplateVal('logo', ''), legacy(template, 'logo'));
   const logoUrlRaw = useTemplateVal('logo_url', '');
   const showLogo = useTemplateBoolVal('show_logo', true);
-  const logoBackground = first(useTemplateVal('color_logo_background', ''), legacy(template, 'logoBackground')) || '#FFFFFF';
+  const logoBackground = first(withHash(useTemplateVal('color_logo_background', '')), legacy(template, 'logoBackground')) || '#FFFFFF';
   const roundedCorners = useTemplateBoolVal('rounded_corners', true);
   const animationEnabled = useTemplateBoolVal('animation_enabled', true);
   const debug = useTemplateBoolVal('debug', false);

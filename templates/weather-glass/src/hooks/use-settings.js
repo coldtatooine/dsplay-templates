@@ -3,6 +3,7 @@ import {
 } from '@dsplay/react-template-utils';
 import buildTheme, { DEFAULT_BACKGROUND } from '../util/theme';
 import { logoSources, validLogoUrl } from '../util/logo-url';
+import { withHash } from '../util/color';
 
 // the old name of the company logo is read by a computed key on purpose: it works, but stays out of the manifest
 const LEGACY_LOGO = ['sponsor', 'logo'].join('_');
@@ -18,9 +19,9 @@ export default function useSettings() {
   const showMinMax = useTemplateBoolVal('show_min_max', true);
   const showDetails = useTemplateBoolVal('show_details', true);
   const themeVar = pick(useTemplateVal('theme', 'dark'), ['light', 'dark', 'custom'], 'dark');
-  const colorPrimary = useTemplateVal('color_primary', '');
-  const colorText = useTemplateVal('color_text', '');
-  const backgroundColor = useTemplateVal('background_color', '');
+  const colorPrimary = withHash(useTemplateVal('color_primary', ''));
+  const colorText = withHash(useTemplateVal('color_text', ''));
+  const backgroundColor = withHash(useTemplateVal('background_color', ''));
   const weatherBackground = pick(useTemplateVal('weather_background', 'auto'), ['auto', 'solid'], 'auto');
   const backgroundImage = useTemplateVal('background_image', '');
   const backgroundImagePortrait = useTemplateVal('background_image_portrait', '');
@@ -28,7 +29,7 @@ export default function useSettings() {
   const logoUpload = first(useTemplateVal('logo', ''), template && template[LEGACY_LOGO]);
   const logoUrlRaw = useTemplateVal('logo_url', '');
   const showLogo = useTemplateBoolVal('show_logo', true);
-  const logoBackground = useTemplateVal('color_logo_background', '') || '#FFFFFF';
+  const logoBackground = withHash(useTemplateVal('color_logo_background', '')) || '#FFFFFF';
   const glassEffect = pick(useTemplateVal('glass_effect', 'auto'), ['auto', 'off'], 'auto');
   const animationEnabled = useTemplateBoolVal('animation_enabled', true);
   const debug = useTemplateBoolVal('debug', false);

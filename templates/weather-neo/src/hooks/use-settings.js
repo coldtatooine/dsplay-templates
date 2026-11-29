@@ -3,6 +3,7 @@ import {
 } from '@dsplay/react-template-utils';
 import buildTheme from '../util/theme';
 import { candidatesOf } from '../util/logo';
+import { withHash } from '../util/color';
 
 const first = (...values) => values.find((v) => v !== undefined && v !== null && v !== '');
 
@@ -15,15 +16,15 @@ export default function useSettings() {
   const showDetails = useTemplateBoolVal('show_details', true);
   const themeVar = useTemplateVal('theme', '');
   const reliefStrength = useTemplateVal('relief_strength', 'normal');
-  const colorPrimary = useTemplateVal('color_primary', '');
-  const colorText = useTemplateVal('color_text', '');
-  const backgroundColor = useTemplateVal('background_color', '');
+  const colorPrimary = withHash(useTemplateVal('color_primary', ''));
+  const colorText = withHash(useTemplateVal('color_text', ''));
+  const backgroundColor = withHash(useTemplateVal('background_color', ''));
   const backgroundMode = useTemplateVal('weather_background', 'auto');
   const companyLogo = first(useTemplateVal('logo', ''), useTemplateVal('sponsor_logo', '')) || '';
   const companyLogoUrl = useTemplateVal('logo_url', '');
   const showLogo = useTemplateBoolVal('show_logo', true);
   const logoBackground = first(
-    useTemplateVal('color_logo_background', ''),
+    withHash(useTemplateVal('color_logo_background', '')),
     useTemplateVal('sponsor_logo_box_color', ''),
     useTemplateVal('rss_logo_box_color', ''),
     useTemplateVal('logo_bg_color', ''),

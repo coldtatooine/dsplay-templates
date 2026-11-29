@@ -2,7 +2,7 @@
 // Try a scenario by URL, e.g. http://localhost:5186/?code=500&night=1&unit=F&days=3
 //   code=200|300|500|600|700|800|801|804|900 (current weather code; the forecast cycles through other codes)   night=1
 //   days=0..7 (the forecast has 5 days by default; the template shows at most 5)   unit=C|F   windunit=kmh|ms   wind=<m/s>|none
-//   theme=dark|light|custom   bg=<css color> (with theme=custom)   solid=1 (weather_background=solid)   photo=1 (background photo)
+//   theme=dark|light|custom   bg=<css color> primary=<css color> text=<css color> (with theme=custom)   solid=1 (weather_background=solid)   photo=1 (background photo)
 //   fx=off (glass_effect=off)   city=<long name>   none=1 (no data)   outdated=1|nodata   humidity=none   sun=none   nologo=1  logo=broken   logourl=   showlogo=0
 //   details=0 desc=0 minmax=0 showcity=0   debug=1   locale=pt_br
 var query = {};
@@ -90,7 +90,9 @@ var dsplay_template = {
   show_details: flag('details', true),
   theme: q('theme', 'dark'),
   weather_background: q('solid', '') === '1' ? 'solid' : 'auto',
-  background_image: q('photo', '') === '1' ? 'test-assets/news-1.svg' : '',
+  // photo=1: free photos of clouds and sky (Unsplash) behind the glass; landscape and portrait
+  background_image: q('photo', '') === '1' ? 'https://images.unsplash.com/photo-1419833173245-f59e1b93f9ee?w=1920&q=75' : '',
+  background_image_portrait: q('photo', '') === '1' ? 'https://images.unsplash.com/photo-1504608524841-42fe6f032b4b?w=1080&q=75' : '',
   glass_effect: q('fx', 'auto'),
   // the logo is optional: an example one (a public image) by default; ?nologo=1 sends none, ?logo=broken a failing one, ?logourl=<url>
   logo: q('logo', '') === 'broken' ? 'https://example.invalid/missing-logo.png' : '',
@@ -100,4 +102,10 @@ var dsplay_template = {
 };
 if (q('bg', '')) {
   dsplay_template.background_color = q('bg', '');
+}
+if (q('primary', '')) {
+  dsplay_template.color_primary = q('primary', '');
+}
+if (q('text', '')) {
+  dsplay_template.color_text = q('text', '');
 }

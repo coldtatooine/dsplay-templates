@@ -2,7 +2,7 @@
 // Scenarios by URL, e.g. http://localhost:5187/?code=500&night=1&unit=F&days=3
 //   wind=kmh|ms  windms=<m/s value, default 4.58>  code=<weather code>  night=1  unit=C|F  days=<items in the forecast, default 5; 0-8>
 //   result=none (no data)  outdated=1 (validity in the past)  showoutdated=0  nodetails=1 (no humidity/wind/sun)  city=long
-//   theme=light|dark|custom  bg=<css color> (custom)  wbg=solid  nologo=1  logo=broken  logourl=<url>|bad  showlogo=0
+//   theme=light|dark|custom  bg=<css color> primary=<css color> text=<css color> (custom)  wbg=solid  nologo=1  logo=broken  logourl=<url>|bad  showlogo=0
 //   showcity=0 showdesc=0 showminmax=0 showdetails=0  locale=pt_BR|en_us|es_ES  rounded=0  nofc=1 (no forecast key)
 var query = {};
 (typeof location !== 'undefined' ? location.search.replace(/^\?/, '') : '').split('&').forEach(function (pair) {
@@ -116,4 +116,10 @@ var dsplay_template = {
 };
 if (q('bg', '')) {
   dsplay_template.background_color = q('bg', '');
+}
+if (q('primary', '')) {
+  dsplay_template.color_primary = q('primary', '');
+}
+if (q('text', '')) {
+  dsplay_template.color_text = q('text', '');
 }

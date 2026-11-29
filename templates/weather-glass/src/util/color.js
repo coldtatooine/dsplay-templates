@@ -82,3 +82,12 @@ export function contrast(a, b) {
   const lb = luminance(b);
   return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
 }
+
+/**
+ * The CMS stores a color variable without the "#" ("0F766E"). A bare 3, 6 or 8 digit hex gets its "#" back; anything else
+ * (a named color, "rgb(...)", an empty value) is returned as typed.
+ */
+export function withHash(value) {
+  const text = typeof value === 'string' ? value.trim() : '';
+  return /^([0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$/i.test(text) ? `#${text}` : text;
+}

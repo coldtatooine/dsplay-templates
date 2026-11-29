@@ -1,6 +1,7 @@
 {
   "name": "dsplay-template-weather-forecast",
   "version": "2.2.0",
+  "description": "DSPLAY Weather (current system template)",
   "private": true,
   "type": "module",
   "engines": {

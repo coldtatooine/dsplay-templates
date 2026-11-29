@@ -1,6 +1,7 @@
 {
   "name": "dsplay-template-weather-flat",
   "version": "1.0.0",
+  "description": "DSPLAY Weather (flat, for old Android WebViews)",
   "private": true,
   "type": "module",
   "engines": {
