@@ -20,7 +20,7 @@ Requires Node.js 22.22.2+, 24.15.0+ or 26+ (see `.nvmrc`). It is an [npm workspa
 | [`packages/template-manifest`](packages/template-manifest/) | [`@dsplay/template-manifest`](https://www.npmjs.com/package/@dsplay/template-manifest): scans a template's variables for the CMS |
 | [`boilerplates/react`](boilerplates/react/), [`javascript`](boilerplates/javascript/), [`jquery`](boilerplates/jquery/) | starting points: copy one with `npx degit dsplay/dsplay-templates/boilerplates/<name> my-template` |
 
-The 33 templates (each has its own README with its variables and screen formats):
+The templates (each has its own README with its variables and screen formats):
 
 | Template | |
 |---|---|
@@ -55,6 +55,7 @@ The 33 templates (each has its own README with its variables and screen formats)
 | [`rss`](templates/rss/) | RSS Template |
 | [`simple-calendar`](templates/simple-calendar/) | Simple Calendar Template |
 | [`skitter-slider`](templates/skitter-slider/) | Skitter Slider |
+| [`starter-clock`](templates/starter-clock/) | Starter Clock (onboarding: the first screen of a new account) |
 | [`tide-sheet`](templates/tide-sheet/) | Tide Sheet Template |
 | [`twitter-basic`](templates/twitter-basic/) | Twitter Basic Template |
 | [`voice-ai`](templates/voice-ai/) | Voice AI Template |

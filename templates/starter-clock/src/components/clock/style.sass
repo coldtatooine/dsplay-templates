@@ -1,0 +1,144 @@
+// Vertical-first (canvas artboards Clock-*-V, 1080×1920); the landscape media query re-flows the
+// same markup to the horizontal artboards (Clock-*, 1920×1080). Units: vmin, 1vmin = 10.8px of
+// the spec in both orientations. No clamp(): Android 6 WebViews (SDK 23) don't support it.
+$accent: #34B8AA
+
+.clock
+  width: 100%
+  height: 100%
+  overflow: hidden
+  box-sizing: border-box
+  padding: 12.96vmin 10.19vmin 13.89vmin
+  display: flex
+  flex-direction: column
+  justify-content: space-between
+  background: #0B1416
+  color: #FFFFFF
+
+.city
+  display: flex
+  align-items: center
+  min-height: 3.7vmin
+  font-size: 3.15vmin
+  color: rgba(255, 255, 255, .6)
+
+.city-dot
+  width: 1.3vmin
+  height: 1.3vmin
+  margin-right: 1.48vmin
+  border-radius: 50%
+  background: $accent
+
+.time
+  display: flex
+  align-items: baseline
+  font-size: 30.56vmin
+  font-weight: 200
+  line-height: 0.85
+  letter-spacing: -0.04em
+  font-variant-numeric: tabular-nums
+
+// "10:56" alone takes ~77 of the 79.6vmin between the portrait paddings, so an AM/PM suffix
+// overflows the right edge. Shrink the digits just enough for "HH:MM PM" to fit on one line.
+.time.has-period
+  font-size: 23.5vmin
+
+.colon
+  color: $accent
+
+.period
+  margin-left: 2.22vmin
+  font-size: 8.89vmin
+  font-weight: 300
+  letter-spacing: 0
+  color: rgba(255, 255, 255, .55)
+
+.date
+  display: flex
+  flex-direction: column
+  margin-top: 3.33vmin
+  font-size: 5.56vmin
+  font-weight: 400
+  line-height: 1.15
+  color: rgba(255, 255, 255, .78)
+
+.weekday
+  margin-bottom: 0.56vmin
+  color: $accent
+  font-weight: 500
+
+.minute-track
+  height: 0.56vmin
+  border-radius: 999px
+  background: rgba(255, 255, 255, .08)
+  overflow: hidden
+
+.minute-fill
+  height: 100%
+  background: $accent
+
+@media (orientation: landscape)
+  .clock
+    padding: 10.19vmin 12.96vmin
+
+  .time,
+  .time.has-period
+    font-size: 35.19vmin
+
+  .period
+    font-size: 11.11vmin
+
+  // One line, one color: "Sunday, October 4, 2026".
+  .date
+    display: block
+    font-size: 5.93vmin
+
+  .weekday
+    margin-bottom: 0
+    color: inherit
+    font-weight: inherit
+
+    &::after
+      content: ', '
+
+// Entrance (docs/entrance-style.md): Loader's reveal mode adds .dsplay-ready once Inter is in, and the
+// animation starts from that class, never at mount. Opacity and transform only, prefixed for the
+// Android 4.4 WebView. 450 ms for the reading, 80 ms behind the city row, the track fades last.
+@-webkit-keyframes clock-rise
+  from
+    opacity: 0
+    -webkit-transform: translateY(2.5vmin)
+
+@keyframes clock-rise
+  from
+    opacity: 0
+    transform: translateY(2.5vmin)
+
+@-webkit-keyframes clock-fade
+  from
+    opacity: 0
+
+@keyframes clock-fade
+  from
+    opacity: 0
+
+.dsplay-ready
+  .city
+    -webkit-animation: clock-fade 400ms ease-out both
+    animation: clock-fade 400ms ease-out both
+
+  .reading
+    -webkit-animation: clock-rise 450ms ease-out 80ms both
+    animation: clock-rise 450ms ease-out 80ms both
+
+  .minute-track
+    -webkit-animation: clock-fade 400ms ease-out 160ms both
+    animation: clock-fade 400ms ease-out 160ms both
+
+@media (prefers-reduced-motion: reduce)
+  .dsplay-ready
+    .city,
+    .reading,
+    .minute-track
+      -webkit-animation: none
+      animation: none
