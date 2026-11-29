@@ -1,15 +1,15 @@
 import { useState } from 'react';
 import { useView } from '../../hooks/view-context';
-import Logo from '../logo';
+import defaultCover from '../../assets/image/default-cover.svg';
 import Photo from '../photo';
 import './style.sass';
 
-/** A thumbnail: the photo with a radius, flat. A missing or broken image leaves a plain base-colored square with the small logo. */
+/** A thumbnail: the photo with a radius, flat. A missing or broken image shows the cover bundled with the template. */
 function Thumb({ src, size }) {
   const { theme, settings } = useView();
   const [failed, setFailed] = useState('');
   const radius = `${settings.rounded ? 1.2 : 0.4}rem`;
-  const showImage = src && failed !== src;
+  const source = src && failed !== src ? src : defaultCover;
   return (
     <div
       className="thumb"
@@ -17,9 +17,7 @@ function Thumb({ src, size }) {
         width: `${size}rem`, height: `${size}rem`, borderRadius: radius, backgroundColor: theme.base,
       }}
     >
-      {showImage
-        ? <Photo small src={src} frameRatio={1} radius={radius} onError={() => setFailed(src)} />
-        : <Logo height={size / 2} maxWidth={size - 4} noDefault />}
+      <Photo small src={source} frameRatio={1} radius={radius} onError={() => setFailed(src)} />
     </div>
   );
 }

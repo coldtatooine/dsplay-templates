@@ -4,6 +4,8 @@ import { useView } from '../../hooks/view-context';
 import { currentNews, cardNews } from '../../util/news';
 import { cardCount } from '../../util/geometry';
 import { itemsOf, pickItem } from '../../util/rss-item';
+import defaultCover from '../../assets/image/default-cover.svg';
+import defaultCoverPortrait from '../../assets/image/default-cover-portrait.svg';
 import Hero from '../hero';
 import Cards from '../cards';
 import BarH from '../bar-h';
@@ -43,7 +45,9 @@ function News() {
   const fallback = (format === 'portrait' || format === 'square') && settings.backgroundImagePortrait
     ? settings.backgroundImagePortrait
     : settings.backgroundImage;
-  const photos = [news.image, fallback].filter(Boolean);
+  // the news photo, then the operator's default photo, then the one bundled with the template: the cover is never a plain color
+  const bundled = format === 'portrait' || format === 'square' ? defaultCoverPortrait : defaultCover;
+  const photos = [news.image, fallback, bundled].filter(Boolean);
 
   if (format === 'bar-h') {
     return <BarH news={news} />;
@@ -52,7 +56,7 @@ function News() {
     return <BarV news={news} />;
   }
   if (items.length >= 2) {
-    return <Cards items={items} photos={[items[0].image, fallback].filter(Boolean)} />;
+    return <Cards items={items} photos={[items[0].image, fallback, bundled].filter(Boolean)} />;
   }
   return <Hero news={news} photos={photos} />;
 }

@@ -2,6 +2,8 @@ import { useEffect, useMemo } from 'react';
 import { useConfig, useMedia } from '@dsplay/react-template-utils';
 import { useView } from '../../hooks/view-context';
 import { feedStories, nextImages } from '../../util/feed';
+import defaultCover from '../../assets/image/default-cover.svg';
+import defaultCoverPortrait from '../../assets/image/default-cover-portrait.svg';
 import Landscape from '../landscape';
 import Portrait from '../portrait';
 import Square from '../square';
@@ -29,7 +31,9 @@ function News() {
   }, [upcoming]);
 
   const small = format === 'portrait' || format === 'square';
-  const fallbackPhoto = small && settings.backgroundImagePortrait ? settings.backgroundImagePortrait : settings.backgroundImage;
+  // the lead without a photo shows the operator's default photo, or the one bundled with the template
+  const bundled = small ? defaultCoverPortrait : defaultCover;
+  const fallbackPhoto = (small && settings.backgroundImagePortrait ? settings.backgroundImagePortrait : settings.backgroundImage) || bundled;
 
   if (format === 'bar-h') {
     return <BarH news={stories[0] || {}} />;
