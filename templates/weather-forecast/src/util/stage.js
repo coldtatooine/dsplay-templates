@@ -8,6 +8,7 @@ export const FORMATS = {
   'bar-h': { h: 12 },
   'bar-v': { w: 20 },
   'bar-vt': { w: 8 },
+  strip: { w: 60 },
 };
 
 /** Format by window proportions. Bars: 1920x52, 1920x120 (H) and 200x1920 (V). Wide: 1920x480. */
@@ -19,6 +20,10 @@ export function formatOf(width, height) {
   if (ratio <= 1 / 6) {
     // up to 130 px wide (120x1920, 81x1920, 56x1920) is a thin bar with its own, shorter layout
     return width <= 130 ? 'bar-vt' : 'bar-v';
+  }
+  if (ratio < 0.5) {
+    // a tall narrow region (a side column of a channel): scaled by its width, laid out as one column
+    return 'strip';
   }
   if (ratio >= 3) {
     return 'wide';
@@ -44,7 +49,7 @@ export function stageOf(width, height) {
     // the horizontal bar scales by its HEIGHT: 1 rem = height / 12 (1920x52 -> 4.33 px, 1920x120 -> 10 px); the width is what is left
     // ...but never wider than the 192 rem the row needs: 1920x240 scales by its width and the bar stays centered
     remPx = Math.min(height / ref.h, width / 192);
-  } else if (format === 'bar-v' || format === 'bar-vt') {
+  } else if (format === 'bar-v' || format === 'bar-vt' || format === 'strip') {
     // the vertical bar scales by its width: 200 px = 20 rem
     remPx = width / ref.w;
   } else {

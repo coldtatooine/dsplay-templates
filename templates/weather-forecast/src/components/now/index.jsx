@@ -6,7 +6,7 @@ import Details from '../details';
 import './style.sass';
 
 const ICON = {
-  landscape: 26, portrait: 24, square: 22, wide: 22,
+  landscape: 32, portrait: 30, square: 26, wide: 22, strip: 24,
 };
 
 /** The current conditions on the gradient of the weather: today, the city, the condition, the icon with the temperature and its unit, min and max, and the details. */
@@ -21,25 +21,27 @@ function Now() {
         <span className="city">{[weather.city, weather.country].filter(Boolean).join(' - ')}</span>
       </div>
       <div className="desc">{weather.description}</div>
-      <div className="big">
-        <WeatherIcon name={iconOf(weather.code, weather.day)} size={ICON[format] || 22} />
-        <div className="temp">
-          {weather.temp}
-          <small>{`°${weather.unit}`}</small>
+      <div className="hero">
+        <div className="big">
+          <WeatherIcon name={iconOf(weather.code, weather.day)} size={ICON[format] || 22} />
+          <div className="temp">
+            {weather.temp}
+            <small>{`°${weather.unit}`}</small>
+          </div>
         </div>
+        {weather.min !== null && weather.max !== null && (
+          <div className="minmax">
+            <span>
+              <i>{t('Min')}</i>
+              {` ${weather.min}°`}
+            </span>
+            <span>
+              <i>{t('Max')}</i>
+              {` ${weather.max}°`}
+            </span>
+          </div>
+        )}
       </div>
-      {weather.min !== null && weather.max !== null && (
-        <div className="minmax">
-          <span>
-            <i>{t('Min')}</i>
-            {` ${weather.min}°`}
-          </span>
-          <span>
-            <i>{t('Max')}</i>
-            {` ${weather.max}°`}
-          </span>
-        </div>
-      )}
       <Details />
     </div>
   );

@@ -12,7 +12,7 @@
     display: flex
     -webkit-align-items: baseline
     align-items: baseline
-    font-size: 3.4rem
+    font-size: 4rem
   .today
     opacity: 0.75
     margin-right: 2.4rem
@@ -24,18 +24,28 @@
     min-width: 0
   .desc
     margin-top: 1.6rem
-    font-size: 3.2rem
+    font-size: 3.8rem
     text-transform: capitalize
+  // the icon, the temperature and min/max take the room between the header and the detail cards, centered in it
+  .hero
+    -webkit-flex: 1 1 auto
+    flex: 1 1 auto
+    min-height: 0
+    display: -webkit-flex
+    display: flex
+    -webkit-flex-direction: column
+    flex-direction: column
+    -webkit-justify-content: center
+    justify-content: center
   .big
     display: -webkit-flex
     display: flex
     -webkit-align-items: center
     align-items: center
-    margin-top: 2rem
     .weather-icon
       margin-right: 3rem
   .temp
-    font-size: 24rem
+    font-size: 32rem
     line-height: 1
     white-space: nowrap
     text-shadow: -0.3rem 0 0.2rem rgba(73, 73, 73, 0.9)
@@ -43,17 +53,16 @@
       font-size: 0.5em
       margin-left: 0.1em
   .minmax
-    margin-top: 2rem
-    font-size: 5rem
+    margin-top: 3rem
+    font-size: 6.4rem
     span
-      margin-right: 5rem
+      margin-right: 6rem
     i
       font-style: normal
       text-transform: uppercase
       opacity: 0.8
       font-size: 0.7em
   .details
-    margin-top: auto
     display: -webkit-flex
     display: flex
     padding-top: 3rem
@@ -65,8 +74,8 @@
     min-width: 0
     box-sizing: border-box
     margin-left: 2rem
-    padding: 1.8rem 2.2rem
-    border-radius: 1.6rem
+    padding: 2.4rem 2.8rem
+    border-radius: 2rem
     background: rgba(255, 255, 255, 0.18)
     display: -webkit-flex
     display: flex
@@ -74,14 +83,17 @@
     flex-direction: column
     &:first-child
       margin-left: 0
+    &.sun
+      -webkit-flex: 1.6 1 0
+      flex: 1.6 1 0
   .label
-    font-size: 2rem
+    font-size: 2.4rem
     text-transform: uppercase
     letter-spacing: 0.1em
     opacity: 0.85
   .value
     font-family: 'Roboto Regular', sans-serif
-    font-size: 4.4rem
+    font-size: 5.4rem
     line-height: 1.2
     white-space: nowrap
     overflow: hidden
@@ -105,9 +117,9 @@
   .desc
     font-size: 3.6rem
   .temp
-    font-size: 28rem
+    font-size: 34rem
   .minmax
-    font-size: 5.6rem
+    font-size: 6.4rem
   .details
     padding-top: 2rem
   .detail
@@ -127,9 +139,9 @@
   flex: 1 1 auto
   padding: 4rem
   .temp
-    font-size: 22rem
+    font-size: 26rem
   .minmax
-    font-size: 4.4rem
+    font-size: 5.4rem
   .detail
     padding: 1.4rem 1.6rem
   .value
@@ -161,3 +173,50 @@
     font-size: 1.5rem
   .value
     font-size: 2.8rem
+
+// strip: a tall narrow region (a side column of a channel): everything in one column, the details stacked
+.format-strip .full
+  -webkit-flex-direction: column
+  flex-direction: column
+.format-strip .now
+  -webkit-flex: 0 0 62%
+  flex: 0 0 62%
+  padding: 3rem
+  .today-row
+    font-size: 3.4rem
+    -webkit-flex-wrap: wrap
+    flex-wrap: wrap
+  .desc
+    font-size: 3.2rem
+  .big
+    -webkit-flex-direction: column
+    flex-direction: column
+    .weather-icon
+      margin: 0 0 1rem
+  .temp
+    font-size: 22rem
+  .minmax
+    font-size: 5rem
+    margin-top: 2rem
+    text-align: center
+    span
+      margin: 0 2rem
+  .details
+    -webkit-flex-direction: column
+    flex-direction: column
+    padding-top: 2rem
+  .detail
+    margin: 1.2rem 0 0
+    -webkit-flex-direction: row
+    flex-direction: row
+    -webkit-justify-content: space-between
+    justify-content: space-between
+    -webkit-align-items: baseline
+    align-items: baseline
+    padding: 1.6rem 2rem
+    &:first-child
+      margin-top: 0
+  .label
+    font-size: 2.6rem
+  .value
+    font-size: 4.6rem

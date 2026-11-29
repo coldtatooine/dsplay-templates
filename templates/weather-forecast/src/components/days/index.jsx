@@ -19,7 +19,7 @@ function Days({ columns }) {
               <b>{label.day}</b>
               <span>{label.date}</span>
             </div>
-            <WeatherIcon name={iconOf(item.code, true)} size={columns ? 12 : 9} light />
+            <WeatherIcon name={iconOf(item.code, true)} size={columns ? 13 : 11} light />
             <div className="mm">
               <span className="mn">{`${item.min}°`}</span>
               <span className="mx">{`${item.max}°`}</span>
