@@ -1,17 +1,15 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useView } from '../../hooks/view-context';
-import { barShadow } from '../../util/theme';
-import { tempShort, tempText } from '../../util/units';
-import { dayLabel } from '../../util/date';
+import { tempShort, tempText, windText } from '../../util/units';
 import Icon from '../icon';
 import Company from '../company';
 import './style.sass';
 
 /**
  * Bar H (1920x52 = set a, 1920x120 = set b): one flat row.
- * A: five notches, one per day. B: ONE notch with five cells split by flat dividers (and no min/max of today).
- * The five days never fall; the city gives way by ellipsis.
+ * Today only, no forecast days: icon, temperature, city and country, min/max, then humidity, wind and sun.
+ * An item that does not fit goes away whole; the city gives way by ellipsis (B keeps a 20 rem floor).
  */
 function Bar() {
   const { t } = useTranslation();
@@ -32,20 +30,18 @@ function Bar() {
       setTight(tight + 1);
     }
   }, [set, stage.remPx, tight, weather]);
-  const days = weather.forecast.slice(0, 5);
-  const well = { backgroundColor: theme.base, boxShadow: barShadow(theme, 'inset', set) };
-  const hasMinMax = set === 'a' && settings.showMinMax && weather.min !== null && weather.max !== null;
+  const hasMinMax = settings.showMinMax && weather.min !== null && weather.max !== null;
 
-  const cells = days.map((day) => {
-    const label = dayLabel(day.date, locale);
-    return (
-      <div className="day" key={day.date} style={set === 'a' ? well : { borderColor: theme.dark }}>
-        <span className="name" style={{ color: theme.muted }}>{label.day}</span>
-        <Icon name={day.condition.icon} size={set === 'a' ? 5 : 4.4} />
-        <span className="max">{tempShort(day.max)}</span>
-      </div>
-    );
-  });
+  const items = [];
+  if (settings.showDetails && weather.humidity !== null) {
+    items.push(`${t('Humidity')} ${Math.round(weather.humidity)}%`);
+  }
+  if (settings.showDetails && weather.wind !== null) {
+    items.push(`${t('Wind')} ${windText(weather.wind, settings.windUnit, locale)}`);
+  }
+  if (settings.showDetails && weather.sunrise && weather.sunset) {
+    items.push(`${t('Sun')} ${weather.sunrise}–${weather.sunset}`);
+  }
 
   return (
     <div className={`bar${tight ? ` tight${tight}` : ''}`} style={{ color: theme.text }}>
@@ -57,9 +53,9 @@ function Bar() {
           {`${tempShort(weather.min)}/${tempShort(weather.max)}`}
         </div>
       )}
-      {days.length > 0 && (set === 'a'
-        ? <div className="days" aria-label={t('Forecast')}>{cells}</div>
-        : <div className="days one" aria-label={t('Forecast')} style={well}>{cells}</div>)}
+      <div className="bar-details" style={{ color: theme.muted }}>
+        {items.map((item) => <span className="bar-item" key={item}>{item}</span>)}
+      </div>
       {settings.showLogo && <Company />}
     </div>
   );

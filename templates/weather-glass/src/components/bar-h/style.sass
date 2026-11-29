@@ -40,40 +40,40 @@
     flex: none
     margin-right: 4rem
 
-  // takes the room that is left (the description only exists in the thin bar)
+  // the description only exists in the thin bar
   .b-desc
+    flex: 0 1 auto
+    min-width: 0
+    margin-right: 4rem
+
+  // the details take the room that is left; the ones that do not fit are cut at the end
+  .b-stats
     flex: 1
     min-width: 0
-
-  .b-days
-    flex: none
     display: flex
-    align-items: center
+    flex-wrap: wrap
+    align-items: baseline
+    align-content: flex-start
+    line-height: 1.5
+    height: 1.5em
+    overflow: hidden
     margin: 0 4rem
 
-  .b-day
+  .b-stat
+    flex: none
     display: flex
-    align-items: center
-    margin-left: 4rem
+    align-items: baseline
+    margin-right: 4.5rem
 
-    &:first-child
-      margin-left: 0
-
-  .b-dow
+  .b-sl
     font-family: 'Roboto Condensed', sans-serif
     text-transform: uppercase
     letter-spacing: 0.08em
-    margin-right: 1.2rem
+    font-size: 0.8em
+    margin-right: 1.4rem
 
-  .b-max
+  .b-sv
     font-family: Oswald, sans-serif
-    margin-left: 1.2rem
 
   .b-tile
-    margin-left: 4rem
-
-  &.thin .b-day
-    margin-left: 8rem
-
-    &:first-child
-      margin-left: 0
+    flex: none

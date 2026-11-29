@@ -15,7 +15,8 @@
     font-family: Oswald, sans-serif
     font-size: 4.6rem
     margin-right: 3rem
-    max-width: 60rem
+    flex: 0 1 auto
+    min-width: 12rem
     overflow: hidden
     text-overflow: ellipsis
 
@@ -30,33 +31,30 @@
     font-size: 4.6rem
     margin-left: 3rem
 
-  .description, .details
+  .description
     font-size: 4.6rem
     margin-left: 4rem
+    flex: none
 
-  .days
+  // the details take the room that is left, on one row: an item that does not fit is cut whole
+  .details
     flex: 1
+    min-width: 0
     display: flex
-    justify-content: flex-end
+    flex-wrap: wrap
+    align-content: flex-start
+    line-height: 1.5
+    height: 1.5em
+    overflow: hidden
+    font-size: 4rem
     margin-left: 4rem
 
-  .forecast-day
-    display: flex
-    align-items: center
-    margin-left: 8rem
-
-    .d
-      font-family: Oswald, sans-serif
-      font-size: 4.6rem
-      margin-right: 1.5rem
-
-    .m
-      font-family: Oswald, sans-serif
-      font-size: 4.6rem
-      margin-left: 1.5rem
+  .detail
+    margin-right: 4.5rem
 
   .bar-logo
-    margin-left: 6rem
+    margin-left: auto
+    padding-left: 6rem
     flex: none
 
   &.compact
@@ -64,25 +62,9 @@
 
     .city
       font-size: 4.6rem
-      max-width: 16rem
 
     .temp
       font-size: 6.5rem
 
-    .days
-      justify-content: center
-      margin-left: 2rem
-
-    .forecast-day
-      margin-left: 2.5rem
-
-      .d
-        font-size: 3.2rem
-        margin-right: 1rem
-
-      .m
-        font-size: 4rem
-        margin-left: 1rem
-
     .bar-logo
-      margin-left: 4rem
+      padding-left: 4rem
