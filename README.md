@@ -56,6 +56,7 @@ The templates (each has its own README with its variables and screen formats):
 | [`simple-calendar`](templates/simple-calendar/) | Simple Calendar Template |
 | [`skitter-slider`](templates/skitter-slider/) | Skitter Slider |
 | [`starter-clock`](templates/starter-clock/) | Starter Clock (onboarding: the first screen of a new account) |
+| [`starter-welcome`](templates/starter-welcome/) | Starter Welcome (onboarding: a welcome slide with a logo slot) |
 | [`tide-sheet`](templates/tide-sheet/) | Tide Sheet Template |
 | [`twitter-basic`](templates/twitter-basic/) | Twitter Basic Template |
 | [`voice-ai`](templates/voice-ai/) | Voice AI Template |

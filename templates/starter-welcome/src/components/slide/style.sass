@@ -1,0 +1,158 @@
+// Vertical-first (canvas artboards Welcome-*-V, 1080×1920); the landscape media query re-flows the
+// same markup to the horizontal artboards (Welcome-*, 1920×1080). Units: vmin, 1vmin = 10.8px of
+// the spec in both orientations. No clamp(): Android 6 WebViews (SDK 23) don't support it.
+.slide
+  position: relative
+  width: 100%
+  height: 100%
+  overflow: hidden
+  box-sizing: border-box
+  padding: 12.96vmin 10.19vmin 13.89vmin
+  display: flex
+  flex-direction: column
+  justify-content: space-between
+  background: #0C6B73
+  color: #FFFFFF
+
+.ring, .dot
+  position: absolute
+  border-radius: 50%
+
+.ring
+  border: 0.28vmin solid rgba(52, 184, 170, .45)
+
+.ring-outer
+  right: -35.19vmin
+  top: 24.07vmin
+  width: 90.74vmin
+  height: 90.74vmin
+
+.ring-inner
+  right: -16.67vmin
+  top: 42.59vmin
+  width: 53.7vmin
+  height: 53.7vmin
+  border-color: rgba(52, 184, 170, .30)
+
+.dot
+  right: 13.89vmin
+  top: 59.26vmin
+  width: 15.74vmin
+  height: 15.74vmin
+  background: #34B8AA
+
+.copy
+  position: relative
+  display: flex
+  flex-direction: column
+  max-width: 79.63vmin
+
+.kicker
+  font-size: 3.52vmin
+  font-weight: 500
+  color: #9FE0D7
+  letter-spacing: 0.02em
+
+.title
+  margin: 2.59vmin 0
+  font-size: 15.56vmin
+  font-weight: 700
+  line-height: 0.95
+  letter-spacing: -0.035em
+  word-wrap: break-word
+  overflow-wrap: break-word
+
+.title-long
+  font-size: 10.5vmin
+
+.subtitle
+  margin: 0
+  font-size: 4.26vmin
+  font-weight: 400
+  color: rgba(255, 255, 255, .82)
+
+@media (orientation: landscape)
+  .slide
+    padding: 11.11vmin 12.96vmin
+
+  .ring-outer
+    right: -24.07vmin
+    top: -24.07vmin
+    width: 96.3vmin
+    height: 96.3vmin
+
+  .ring-inner
+    right: -5.56vmin
+    top: -5.56vmin
+    width: 59.26vmin
+    height: 59.26vmin
+
+  .dot
+    right: 21.3vmin
+    top: 30.56vmin
+    width: 16.67vmin
+    height: 16.67vmin
+
+  .copy
+    max-width: 155.56vmin
+
+  .kicker
+    font-size: 3.7vmin
+
+  .title
+    font-size: 16.3vmin
+
+  .title-long
+    font-size: 11vmin
+
+  .subtitle
+    font-size: 4.44vmin
+
+
+// Entrance (docs/entrance-style.md): Loader's reveal mode adds .dsplay-ready once Inter and the logo
+// are in, and the animation starts from that class, never at mount. Opacity and transform only,
+// prefixed for the Android 4.4 WebView. The logo fades, then the kicker, title and subtitle rise
+// one after the other, 80 ms apart, about 640 ms in total. The rings and the dot stay put.
+@-webkit-keyframes slide-rise
+  from
+    opacity: 0
+    -webkit-transform: translateY(2.5vmin)
+
+@keyframes slide-rise
+  from
+    opacity: 0
+    transform: translateY(2.5vmin)
+
+@-webkit-keyframes slide-fade
+  from
+    opacity: 0
+
+@keyframes slide-fade
+  from
+    opacity: 0
+
+.dsplay-ready
+  .logo
+    -webkit-animation: slide-fade 400ms ease-out both
+    animation: slide-fade 400ms ease-out both
+
+  .kicker
+    -webkit-animation: slide-rise 400ms ease-out 80ms both
+    animation: slide-rise 400ms ease-out 80ms both
+
+  .title
+    -webkit-animation: slide-rise 400ms ease-out 160ms both
+    animation: slide-rise 400ms ease-out 160ms both
+
+  .subtitle
+    -webkit-animation: slide-rise 400ms ease-out 240ms both
+    animation: slide-rise 400ms ease-out 240ms both
+
+@media (prefers-reduced-motion: reduce)
+  .dsplay-ready
+    .logo,
+    .kicker,
+    .title,
+    .subtitle
+      -webkit-animation: none
+      animation: none
