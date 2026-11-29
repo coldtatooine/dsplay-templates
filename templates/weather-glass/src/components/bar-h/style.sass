@@ -13,8 +13,10 @@
   &.thin
     padding: 0 10rem
 
+  // the city gives way first (ellipsis) so the row never pushes the logo tile past the right margin
   .b-city
-    flex: none
+    flex: 0 1 auto
+    min-width: 8rem
     font-family: Oswald, sans-serif
     overflow: hidden
     text-overflow: ellipsis
