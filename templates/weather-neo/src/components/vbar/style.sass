@@ -35,33 +35,34 @@
     font-family: 'Roboto Condensed', sans-serif
     font-size: 4rem
     line-height: 1
-  // the five days in one notch: rows of 14 rem split by flat dividers
-  .days
+  // humidity, wind and sun in one notch: rows split by flat dividers
+  .facts
     box-sizing: border-box
     width: 16rem
-    padding: 4rem 0
+    padding: 3rem 0
     border-radius: 2.4rem
-  .day
+  .fact
     box-sizing: border-box
-    height: 14rem
+    padding: 2.4rem 0
     display: flex
     flex-direction: column
     align-items: center
     justify-content: center
     border-style: solid
     border-width: 0
-    .line
-      display: flex
-      align-items: center
-    .name
+    .label
       font-family: 'Roboto Condensed', sans-serif
-      font-size: 3rem
+      font-size: 2.8rem
       text-transform: uppercase
-      margin-right: 1rem
-    .temps
+      letter-spacing: 0.06em
+      line-height: 1.1
+    .value
       font-family: 'Oswald', sans-serif
-      font-size: 4rem
-      line-height: 1
-      margin-top: 1rem
-  .day + .day
+      font-size: 4.4rem
+      line-height: 1.1
+      margin-top: 0.8rem
+      white-space: nowrap
+    .value.small
+      font-size: 3.2rem
+  .fact + .fact
     border-top-width: 0.15rem

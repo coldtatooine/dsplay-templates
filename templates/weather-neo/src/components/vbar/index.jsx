@@ -2,14 +2,14 @@ import { useTranslation } from 'react-i18next';
 import { useView } from '../../hooks/view-context';
 import { barShadow } from '../../util/theme';
 import { tempText } from '../../util/units';
-import { dayLabel } from '../../util/date';
 import Icon from '../icon';
 import Range from '../range';
 import Company from '../company';
 import { cityScale } from '../now';
+import { detailItems } from '../details';
 import './style.sass';
 
-/** Bar V (200x1920): a column, from the icon to the company tile at the bottom; the 5 days in ONE notch. */
+/** Bar V (200x1920): a column, from the icon to the company tile at the bottom; today's humidity, wind and sun in ONE notch (no forecast days). */
 function VBar() {
   const { t } = useTranslation();
   const {
@@ -17,7 +17,7 @@ function VBar() {
   } = useView();
   const { condition } = weather;
   const text = condition.known ? t(condition.text) : (weather.description || t(condition.text));
-  const days = weather.forecast.slice(0, 5);
+  const items = settings.showDetails ? detailItems(t, weather, settings, locale) : [];
   const well = { backgroundColor: theme.base, boxShadow: barShadow(theme, 'inset', stage.set) };
   const hasMinMax = settings.showMinMax && weather.min !== null && weather.max !== null;
 
@@ -32,20 +32,14 @@ function VBar() {
       {hasMinMax && (
         <div className="range"><Range min={weather.min} max={weather.max} /></div>
       )}
-      {days.length > 0 && (
-        <div className="days" style={well}>
-          {days.map((day) => {
-            const label = dayLabel(day.date, locale);
-            return (
-              <div className="day" key={day.date} style={{ borderColor: theme.dark }}>
-                <div className="line">
-                  <span className="name" style={{ color: theme.muted }}>{label.day}</span>
-                  <Icon name={day.condition.icon} size={5.5} />
-                </div>
-                <div className="temps"><Range min={day.min} max={day.max} /></div>
-              </div>
-            );
-          })}
+      {items.length > 0 && (
+        <div className="facts" style={well}>
+          {items.map((item) => (
+            <div className="fact" key={item.key} style={{ borderColor: theme.dark }}>
+              <div className="label" style={{ color: theme.muted }}>{item.label}</div>
+              <div className={`value${item.small ? ' small' : ''}`}>{item.value}</div>
+            </div>
+          ))}
         </div>
       )}
       {settings.showLogo && <Company />}

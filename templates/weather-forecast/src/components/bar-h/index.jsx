@@ -25,7 +25,7 @@ function BarH() {
     <div className="bar-h" style={{ background: gradientOf(weather.code, weather.day) }}>
       <WeatherIcon name={iconOf(weather.code, weather.day)} size={8.4} />
       <div className="temp">{`${weather.temp}°${weather.unit}`}</div>
-      <div className="city">{weather.city}</div>
+      <div className="city">{[weather.city, weather.country].filter(Boolean).join(' - ')}</div>
       {weather.min !== null && weather.max !== null && <div className="minmax"><span className="hi"><i className="tri up" />{`${weather.max}°`}</span><span className="lo"><i className="tri down" />{`${weather.min}°`}</span></div>}
       <div className="details-line">{details.join('   ·   ')}</div>
     </div>

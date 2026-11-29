@@ -1,36 +1,29 @@
 import { useTranslation } from 'react-i18next';
 import { useView } from '../../hooks/view-context';
-import { formatDay, gradientOf, iconOf } from '../../util/weather';
+import { gradientOf, iconOf } from '../../util/weather';
 import WeatherIcon from '../weather-icon';
 import './style.sass';
 
-/** Vertical bar (about 200 px wide): a column with the icon, the temperature and its unit, the city, the details and the five days. */
+/** Vertical bar (about 200 px wide): a column with the icon, the temperature and its unit, the city, and today's humidity, wind and sun (no forecast days). */
 function BarV() {
   const { t } = useTranslation();
-  const { weather, locale } = useView();
+  const { weather } = useView();
   return (
     <div className="bar-v" style={{ background: gradientOf(weather.code, weather.day) }}>
       <WeatherIcon name={iconOf(weather.code, weather.day)} size={12} />
       <div className="temp">{`${weather.temp}°${weather.unit}`}</div>
-      {weather.min !== null && weather.max !== null && <div className="minmax">{`${weather.min}° / ${weather.max}°`}</div>}
-      <div className="city">{weather.city}</div>
+      {weather.min !== null && weather.max !== null && (
+        <div className="minmax">
+          <span className="hi"><i className="tri up" />{`${weather.max}°`}</span>
+          <span className="lo"><i className="tri down" />{`${weather.min}°`}</span>
+        </div>
+      )}
+      <div className="city">{[weather.city, weather.country].filter(Boolean).join(' - ')}</div>
       <div className="desc">{weather.description}</div>
       <div className="facts">
-        {weather.humidity !== null && <div>{`${t('Humidity')} ${weather.humidity}%`}</div>}
-        {weather.wind !== null && <div>{`${t('Wind')} ${weather.wind} km/h`}</div>}
-        {weather.sunrise && weather.sunset && <div>{`${weather.sunrise} – ${weather.sunset}`}</div>}
-      </div>
-      <div className="vdays">
-        {weather.forecast.map((item, i) => {
-          const label = formatDay(item.date, locale);
-          return (
-            <div className="vday" key={item.date || i}>
-              <span className="d">{label ? label.day : ''}</span>
-              <WeatherIcon name={iconOf(item.code, true)} size={6.4} />
-              <b>{`${item.max}° / ${item.min}°`}</b>
-            </div>
-          );
-        })}
+        {weather.humidity !== null && <div className="fact"><div className="fl">{t('Humidity')}</div><div className="fv">{`${weather.humidity}%`}</div></div>}
+        {weather.wind !== null && <div className="fact"><div className="fl">{t('Wind')}</div><div className="fv">{`${weather.wind} km/h`}</div></div>}
+        {weather.sunrise && weather.sunset && <div className="fact"><div className="fl">{t('Sun')}</div><div className="fv small">{`${weather.sunrise}–${weather.sunset}`}</div></div>}
       </div>
     </div>
   );

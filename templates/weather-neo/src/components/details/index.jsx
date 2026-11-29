@@ -4,15 +4,8 @@ import { reliefShadow } from '../../util/theme';
 import { windText } from '../../util/units';
 import './style.sass';
 
-/**
- * Humidity, wind and sun: notches with the label above on the plain base (variant 'wells'),
- * or one text line (variant 'line'). Each one only if the data exists.
- */
-function Details({ variant }) {
-  const { t } = useTranslation();
-  const {
-    settings, theme, weather, locale,
-  } = useView();
+/** The details that exist (humidity, wind, sun), each only if the data exists. */
+export function detailItems(t, weather, settings, locale) {
   const items = [];
   if (weather.humidity !== null) {
     items.push({ key: 'humidity', label: t('Humidity'), value: `${Math.round(weather.humidity)}%` });
@@ -23,6 +16,19 @@ function Details({ variant }) {
   if (weather.sunrise && weather.sunset) {
     items.push({ key: 'sun', label: t('Sun'), value: `${weather.sunrise}–${weather.sunset}`, small: true });
   }
+  return items;
+}
+
+/**
+ * Humidity, wind and sun: notches with the label above on the plain base (variant 'wells'),
+ * or one text line (variant 'line'). Each one only if the data exists.
+ */
+function Details({ variant }) {
+  const { t } = useTranslation();
+  const {
+    settings, theme, weather, locale,
+  } = useView();
+  const items = detailItems(t, weather, settings, locale);
   if (!items.length) {
     return null;
   }

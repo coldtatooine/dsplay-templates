@@ -1,10 +1,11 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useView } from '../../hooks/view-context';
-import { tempText, windText } from '../../util/units';
+import { tempText } from '../../util/units';
 import Icon from '../icon';
 import Range from '../range';
 import Company from '../company';
+import { detailItems } from '../details';
 import './style.sass';
 
 /**
@@ -33,16 +34,7 @@ function Bar() {
   }, [set, stage.remPx, tight, weather]);
   const hasMinMax = settings.showMinMax && weather.min !== null && weather.max !== null;
 
-  const items = [];
-  if (settings.showDetails && weather.humidity !== null) {
-    items.push(`${t('Humidity')} ${Math.round(weather.humidity)}%`);
-  }
-  if (settings.showDetails && weather.wind !== null) {
-    items.push(`${t('Wind')} ${windText(weather.wind, settings.windUnit, locale)}`);
-  }
-  if (settings.showDetails && weather.sunrise && weather.sunset) {
-    items.push(`${t('Sun')} ${weather.sunrise}–${weather.sunset}`);
-  }
+  const items = settings.showDetails ? detailItems(t, weather, settings, locale).map((item) => `${item.label} ${item.value}`) : [];
 
   return (
     <div className={`bar${tight ? ` tight${tight}` : ''}`} style={{ color: theme.text }}>

@@ -19,28 +19,25 @@
     line-height: 1
     margin-top: 1rem
   .minmax
-    font-size: 3.6rem
+    font-size: 3.4rem
     margin-top: 1rem
     opacity: 0.9
+    white-space: nowrap
   .city
     font-family: 'Roboto Regular', sans-serif
     font-size: 3.2rem
     margin-top: 1.4rem
     max-width: 18rem
-    overflow: hidden
-    text-overflow: ellipsis
-    white-space: nowrap
+    line-height: 1.15
   .desc
     font-size: 2.6rem
     margin-top: 0.8rem
     max-width: 18rem
     text-transform: capitalize
+  .minmax .lo
+    margin-left: 1.2rem
+  // humidity, wind and sun take the room that is left, spread over the column
   .facts
-    margin-top: 2rem
-    font-size: 2.6rem
-    line-height: 1.4
-    opacity: 0.95
-  .vdays
     -webkit-flex: 1 1 auto
     flex: 1 1 auto
     width: 100%
@@ -51,19 +48,33 @@
     -webkit-justify-content: space-around
     justify-content: space-around
     margin-top: 2rem
-  .vday
-    display: -webkit-flex
-    display: flex
-    -webkit-flex-direction: column
-    flex-direction: column
-    -webkit-align-items: center
-    align-items: center
+  .fact
     border-top: 0.1rem solid rgba(255, 255, 255, 0.35)
-    padding-top: 1rem
-    .d
-      font-size: 2.6rem
-      opacity: 0.85
-    b
-      font-weight: 400
-      font-family: 'Roboto Regular', sans-serif
+    padding: 1.5rem 0
+  .fl
+    font-size: 2.6rem
+    text-transform: uppercase
+    letter-spacing: 0.06em
+    opacity: 0.85
+  .fv
+    font-family: 'Roboto Regular', sans-serif
+    font-size: 4rem
+    line-height: 1.15
+    margin-top: 0.6rem
+    white-space: nowrap
+    &.small
       font-size: 3rem
+
+  // maximum and minimum with a small triangle each (up = warm, down = cool): plain CSS, no glyph from a font
+  .tri
+    display: inline-block
+    width: 0
+    height: 0
+    margin-right: 0.22em
+    vertical-align: middle
+    border-left: 0.27em solid transparent
+    border-right: 0.27em solid transparent
+    &.up
+      border-bottom: 0.46em solid #FF9A6B
+    &.down
+      border-top: 0.46em solid #8CC8FF

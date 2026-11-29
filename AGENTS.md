@@ -47,6 +47,14 @@ How to check: run the template's dev server and open it at each size in Chrome (
 
 The temperature unit is chosen in the Weather media, not in the template. The platform answers with `weather.display`: `unit` (`C`/`F`), `current.temp/min/max` already converted, `current.sunrise/sunset` in the location's clock and up to five forecast days. The template only writes them, with the unit letter (never converts, never has a `unit` variable). Without `weather.display` it falls back to the Celsius `weather.current` / `weather.forecast`, which stay as the older templates read them.
 
+## First paint: never a white screen
+
+Between one media and the next the player loads the page into a WebView, and until the first frame is drawn the screen shows whatever the WebView has. The template's `index.html` therefore paints the page itself before any script or font loads: an inline `<style>html, body { margin: 0; background: <default color> }</style>` in the `<head>`, and, right after `/dsplay-data.js`, a small inline script that reads `window.dsplay_template` (the media's variables) and sets the same color the app will draw (the theme's base, the operator's `background_color`, the plate color, the weather family color). Colors stored by the CMS come without `#`: add it. The script is wrapped in `try/catch` so the default color stays when anything is odd. Every template has it; a new one starts from the `weather-neo` `index.html`.
+
+## Banners show today only
+
+A horizontal or vertical bar (1920x56 to 1920x240, 56 to 240 x 1920) is read from a distance, so it shows what is true now and never the forecast days: city and country, icon, temperature with its unit, maximum and minimum (a small up/down triangle each, never `12/27`) and humidity, wind and sun, in that order of priority. What does not fit goes away whole, never cut in the middle; the city and country, the temperature and the logo stay. The forecast days belong to the other formats.
+
 ## Verifying a change
 
 ```bash
