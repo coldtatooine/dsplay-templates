@@ -1,8 +1,9 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useView } from '../../hooks/view-context';
-import { tempShort, tempText, windText } from '../../util/units';
+import { tempText, windText } from '../../util/units';
 import Icon from '../icon';
+import Range from '../range';
 import Company from '../company';
 import './style.sass';
 
@@ -50,7 +51,7 @@ function Bar() {
       {settings.showCity && weather.city && <div className="city" ref={city}>{weather.city}</div>}
       {hasMinMax && (
         <div className="range" style={{ color: theme.muted }}>
-          {`${tempShort(weather.min)}/${tempShort(weather.max)}`}
+          <Range min={weather.min} max={weather.max} />
         </div>
       )}
       <div className="bar-details" style={{ color: theme.muted }}>

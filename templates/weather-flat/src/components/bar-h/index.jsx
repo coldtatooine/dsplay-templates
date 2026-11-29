@@ -39,7 +39,8 @@ function BarH() {
       <WeatherIcon name={iconName(group.icon, day)} size={compact ? 8 : 6.4} />
       <div className="temp">{degrees(toUnit(current.temp), settings.unit)}</div>
       {settings.showMinMax && (
-        <div className="minmax" style={{ color: muted }}>{degrees(toUnit(current.min))}/{degrees(toUnit(current.max))}</div>
+        <div className="minmax" style={{ color: muted }}><span className="hi"><i className="tri up" />{degrees(toUnit(current.max))}</span>
+          <span className="lo"><i className="tri down" />{degrees(toUnit(current.min))}</span></div>
       )}
       {showDescription && <div className="description" style={{ color: muted }}>{description}</div>}
       <div className="details" style={{ color: muted }}>

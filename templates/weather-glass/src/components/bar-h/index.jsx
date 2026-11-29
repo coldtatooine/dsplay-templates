@@ -36,7 +36,8 @@ function BarH() {
       <div className="b-temp" style={{ fontSize: `${size.temp}rem` }}>{`${temperature(current.temp)}°${settings.unit}`}</div>
       {settings.showMinMax && hasRange && (
         <div className="b-mm" style={{ fontSize: `${size.mm}rem`, color: theme.muted }}>
-          {`${temperature(current.min)}°/${temperature(current.max)}°`}
+          <span className="hi"><i className="tri up" />{`${temperature(current.max)}°`}</span>
+          <span className="lo"><i className="tri down" />{`${temperature(current.min)}°`}</span>
         </div>
       )}
       {thin && settings.showDescription && (

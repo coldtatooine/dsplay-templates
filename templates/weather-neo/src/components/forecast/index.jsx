@@ -3,6 +3,7 @@ import { reliefShadow } from '../../util/theme';
 import { tempShort } from '../../util/units';
 import { dayLabel } from '../../util/date';
 import Icon from '../icon';
+import { Tri } from '../range';
 import './style.sass';
 
 /** How many days the screen shows. */
@@ -37,8 +38,8 @@ function Forecast() {
             </div>
             <Icon name={day.condition.icon} size={stage.set === 'land' ? 10 : (stage.set === 'strip' ? 7 : 8)} />
             <div className="temps">
-              <span className="max">{tempShort(day.max)}</span>
-              <span className="min" style={{ color: theme.muted }}>{tempShort(day.min)}</span>
+              <span className="max"><Tri up />{tempShort(day.max)}</span>
+              <span className="min" style={{ color: theme.muted }}><Tri />{tempShort(day.min)}</span>
             </div>
           </div>
         );

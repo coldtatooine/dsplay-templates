@@ -68,3 +68,19 @@
 
     .bar-logo
       padding-left: 4rem
+
+  // maximum and minimum with a small triangle each (up = warm, down = cool): plain CSS, no glyph from a font
+  .tri
+    display: inline-block
+    width: 0
+    height: 0
+    margin-right: 0.22em
+    vertical-align: middle
+    border-left: 0.27em solid transparent
+    border-right: 0.27em solid transparent
+    &.up
+      border-bottom: 0.46em solid #FF9A6B
+    &.down
+      border-top: 0.46em solid #8CC8FF
+  .lo
+    margin-left: 0.7em

@@ -1,9 +1,10 @@
 import { useTranslation } from 'react-i18next';
 import { useView } from '../../hooks/view-context';
 import { barShadow } from '../../util/theme';
-import { tempShort, tempText } from '../../util/units';
+import { tempText } from '../../util/units';
 import { dayLabel } from '../../util/date';
 import Icon from '../icon';
+import Range from '../range';
 import Company from '../company';
 import { cityScale } from '../now';
 import './style.sass';
@@ -29,7 +30,7 @@ function VBar() {
       )}
       {settings.showDescription && <div className="description" style={{ color: theme.muted }}>{text}</div>}
       {hasMinMax && (
-        <div className="range">{`${tempShort(weather.min)}/${tempShort(weather.max)}`}</div>
+        <div className="range"><Range min={weather.min} max={weather.max} /></div>
       )}
       {days.length > 0 && (
         <div className="days" style={well}>
@@ -41,7 +42,7 @@ function VBar() {
                   <span className="name" style={{ color: theme.muted }}>{label.day}</span>
                   <Icon name={day.condition.icon} size={5.5} />
                 </div>
-                <div className="temps">{`${tempShort(day.max)}/${tempShort(day.min)}`}</div>
+                <div className="temps"><Range min={day.min} max={day.max} /></div>
               </div>
             );
           })}

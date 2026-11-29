@@ -26,7 +26,7 @@ function BarH() {
       <WeatherIcon name={iconOf(weather.code, weather.day)} size={8.4} />
       <div className="temp">{`${weather.temp}°${weather.unit}`}</div>
       <div className="city">{weather.city}</div>
-      {weather.min !== null && weather.max !== null && <div className="minmax">{`${weather.min}°/${weather.max}°`}</div>}
+      {weather.min !== null && weather.max !== null && <div className="minmax"><span className="hi"><i className="tri up" />{`${weather.max}°`}</span><span className="lo"><i className="tri down" />{`${weather.min}°`}</span></div>}
       <div className="details-line">{details.map((d) => <span className="detail" key={d}>{d}</span>)}</div>
     </div>
   );
