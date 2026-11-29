@@ -1,4 +1,5 @@
-export const degrees = (n) => (n === null || n === undefined ? '' : `${n}°`);
+/** "23°", or "23°C" when the unit letter is given (the main temperature). */
+export const degrees = (n, unit) => (n === null || n === undefined ? '' : `${n}°${unit || ''}`);
 
 /** City font size (rem): the base, reduced by up to two steps (x0.85) when the name would not fit `width` rem; floor 4. */
 export function cityFont(city, base, width) {

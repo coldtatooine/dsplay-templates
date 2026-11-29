@@ -6,10 +6,11 @@ A React [HTML-based template](https://developers.dsplay.tv/docs/html-templates) 
 
 ## Template variables
 
+**Temperature unit:** not a template variable. It is chosen in the Weather media; the media data carries `weather.unit` (`C` or `F`) and the temperatures already converted. The template only writes them with the unit letter (`23°C`, `73°F`) and treats a missing `weather.unit` as Celsius.
+
 | Key | Type | Default | Description |
 |---|---|---|---|
-| `unit` | `celsius` \| `fahrenheit` | `celsius` | Temperature unit. Unidade de temperatura / Temperature unit / Unidad de temperatura |
-| `wind_unit` | `kmh` \| `ms` | `kmh` | Wind unit, independent of `unit`: km/h = m/s × 3.6 (integer); m/s with one decimal. Unidade do vento / Wind unit / Unidad del viento |
+| `wind_unit` | `kmh` \| `ms` | `kmh` | Wind unit, independent of the temperature unit: km/h = m/s × 3.6 (integer); m/s with one decimal. Unidade do vento / Wind unit / Unidad del viento |
 | `show_city`, `show_description`, `show_min_max`, `show_details` | bool | `true` | What the `now` card shows. Mostrar cidade, descrição, mínima e máxima, umidade/vento/sol |
 | `theme` | `light` \| `dark` \| `custom` | `light` | Tema / Theme / Tema |
 | `relief_strength` | `normal` \| `strong` | `normal` | Intensidade do relevo / Relief strength / Intensidad del relieve |
@@ -24,7 +25,7 @@ A React [HTML-based template](https://developers.dsplay.tv/docs/html-templates) 
 ## Local development
 
 `npx npm@11.6.2 install && npm start` (port 5185). `public/dsplay-data.js` builds the mock media from URL parameters:
-`?code=500&night=1&days=5&empty=1&outdated=1&locale=en_US&city=...` plus any template variable (`theme=dark`, `unit=fahrenheit`, `wind_unit=ms`, `show_logo=false`, `logo_url=...`).
+`?code=500&night=1&days=5&empty=1&outdated=1&locale=en_US&city=...` plus any template variable (`theme=dark`, `unit=F`, `wind_unit=ms`, `show_logo=false`, `logo_url=...`).
 
 ## Packing
 

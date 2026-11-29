@@ -35,7 +35,7 @@ function Screen() {
 
   const view = useMemo(
     () => ({
-      theme: settings.theme, stage, settings, remPx: stage.remPx, logo, weather,
+      theme: settings.theme, stage, settings: { ...settings, unit: weather.unit || 'C' }, remPx: stage.remPx, logo, weather,
     }),
     [settings, stage, logo, weather],
   );

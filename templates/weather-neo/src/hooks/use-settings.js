@@ -7,7 +7,6 @@ const first = (...values) => values.find((v) => v !== undefined && v !== null &&
 
 /** Every template variable of weather-neo (spec weather-base section 6 + weather-neo section 7). */
 export default function useSettings() {
-  const unitVar = String(useTemplateVal('unit', 'celsius') || '').toLowerCase();
   const windUnitVar = String(useTemplateVal('wind_unit', 'kmh') || '').toLowerCase();
   const showCity = useTemplateBoolVal('show_city', true);
   const showDescription = useTemplateBoolVal('show_description', true);
@@ -40,7 +39,6 @@ export default function useSettings() {
   });
 
   return {
-    unit: unitVar === 'fahrenheit' ? 'fahrenheit' : 'celsius',
     windUnit: windUnitVar === 'ms' ? 'ms' : 'kmh',
     showCity,
     showDescription,

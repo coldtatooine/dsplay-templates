@@ -15,14 +15,13 @@ function BarV() {
   } = useView();
   const { current } = data;
   const cond = conditionOf(current.code, data.day);
-  const unit = settings.unit;
   const hasRange = Number.isFinite(current.min) && Number.isFinite(current.max);
   return (
     <div className="bar-v" style={{ color: theme.text }}>
       <Icon name={cond.icon} size={14} className="v-icon" />
-      <div className="v-temp">{`${temperature(current.temp, unit)}°`}</div>
+      <div className="v-temp">{`${temperature(current.temp)}°${settings.unit}`}</div>
       {settings.showMinMax && hasRange && (
-        <div className="v-mm" style={{ color: theme.muted }}>{`${temperature(current.min, unit)}°/${temperature(current.max, unit)}°`}</div>
+        <div className="v-mm" style={{ color: theme.muted }}>{`${temperature(current.min)}°/${temperature(current.max)}°`}</div>
       )}
       {settings.showCity && data.city && <div className="v-city">{data.city}</div>}
       {settings.showDescription && <div className="v-desc" style={{ color: theme.muted }}>{conditionText(t, cond, current.description)}</div>}
@@ -35,8 +34,8 @@ function BarV() {
               <div className="v-row">
                 <Icon name={conditionOf(d.code, true).icon} size={6} />
                 <div className="v-mmx">
-                  <div className="v-max">{`${temperature(d.max, unit)}°`}</div>
-                  <div className="v-min" style={{ color: theme.muted }}>{`${temperature(d.min, unit)}°`}</div>
+                  <div className="v-max">{`${temperature(d.max)}°`}</div>
+                  <div className="v-min" style={{ color: theme.muted }}>{`${temperature(d.min)}°`}</div>
                 </div>
               </div>
             </div>

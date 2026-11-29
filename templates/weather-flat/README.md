@@ -17,9 +17,10 @@ Weather forecast for old devices (Android 6 / Chrome 45): flat colors, thin bord
 
 ## Template variables
 
+**Temperature unit:** not a template variable. It is chosen in the Weather media; the media data carries `weather.unit` (`C` or `F`) and the temperatures already converted. The template only writes them with the unit letter (`23°C`, `73°F`) and treats a missing `weather.unit` as Celsius.
+
 | Key | Type | Default | Description |
 |---|---|---|---|
-| `unit` | `celsius` \| `fahrenheit` | `celsius` | Temperature unit (**Unidade de temperatura / Temperature unit / Unidad de temperatura**). |
 | `wind_unit` | `kmh` \| `ms` | `kmh` | Wind unit (**Unidade do vento / Wind unit / Unidad del viento**; options km/h \| m/s). The service sends m/s: `kmh` = m/s × 3.6, integer; `ms` = m/s with one decimal. Independent of `unit`; no mph. |
 | `show_city` | boolean | `true` | Show the city. |
 | `show_description` | boolean | `true` | Show the condition text. |
@@ -47,7 +48,7 @@ npm install
 npm start      # http://localhost:5187
 ```
 
-`public/dsplay-data.js` is the dev mock; scenarios by URL (keys listed at its top): `?code=500&night=1&unit=fahrenheit&wind=ms&days=3&theme=dark`, `?result=none`, `?outdated=1`, `?logo=1`, `?showlogo=0`...
+`public/dsplay-data.js` is the dev mock; scenarios by URL (keys listed at its top): `?code=500&night=1&unit=F&wind=ms&days=3&theme=dark`, `?result=none`, `?outdated=1`, `?logo=1`, `?showlogo=0`...
 
 ## Packing (release build)
 

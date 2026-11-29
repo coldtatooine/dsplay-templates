@@ -46,7 +46,7 @@ function Screen() {
   const data = useMemo(() => parseMedia(media, new Date()), [media]);
   const view = useMemo(
     () => ({
-      theme: settings.theme, stage, settings, remPx: stage.remPx, logo, data, locale,
+      theme: settings.theme, stage, settings: { ...settings, unit: data ? data.unit : 'C' }, remPx: stage.remPx, logo, data, locale,
     }),
     [settings, stage, logo, data, locale],
   );

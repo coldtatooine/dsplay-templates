@@ -1,14 +1,18 @@
-// Temperatures arrive in Celsius; wind in m/s (assumed, spec weather-base section 1).
+// Temperatures arrive already in the media's unit (weather.unit, "C" or "F"); wind in m/s (assumed).
 
 export const isNumber = (value) => value !== null && value !== undefined && value !== '' && Number.isFinite(Number(value));
 
-/** "27º" in the chosen unit (integer), or '' without a number. */
-export function tempText(celsius, unit) {
-  if (!isNumber(celsius)) {
-    return '';
-  }
-  const c = Number(celsius);
-  return `${Math.round(unit === 'fahrenheit' ? (c * 9) / 5 + 32 : c)}º`;
+/** The unit the media chose ("C" or "F"); the platform sends the values already in it. Anything else, or nothing, is Celsius. */
+export const unitOf = (raw) => (String(raw || '').trim().toUpperCase().charAt(0) === 'F' ? 'F' : 'C');
+
+/** "27°" (integer, no conversion: the value arrives in the media's unit), or '' without a number. For lists where the unit is already on screen. */
+export function tempShort(value) {
+  return isNumber(value) ? `${Math.round(Number(value))}°` : '';
+}
+
+/** "27°C" / "80°F": the value with its unit letter. */
+export function tempText(value, unit) {
+  return isNumber(value) ? `${tempShort(value)}${unitOf(unit)}` : '';
 }
 
 /**

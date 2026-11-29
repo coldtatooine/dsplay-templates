@@ -40,9 +40,9 @@ function BarH() {
     <div className={`bar-h${compact ? ' compact' : ''}${anim}`} style={{ backgroundColor: background, color: ink }}>
       {city && <div className="city">{city}</div>}
       <WeatherIcon name={iconName(group.icon, day)} size={compact ? 8 : 6.4} />
-      <div className="temp">{degrees(toUnit(current.temp, settings.unit))}</div>
+      <div className="temp">{degrees(toUnit(current.temp), settings.unit)}</div>
       {settings.showMinMax && !compact && (
-        <div className="minmax" style={{ color: muted }}>{degrees(toUnit(current.min, settings.unit))}/{degrees(toUnit(current.max, settings.unit))}</div>
+        <div className="minmax" style={{ color: muted }}>{degrees(toUnit(current.min))}/{degrees(toUnit(current.max))}</div>
       )}
       {showDescription && <div className="description" style={{ color: muted }}>{description}</div>}
       {line && <div className="details" style={{ color: muted }}>{line}</div>}
@@ -55,7 +55,7 @@ function BarH() {
             <div className="forecast-day" key={i}>
               <span className="d">{info ? info.weekday : ''}</span>
               <WeatherIcon name={iconName(groupOf(item.code).icon, true)} size={compact ? 5 : 6.4} />
-              <span className="m">{degrees(toUnit(item.max, settings.unit))}</span>
+              <span className="m">{degrees(toUnit(item.max))}</span>
             </div>
           );
         })}

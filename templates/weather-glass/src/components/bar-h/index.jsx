@@ -20,7 +20,6 @@ function BarH() {
   const thin = stage.remPx * stage.h < 70;
   const { current } = data;
   const cond = conditionOf(current.code, data.day);
-  const unit = settings.unit;
   const hasRange = Number.isFinite(current.min) && Number.isFinite(current.max);
   const size = thin
     ? {
@@ -33,10 +32,10 @@ function BarH() {
     <div className={`bar-h${thin ? ' thin' : ''}`} style={{ color: theme.text }}>
       {settings.showCity && data.city && <div className="b-city" style={{ fontSize: `${size.city}rem`, maxWidth: thin ? 'none' : '16rem' }}>{data.city}</div>}
       <Icon name={cond.icon} size={size.icon} className="b-icon" />
-      <div className="b-temp" style={{ fontSize: `${size.temp}rem` }}>{`${temperature(current.temp, unit)}°`}</div>
+      <div className="b-temp" style={{ fontSize: `${size.temp}rem` }}>{`${temperature(current.temp)}°${settings.unit}`}</div>
       {thin && settings.showMinMax && hasRange && (
         <div className="b-mm" style={{ fontSize: `${size.mm}rem`, color: theme.muted }}>
-          {`${temperature(current.min, unit)}°/${temperature(current.max, unit)}°`}
+          {`${temperature(current.min)}°/${temperature(current.max)}°`}
         </div>
       )}
       <div className="b-desc" style={{ fontSize: `${size.mm}rem`, color: theme.muted }}>
@@ -49,7 +48,7 @@ function BarH() {
             <div className="b-day" key={d.date + String(i)}>
               <span className="b-dow" style={{ fontSize: `${size.day}rem` }}>{label ? label.day : ''}</span>
               <Icon name={conditionOf(d.code, true).icon} size={size.dIcon} />
-              <span className="b-max" style={{ fontSize: `${size.dMax}rem` }}>{`${temperature(d.max, unit)}°`}</span>
+              <span className="b-max" style={{ fontSize: `${size.dMax}rem` }}>{`${temperature(d.max)}°`}</span>
             </div>
           );
         })}

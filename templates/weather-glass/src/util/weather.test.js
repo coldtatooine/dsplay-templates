@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import {
-  conditionOf, isDay, parseMedia, temperature, windOf,
+  conditionOf, isDay, parseMedia, temperature, unitOf, windOf,
 } from './weather';
 import { dayLabel } from './date';
 
@@ -48,10 +48,17 @@ describe('day and night', () => {
 });
 
 describe('units', () => {
-  it('temperature: celsius or fahrenheit, integer', () => {
-    expect(temperature(23, 'celsius')).toBe(23);
-    expect(temperature(23, 'fahrenheit')).toBe(73);
-    expect(temperature(-0.4, 'celsius')).toBe(-0);
+  it('temperature: rounded as it arrives (already in the media unit)', () => {
+    expect(temperature(23)).toBe(23);
+    expect(temperature(73.4)).toBe(73);
+    expect(temperature(-0.4)).toBe(-0);
+  });
+
+  it('unitOf: the media unit, Celsius when missing or unknown', () => {
+    expect(unitOf('F')).toBe('F');
+    expect(unitOf('fahrenheit')).toBe('F');
+    expect(unitOf(undefined)).toBe('C');
+    expect(unitOf('kelvin')).toBe('C');
   });
 
   it('wind km/h = m/s x 3.6 integer; m/s with one decimal; independent of the temperature unit', () => {

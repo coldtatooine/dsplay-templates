@@ -14,7 +14,7 @@ function Day({
   day, today, variant, sizes, bare, style,
 }) {
   const { t } = useTranslation();
-  const { theme, settings, locale } = useView();
+  const { theme, locale } = useView();
   const label = dayLabel(day.date, locale);
   const cond = conditionOf(day.code, true);
   const film = theme.film;
@@ -35,8 +35,8 @@ function Day({
       </div>
       <Icon name={cond.icon} size={sizes.icon} />
       <div className="mm">
-        <div className="max" style={{ fontSize: `${sizes.max}rem` }}>{`${temperature(day.max, settings.unit)}°`}</div>
-        {sizes.min && <div className="min" style={{ fontSize: `${sizes.min}rem`, opacity: 0.8 }}>{`${temperature(day.min, settings.unit)}°`}</div>}
+        <div className="max" style={{ fontSize: `${sizes.max}rem` }}>{`${temperature(day.max)}°`}</div>
+        {sizes.min && <div className="min" style={{ fontSize: `${sizes.min}rem`, opacity: 0.8 }}>{`${temperature(day.min)}°`}</div>}
       </div>
     </div>
   );

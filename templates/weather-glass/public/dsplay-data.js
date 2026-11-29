@@ -1,7 +1,7 @@
 // Mock data for local development only (never shipped as the real data).
-// Try a scenario by URL, e.g. http://localhost:5186/?code=500&night=1&unit=fahrenheit&days=3
+// Try a scenario by URL, e.g. http://localhost:5186/?code=500&night=1&unit=F&days=3
 //   code=200|300|500|600|700|800|801|804|900 (current weather code; the forecast cycles through other codes)   night=1
-//   days=0..7 (the forecast has 5 days by default; the template shows at most 5)   unit=celsius|fahrenheit   windunit=kmh|ms   wind=<m/s>|none
+//   days=0..7 (the forecast has 5 days by default; the template shows at most 5)   unit=C|F   windunit=kmh|ms   wind=<m/s>|none
 //   theme=dark|light|custom   bg=<css color> (with theme=custom)   solid=1 (weather_background=solid)   photo=1 (background photo)
 //   fx=off (glass_effect=off)   city=<long name>   none=1 (no data)   outdated=1|nodata   humidity=none   sun=none   logo=1|broken   logourl=   showlogo=0
 //   details=0 desc=0 minmax=0 showcity=0   debug=1   locale=pt_br
@@ -31,6 +31,10 @@ var night = q('night', '0') === '1';
 var windValue = q('wind', '4.58');
 var count = Number(q('days', 5));
 
+// The unit is chosen in the media: the platform sends the values already in it, plus which unit it is (unit=C|F here).
+var unit = String(q('unit', 'C')).toUpperCase().charAt(0) === 'F' ? 'F' : 'C';
+function inUnit(c) { return unit === 'F' ? Math.round(c * 9 / 5 + 32) : c; }
+
 var forecast = [];
 for (var i = 0; i < count; i += 1) {
   var date = new Date(2026, 10, 15 + i);
@@ -38,8 +42,8 @@ for (var i = 0; i < count; i += 1) {
     code: codes[i % codes.length],
     description: 'forecast ' + i,
     date: date.getFullYear() + '-' + ('0' + (date.getMonth() + 1)).slice(-2) + '-' + ('0' + date.getDate()).slice(-2),
-    min: 12 + i,
-    max: 27 - i,
+    min: inUnit(12 + i),
+    max: inUnit(27 - i),
   });
 }
 
@@ -49,9 +53,9 @@ var current = {
   humidity: q('humidity', '78') === 'none' ? undefined : 78,
   wind: windValue === 'none' ? undefined : Number(windValue),
   date: '2026-11-15',
-  temp: 23,
-  min: 12,
-  max: 27,
+  temp: inUnit(23),
+  min: inUnit(12),
+  max: inUnit(27),
   sunrise: q('sun', '') === 'none' ? undefined : (night ? '00:01' : '00:00'),
   sunset: q('sun', '') === 'none' ? undefined : (night ? '00:02' : '23:59'),
 };
@@ -66,6 +70,7 @@ var dsplay_media = {
       weather: {
         city: q('city', 'São Paulo'),
         country: 'BR',
+        unit: unit,
         current: current,
         forecast: forecast,
       },
@@ -74,7 +79,6 @@ var dsplay_media = {
 };
 
 var dsplay_template = {
-  unit: q('unit', 'celsius'),
   wind_unit: q('windunit', 'kmh'),
   show_city: flag('showcity', true),
   show_description: flag('desc', true),

@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import {
-  groupOf, iconName, isDay, toUnit, windText, formatDay, readWeather, outdatedLabel, languageOf,
+  groupOf, iconName, isDay, toUnit, unitOf, windText, formatDay, readWeather, outdatedLabel, languageOf,
 } from './weather';
 import { recolor, familyColor } from './palette';
 
@@ -43,10 +43,13 @@ describe('isDay', () => {
 
 describe('units', () => {
   it('converts temperature and wind', () => {
-    expect(toUnit(23, 'celsius')).toBe(23);
-    expect(toUnit(23, 'fahrenheit')).toBe(73);
-    expect(toUnit(-5.4, 'celsius')).toBe(-5);
-    expect(toUnit(undefined, 'celsius')).toBeNull();
+    expect(toUnit(23)).toBe(23);
+    expect(toUnit(73.4)).toBe(73);
+    expect(toUnit(-5.4)).toBe(-5);
+    expect(toUnit(undefined)).toBeNull();
+    expect(unitOf('F')).toBe('F');
+    expect(unitOf('fahrenheit')).toBe('F');
+    expect(unitOf(undefined)).toBe('C');
   });
   it('wind: km/h by default, m/s on request, independent of the temperature unit, no mph', () => {
     expect(windText(4.58, 'kmh', 'pt')).toEqual({ value: '16', label: 'km/h' });

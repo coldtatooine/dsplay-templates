@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { useView } from '../../hooks/view-context';
 import { barShadow } from '../../util/theme';
-import { tempText } from '../../util/units';
+import { tempShort, tempText } from '../../util/units';
 import { dayLabel } from '../../util/date';
 import Icon from '../icon';
 import Company from '../company';
@@ -23,13 +23,13 @@ function VBar() {
   return (
     <div className="vbar" style={{ color: theme.text }}>
       <Icon name={condition.icon} size={12} />
-      <div className="temp">{tempText(weather.temp, settings.unit)}</div>
+      <div className="temp">{tempText(weather.temp, weather.unit)}</div>
       {settings.showCity && weather.city && (
         <div className="city" style={{ fontSize: `${3.2 * cityScale(weather.city)}rem` }}>{weather.city}</div>
       )}
       {settings.showDescription && <div className="description" style={{ color: theme.muted }}>{text}</div>}
       {hasMinMax && (
-        <div className="range">{`${tempText(weather.min, settings.unit)}/${tempText(weather.max, settings.unit)}`}</div>
+        <div className="range">{`${tempShort(weather.min)}/${tempShort(weather.max)}`}</div>
       )}
       {days.length > 0 && (
         <div className="days" style={well}>
@@ -41,7 +41,7 @@ function VBar() {
                   <span className="name" style={{ color: theme.muted }}>{label.day}</span>
                   <Icon name={day.condition.icon} size={5.5} />
                 </div>
-                <div className="temps">{`${tempText(day.max, settings.unit)}/${tempText(day.min, settings.unit)}`}</div>
+                <div className="temps">{`${tempShort(day.max)}/${tempShort(day.min)}`}</div>
               </div>
             );
           })}

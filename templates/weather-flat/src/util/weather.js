@@ -59,13 +59,13 @@ export function isDay(current, now) {
 
 const number = (v) => (v === null || v === undefined || v === '' || !Number.isFinite(Number(v)) ? null : Number(v));
 
-/** Temperature in the chosen unit, rounded (Fahrenheit = C x 9/5 + 32). null stays null. */
-export function toUnit(celsius, unit) {
-  const c = number(celsius);
-  if (c === null) {
-    return null;
-  }
-  return Math.round(unit === 'fahrenheit' ? (c * 9) / 5 + 32 : c);
+/** The unit the media chose ("C" or "F"); the platform sends the values already in it. Anything else, or nothing, is Celsius. */
+export const unitOf = (raw) => (String(raw || '').trim().toUpperCase().charAt(0) === 'F' ? 'F' : 'C');
+
+/** Temperature rounded, as it arrives (already in the media's unit). null stays null. */
+export function toUnit(value) {
+  const n = number(value);
+  return n === null ? null : Math.round(n);
 }
 
 /**
@@ -141,6 +141,7 @@ export function readWeather(media, now) {
   return {
     ok: true,
     city: plainText(weather.city),
+    unit: unitOf(weather.unit),
     current,
     forecast,
     outdated,

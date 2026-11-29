@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useView } from '../../hooks/view-context';
 import { reliefShadow } from '../../util/theme';
-import { tempText } from '../../util/units';
+import { tempShort, tempText } from '../../util/units';
 import Disc from '../disc';
 import Company from '../company';
 import Details from '../details';
@@ -62,11 +62,11 @@ function Now() {
       </div>
       <div className="main">
         <Disc name={condition.icon} size={DISC[set]} />
-        <div className="temp" style={{ fontSize: `${TEMP[set]}rem` }}>{tempText(weather.temp, settings.unit)}</div>
+        <div className="temp" style={{ fontSize: `${TEMP[set]}rem` }}>{tempText(weather.temp, weather.unit)}</div>
         {set === 'wide' && hasMinMax && (
           <div className="range" style={{ color: theme.muted }}>
-            <div>{`${t('MAX')} ${tempText(weather.max, settings.unit)}`}</div>
-            <div>{`${t('MIN')} ${tempText(weather.min, settings.unit)}`}</div>
+            <div>{`${t('MAX')} ${tempShort(weather.max)}`}</div>
+            <div>{`${t('MIN')} ${tempShort(weather.min)}`}</div>
           </div>
         )}
       </div>
@@ -75,7 +75,7 @@ function Now() {
           {settings.showDescription && !hideDescription && <div className="description">{text}</div>}
           {hasMinMax && (
             <div className="range" style={{ color: theme.muted }}>
-              {`${t('MAX')} ${tempText(weather.max, settings.unit)} · ${t('MIN')} ${tempText(weather.min, settings.unit)}`}
+              {`${t('MAX')} ${tempShort(weather.max)} · ${t('MIN')} ${tempShort(weather.min)}`}
             </div>
           )}
         </div>

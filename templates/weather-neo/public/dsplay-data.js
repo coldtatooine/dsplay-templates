@@ -1,4 +1,4 @@
-// Mock data for local development. Scenarios by URL, e.g. http://localhost:5185/?code=500&night=1&unit=fahrenheit&days=5
+// Mock data for local development. Scenarios by URL, e.g. http://localhost:5185/?code=500&night=1&unit=F&days=5
 //   code=800|801|804|500|600|700|300|200|900   night=1   days=0..5 (forecast entries)   empty=1 (no media.result)
 //   outdated=1   locale=en_US   plus any template variable: theme=dark, relief_strength=strong, show_logo=false, logo_url=...
 (function () {
@@ -13,6 +13,10 @@
   function pad(n) { return n < 10 ? '0' + n : String(n); }
   function ymd(date) { return date.getFullYear() + '-' + pad(date.getMonth() + 1) + '-' + pad(date.getDate()); }
 
+  // The unit is chosen in the media: the platform sends the values already in it, plus which unit it is (unit=C|F here).
+  var unit = String(query.unit || 'C').toUpperCase().charAt(0) === 'F' ? 'F' : 'C';
+  function inUnit(celsius) { return unit === 'F' ? Math.round(celsius * 9 / 5 + 32) : celsius; }
+
   var code = Number(query.code || 500);
   var night = query.night === '1';
   var days = query.days === undefined ? 5 : Number(query.days);
@@ -25,8 +29,8 @@
       code: codes[i % codes.length],
       description: 'forecast',
       date: ymd(d),
-      min: 12 + i,
-      max: 27 + i * 2 - (i % 2) * 3,
+      min: inUnit(12 + i),
+      max: inUnit(27 + i * 2 - (i % 2) * 3),
     });
   }
 
@@ -48,6 +52,7 @@
         weather: {
           city: query.city || 'Auerbach in der Oberpfalz',
           country: 'DE',
+          unit: unit,
           current: {
             code: code,
             description: 'Service description',
@@ -55,10 +60,10 @@
             humidity: 78,
             wind: 4.58,
             date: ymd(new Date()),
-            value: 23,
-            temp: 23,
-            min: 12,
-            max: 27,
+            value: inUnit(23),
+            temp: inUnit(23),
+            min: inUnit(12),
+            max: inUnit(27),
             sunrise: night ? '23:58' : '00:01',
             sunset: night ? '23:59' : '23:57',
           },
@@ -68,9 +73,9 @@
     },
   };
 
-  var template = { unit: 'celsius' };
+  var template = {};
   Object.keys(query).forEach(function (key) {
-    if (['code', 'night', 'days', 'empty', 'outdated', 'locale', 'city', 'show_outdated', 'measure'].indexOf(key) < 0) {
+    if (['unit', 'code', 'night', 'days', 'empty', 'outdated', 'locale', 'city', 'show_outdated', 'measure'].indexOf(key) < 0) {
       template[key] = query[key];
     }
   });

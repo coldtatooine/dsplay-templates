@@ -23,9 +23,9 @@ function BarV() {
   return (
     <div className={`bar-v${anim}`} style={{ backgroundColor: background, color: ink }}>
       <WeatherIcon name={iconName(group.icon, day)} size={14} />
-      <div className="temp">{degrees(toUnit(current.temp, settings.unit))}</div>
+      <div className="temp">{degrees(toUnit(current.temp), settings.unit)}</div>
       {settings.showMinMax && (
-        <div className="minmax" style={{ color: muted }}>{degrees(toUnit(current.min, settings.unit))}/{degrees(toUnit(current.max, settings.unit))}</div>
+        <div className="minmax" style={{ color: muted }}>{degrees(toUnit(current.min))}/{degrees(toUnit(current.max))}</div>
       )}
       {settings.showCity && weather.city && <div className="city">{weather.city}</div>}
       {settings.showDescription && stage.h >= 150 && <div className="description" style={{ color: muted }}>{description}</div>}
@@ -39,8 +39,8 @@ function BarV() {
               <div className="cell">
                 <WeatherIcon name={iconName(groupOf(item.code).icon, true)} size={6} />
                 <div className="range">
-                  <span className="hi">{degrees(toUnit(item.max, settings.unit))}</span>
-                  <span className="low" style={{ color: muted }}>{degrees(toUnit(item.min, settings.unit))}</span>
+                  <span className="hi">{degrees(toUnit(item.max))}</span>
+                  <span className="low" style={{ color: muted }}>{degrees(toUnit(item.min))}</span>
                 </div>
               </div>
             </div>

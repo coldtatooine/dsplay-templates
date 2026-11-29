@@ -16,7 +16,6 @@ const legacy = (template, group) => LEGACY[group].map((key) => template && templ
  */
 export default function useSettings() {
   const template = useTemplate();
-  const unit = useTemplateVal('unit', 'celsius');
   const windUnit = useTemplateVal('wind_unit', 'kmh');
   const showCity = useTemplateBoolVal('show_city', true);
   const showDescription = useTemplateBoolVal('show_description', true);
@@ -47,7 +46,6 @@ export default function useSettings() {
   }
 
   return {
-    unit: unit === 'fahrenheit' ? 'fahrenheit' : 'celsius',
     windUnit: windUnit === 'ms' ? 'ms' : 'kmh',
     showCity,
     showDescription,

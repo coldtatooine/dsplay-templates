@@ -19,9 +19,9 @@ function NowCard({ rect, sizes, withDescription }) {
   const background = solid ? theme.primary : familyColor(group.family, day);
   const ink = solid ? theme.onPrimary : '#FFFFFF';
   const muted = solid ? ink : MUTED;
-  const temp = toUnit(current.temp, settings.unit);
-  const min = toUnit(current.min, settings.unit);
-  const max = toUnit(current.max, settings.unit);
+  const temp = toUnit(current.temp);
+  const min = toUnit(current.min);
+  const max = toUnit(current.max);
   const description = group.group === 'unknown' && current.description ? current.description : t(group.text);
   const details = detailsOf(current, settings.windUnit, weather.locale);
   const line = [
@@ -46,7 +46,7 @@ function NowCard({ rect, sizes, withDescription }) {
       )}
       <div className="main">
         <WeatherIcon name={iconName(group.icon, day)} size={sizes.icon} />
-        <div className="temp" style={{ fontSize: `${sizes.temp}rem` }}>{degrees(temp)}</div>
+        <div className="temp" style={{ fontSize: `${sizes.temp}rem` }}>{degrees(temp, settings.unit)}</div>
       </div>
       {settings.showMinMax && (
         <div className="minmax" style={{ fontSize: `${sizes.minmax}rem`, color: muted }}>

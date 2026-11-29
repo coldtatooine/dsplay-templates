@@ -1,13 +1,23 @@
 import { describe, it, expect } from 'vitest';
-import { tempText, windText } from './units';
+import { tempShort, tempText, unitOf, windText } from './units';
 
 describe('tempText', () => {
-  it('rounds and converts', () => {
-    expect(tempText(23, 'celsius')).toBe('23º');
-    expect(tempText(22.6, 'celsius')).toBe('23º');
-    expect(tempText(23, 'fahrenheit')).toBe('73º');
-    expect(tempText(0, 'fahrenheit')).toBe('32º');
-    expect(tempText(undefined, 'celsius')).toBe('');
+  it('writes the value as it arrives, with the media unit letter', () => {
+    expect(tempText(23, 'C')).toBe('23°C');
+    expect(tempText(22.6, 'C')).toBe('23°C');
+    expect(tempText(73, 'F')).toBe('73°F');
+    expect(tempText(0, 'F')).toBe('0°F');
+    expect(tempText(undefined, 'C')).toBe('');
+  });
+  it('treats a missing or unknown unit as Celsius', () => {
+    expect(tempText(23)).toBe('23°C');
+    expect(unitOf('fahrenheit')).toBe('F');
+    expect(unitOf('f')).toBe('F');
+    expect(unitOf('kelvin')).toBe('C');
+  });
+  it('tempShort has no letter', () => {
+    expect(tempShort(27.4)).toBe('27°');
+    expect(tempShort('')).toBe('');
   });
 });
 

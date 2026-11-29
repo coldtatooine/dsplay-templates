@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useView } from '../../hooks/view-context';
 import { barShadow } from '../../util/theme';
-import { tempText } from '../../util/units';
+import { tempShort, tempText } from '../../util/units';
 import { dayLabel } from '../../util/date';
 import Icon from '../icon';
 import Company from '../company';
@@ -42,7 +42,7 @@ function Bar() {
       <div className="day" key={day.date} style={set === 'a' ? well : { borderColor: theme.dark }}>
         <span className="name" style={{ color: theme.muted }}>{label.day}</span>
         <Icon name={day.condition.icon} size={set === 'a' ? 5 : 4.4} />
-        <span className="max">{tempText(day.max, settings.unit)}</span>
+        <span className="max">{tempShort(day.max)}</span>
       </div>
     );
   });
@@ -50,11 +50,11 @@ function Bar() {
   return (
     <div className={`bar${tight ? ` tight${tight}` : ''}`} style={{ color: theme.text }}>
       <div className="now-icon"><Icon name={weather.condition.icon} size={set === 'a' ? 6.4 : (tight >= 2 ? 5.2 : 6)} /></div>
-      <div className="temp">{tempText(weather.temp, settings.unit)}</div>
+      <div className="temp">{tempText(weather.temp, weather.unit)}</div>
       {settings.showCity && weather.city && <div className="city" ref={city}>{weather.city}</div>}
       {hasMinMax && (
         <div className="range" style={{ color: theme.muted }}>
-          {`${tempText(weather.min, settings.unit)}/${tempText(weather.max, settings.unit)}`}
+          {`${tempShort(weather.min)}/${tempShort(weather.max)}`}
         </div>
       )}
       {days.length > 0 && (set === 'a'

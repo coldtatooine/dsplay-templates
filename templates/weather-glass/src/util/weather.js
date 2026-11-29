@@ -39,7 +39,11 @@ export function isDay(current, now) {
 }
 
 /** Celsius as given, or Fahrenheit rounded; always an integer. */
-export const temperature = (celsius, unit) => Math.round(unit === 'fahrenheit' ? (celsius * 9) / 5 + 32 : celsius);
+/** The unit the media chose ("C" or "F"); the platform sends the values already in it. Anything else, or nothing, is Celsius. */
+export const unitOf = (raw) => (String(raw || '').trim().toUpperCase().charAt(0) === 'F' ? 'F' : 'C');
+
+/** Temperature rounded, as it arrives (already in the media's unit). */
+export const temperature = (value) => Math.round(value);
 
 /**
  * The wind (spec weather-base 1): the service gives m/s. `kmh` (default) = m/s x 3.6, an integer; `ms` = m/s with one decimal (the decimal
@@ -88,6 +92,7 @@ export function parseMedia(media, now) {
     }));
   return {
     city: String(weather.city || ''),
+    unit: unitOf(weather.unit),
     current: {
       code: current.code,
       description: String(current.description || ''),

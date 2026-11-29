@@ -36,7 +36,6 @@ function Now({ box, s }) {
   } = useView();
   const { current } = data;
   const cond = conditionOf(current.code, data.day);
-  const unit = settings.unit;
   const hasRange = Number.isFinite(current.min) && Number.isFinite(current.max);
   const line = s.line && settings.showDetails ? detailsLine(t, data, settings, locale) : '';
   const seal = data.outdatedAt
@@ -50,11 +49,11 @@ function Now({ box, s }) {
         {settings.showCity && data.city && <div className="city" style={{ fontSize: `${s.city}rem` }}>{data.city}</div>}
         <div className="now-main">
           <Icon name={cond.icon} size={s.icon} />
-          <div className="temp" style={{ fontSize: `${s.temp}rem` }}>{`${temperature(current.temp, unit)}°`}</div>
+          <div className="temp" style={{ fontSize: `${s.temp}rem` }}>{`${temperature(current.temp)}°${settings.unit}`}</div>
         </div>
         {settings.showMinMax && hasRange && (
           <div className="minmax" style={{ fontSize: `${s.minmax}rem`, color: theme.muted }}>
-            {`${t('MAX')} ${temperature(current.max, unit)}°  ${t('MIN')} ${temperature(current.min, unit)}°`}
+            {`${t('MAX')} ${temperature(current.max)}°  ${t('MIN')} ${temperature(current.min)}°`}
           </div>
         )}
         {settings.showDescription && s.desc && (

@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { useMedia } from '@dsplay/react-template-utils';
 import { conditionOf, isDay } from '../util/condition';
-import { isNumber } from '../util/units';
+import { isNumber, unitOf } from '../util/units';
 
 /**
  * media.result -> what the screen needs, or { ok: false } (indisponível).
@@ -37,6 +37,7 @@ export default function useWeather(now) {
     return {
       ok: true,
       city: String(weather.city || ''),
+      unit: unitOf(weather.unit),
       temp: Number(current.temp),
       min: isNumber(current.min) ? Number(current.min) : null,
       max: isNumber(current.max) ? Number(current.max) : null,

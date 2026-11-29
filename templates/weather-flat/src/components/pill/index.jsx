@@ -19,8 +19,8 @@ function Pill({
   const ink = today ? theme.onPrimary : theme.text;
   const muted = today ? theme.onPrimary : theme.muted;
   const lightCard = !today && luminance(theme.card) > 0.4;
-  const max = degrees(toUnit(day.max, settings.unit));
-  const min = degrees(toUnit(day.min, settings.unit));
+  const max = degrees(toUnit(day.max));
+  const min = degrees(toUnit(day.min));
   const style = {
     ...rectStyle(rect),
     backgroundColor: today ? theme.primary : theme.card,

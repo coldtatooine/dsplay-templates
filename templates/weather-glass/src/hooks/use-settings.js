@@ -12,7 +12,6 @@ const pick = (value, allowed, fallback) => (allowed.indexOf(value) !== -1 ? valu
 /** Every template variable (spec weather-base 6 and weather-glass 6). The forecast is always 5 days: no variable. */
 export default function useSettings() {
   const template = useTemplate();
-  const unit = pick(String(useTemplateVal('unit', 'celsius')).toLowerCase(), ['celsius', 'fahrenheit'], 'celsius');
   const windUnit = pick(String(useTemplateVal('wind_unit', 'kmh')).toLowerCase(), ['kmh', 'ms'], 'kmh');
   const showCity = useTemplateBoolVal('show_city', true);
   const showDescription = useTemplateBoolVal('show_description', true);
@@ -46,7 +45,6 @@ export default function useSettings() {
   });
 
   return {
-    unit,
     windUnit,
     showCity,
     showDescription,

@@ -1,6 +1,6 @@
 import { useView } from '../../hooks/view-context';
 import { reliefShadow } from '../../util/theme';
-import { tempText } from '../../util/units';
+import { tempShort } from '../../util/units';
 import { dayLabel } from '../../util/date';
 import Icon from '../icon';
 import './style.sass';
@@ -13,7 +13,7 @@ export const daysShown = (weather) => Math.min(5, weather.forecast.length);
  * Landscape: rows; the others: columns.
  */
 function Forecast() {
-  const { settings, theme, stage, weather, locale } = useView();
+  const { theme, stage, weather, locale } = useView();
   const count = daysShown(weather);
   if (count <= 0) {
     return null;
@@ -37,8 +37,8 @@ function Forecast() {
             </div>
             <Icon name={day.condition.icon} size={stage.set === 'land' ? 10 : 8} />
             <div className="temps">
-              <span className="max">{tempText(day.max, settings.unit)}</span>
-              <span className="min" style={{ color: theme.muted }}>{tempText(day.min, settings.unit)}</span>
+              <span className="max">{tempShort(day.max)}</span>
+              <span className="min" style={{ color: theme.muted }}>{tempShort(day.min)}</span>
             </div>
           </div>
         );
