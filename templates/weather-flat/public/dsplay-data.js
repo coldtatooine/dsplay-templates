@@ -55,16 +55,22 @@ for (var i = 0; i < count; i += 1) {
     humidity: 56,
     wind: 3.99,
     date: isoDay(i),
-    value: inUnit(27 - i),
-    min: inUnit(12 + i),
-    max: inUnit(27 - i + (i % 2)),
+    value: 27 - i,
+    min: 12 + i,
+    max: 27 - i + (i % 2),
   });
 }
 
+var display = {
+  unit: unit,
+  current: { temp: inUnit(23), min: inUnit(12), max: inUnit(27) },
+  forecast: forecast.map(function (f) { return { code: f.code, date: f.date, min: inUnit(f.min), max: inUnit(f.max) }; }),
+};
+
 var weather = {
+  display: display,
   city: q('city', '') === 'long' ? 'Auerbach in der Oberpfalz, Baviera' : 'Lisboa',
   country: 'PT',
-  unit: unit,
   current: {
     code: Number(q('code', 801)),
     description: 'Few clouds',
@@ -72,10 +78,10 @@ var weather = {
     humidity: q('nodetails', '') === '1' ? undefined : 78,
     wind: q('nodetails', '') === '1' ? undefined : Number(q('windms', 4.58)),
     date: isoDay(0),
-    value: inUnit(23),
-    temp: inUnit(23),
-    min: inUnit(12),
-    max: inUnit(27),
+    value: 23,
+    temp: 23,
+    min: 12,
+    max: 27,
     sunrise: q('nodetails', '') === '1' ? undefined : (night ? hhmm(nowMin + 60) : hhmm(nowMin - 180)),
     sunset: q('nodetails', '') === '1' ? undefined : (night ? hhmm(nowMin + 120) : hhmm(nowMin + 180)),
   },

@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { useMedia } from '@dsplay/react-template-utils';
 import { conditionOf, isDay } from '../util/condition';
-import { isNumber, unitOf } from '../util/units';
+import { isNumber, readDisplay, unitOf } from '../util/units';
 
 /**
  * media.result -> what the screen needs, or { ok: false } (indisponível).
@@ -13,7 +13,7 @@ export default function useWeather(now) {
   const result = media && media.result;
 
   return useMemo(() => {
-    const weather = result && result.data && result.data.weather;
+    const weather = readDisplay(result && result.data && result.data.weather);
     const current = weather && weather.current;
     if (!current || !isNumber(current.temp)) {
       return { ok: false };

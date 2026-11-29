@@ -29,8 +29,8 @@
       code: codes[i % codes.length],
       description: 'forecast',
       date: ymd(d),
-      min: inUnit(12 + i),
-      max: inUnit(27 + i * 2 - (i % 2) * 3),
+      min: 12 + i,
+      max: 27 + i * 2 - (i % 2) * 3,
     });
   }
 
@@ -52,7 +52,6 @@
         weather: {
           city: query.city || 'Auerbach in der Oberpfalz',
           country: 'DE',
-          unit: unit,
           current: {
             code: code,
             description: 'Service description',
@@ -60,14 +59,19 @@
             humidity: 78,
             wind: 4.58,
             date: ymd(new Date()),
-            value: inUnit(23),
-            temp: inUnit(23),
-            min: inUnit(12),
-            max: inUnit(27),
+            value: 23,
+            temp: 23,
+            min: 12,
+            max: 27,
             sunrise: night ? '23:58' : '00:01',
             sunset: night ? '23:59' : '23:57',
           },
           forecast: forecast,
+          display: {
+            unit: unit,
+            current: { temp: inUnit(23), min: inUnit(12), max: inUnit(27), sunrise: night ? '23:58' : '00:01', sunset: night ? '23:59' : '23:57' },
+            forecast: forecast.map(function (f) { return { code: f.code, date: f.date, min: inUnit(f.min), max: inUnit(f.max) }; }),
+          },
         },
       },
     },

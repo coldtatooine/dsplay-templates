@@ -45,7 +45,7 @@ How to check: run the template's dev server and open it at each size in Chrome (
 
 ## Weather templates: the unit belongs to the media
 
-The temperature unit is chosen in the Weather media, not in the template. The template receives the values already in that unit plus which unit they are in, and only writes them (never converts). Until the API sends it, a missing unit means Celsius.
+The temperature unit is chosen in the Weather media, not in the template. The platform answers with `weather.display`: `unit` (`C`/`F`), `current.temp/min/max` already converted, `current.sunrise/sunset` in the location's clock and up to five forecast days. The template only writes them, with the unit letter (never converts, never has a `unit` variable). Without `weather.display` it falls back to the Celsius `weather.current` / `weather.forecast`, which stay as the older templates read them.
 
 ## Verifying a change
 

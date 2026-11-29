@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import {
-  groupOf, iconName, isDay, toUnit, unitOf, windText, formatDay, readWeather, outdatedLabel, languageOf,
+  groupOf, iconName, isDay, toUnit, unitOf, readDisplay, windText, formatDay, readWeather, outdatedLabel, languageOf,
 } from './weather';
 import { recolor, familyColor } from './palette';
 
@@ -124,5 +124,35 @@ describe('palette', () => {
     expect(light).toContain('#B26A00');
     expect(light).toContain('#1F5FA3');
     expect(light).not.toContain('#FFFFFF');
+  });
+});
+
+describe('readDisplay', () => {
+  const weather = () => ({
+    current: { temp: 20, min: 15, max: 24, sunrise: '08:51', sunset: '21:09', humidity: 70 },
+    forecast: [{ date: 'a', min: 1, max: 2 }],
+    display: { unit: 'F', current: { temp: 68, min: 59, max: 75, sunrise: '05:51', sunset: '18:09' }, forecast: [{ date: 'b', min: 57, max: 72 }, { date: 'c', min: 50, max: 60 }] },
+  });
+  it('lays the media-unit values, the local sun and the extra days over the plain fields', () => {
+    const w = readDisplay(weather());
+    expect(w.unit).toBe('F');
+    expect(w.current).toMatchObject({ temp: 68, min: 59, max: 75, sunrise: '05:51', sunset: '18:09', humidity: 70 });
+    expect(w.forecast).toHaveLength(2);
+  });
+  it('without a display block the plain fields stay and the unit is Celsius', () => {
+    const plain = weather();
+    delete plain.display;
+    const w = readDisplay(plain);
+    expect(w.unit).toBe('C');
+    expect(w.current.temp).toBe(20);
+    expect(w.forecast).toHaveLength(1);
+  });
+  it('keeps the plain value where the display one is missing', () => {
+    const w = weather();
+    w.display.current.sunrise = undefined;
+    expect(readDisplay(w).current.sunrise).toBe('08:51');
+  });
+  it('passes an absent weather through', () => {
+    expect(readDisplay(undefined)).toBeUndefined();
   });
 });

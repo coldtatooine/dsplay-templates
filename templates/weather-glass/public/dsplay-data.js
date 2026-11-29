@@ -42,8 +42,8 @@ for (var i = 0; i < count; i += 1) {
     code: codes[i % codes.length],
     description: 'forecast ' + i,
     date: date.getFullYear() + '-' + ('0' + (date.getMonth() + 1)).slice(-2) + '-' + ('0' + date.getDate()).slice(-2),
-    min: inUnit(12 + i),
-    max: inUnit(27 - i),
+    min: 12 + i,
+    max: 27 - i,
   });
 }
 
@@ -53,9 +53,9 @@ var current = {
   humidity: q('humidity', '78') === 'none' ? undefined : 78,
   wind: windValue === 'none' ? undefined : Number(windValue),
   date: '2026-11-15',
-  temp: inUnit(23),
-  min: inUnit(12),
-  max: inUnit(27),
+  temp: 23,
+  min: 12,
+  max: 27,
   sunrise: q('sun', '') === 'none' ? undefined : (night ? '00:01' : '00:00'),
   sunset: q('sun', '') === 'none' ? undefined : (night ? '00:02' : '23:59'),
 };
@@ -70,9 +70,13 @@ var dsplay_media = {
       weather: {
         city: q('city', 'São Paulo'),
         country: 'BR',
-        unit: unit,
         current: current,
         forecast: forecast,
+        display: {
+          unit: unit,
+          current: { temp: inUnit(23), min: inUnit(12), max: inUnit(27) },
+          forecast: forecast.map(function (f) { return { code: f.code, date: f.date, min: inUnit(f.min), max: inUnit(f.max) }; }),
+        },
       },
     },
   },

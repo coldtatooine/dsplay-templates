@@ -6,7 +6,8 @@ A React [HTML-based template](https://developers.dsplay.tv/docs/html-templates) 
 
 ## Template variables
 
-**Temperature unit:** not a template variable. It is chosen in the Weather media; the media data carries `weather.unit` (`C` or `F`) and the temperatures already converted. The template only writes them with the unit letter (`23°C`, `73°F`) and treats a missing `weather.unit` as Celsius.
+**Temperature unit and sun times:** not template variables. The media chooses the unit; the platform answers with `weather.display` (`unit` `C`/`F`, `current.temp/min/max` already converted, `current.sunrise/sunset` in the location's own clock, up to five forecast days). The template only writes them, with the unit letter (`23°C`, `73°F`). Without `weather.display` (an older answer) it falls back to the Celsius `weather.current` and `weather.forecast`.
+
 
 | Key | Type | Default | Description |
 |---|---|---|---|

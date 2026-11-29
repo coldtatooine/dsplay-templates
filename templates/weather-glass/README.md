@@ -24,6 +24,8 @@ Shows three news of an RSS feed at once, with different weight: the lead (large 
 
 ## Template variables
 
+**Temperature unit and sun times:** not template variables. The media chooses the unit; the platform answers with `weather.display` (`unit` `C`/`F`, `current.temp/min/max` already converted, `current.sunrise/sunset` in the location's own clock, up to five forecast days). The template only writes them, with the unit letter (`23°C`, `73°F`). Without `weather.display` (an older answer) it falls back to the Celsius `weather.current` and `weather.forecast`.
+
 | Key | Type | Default | Description |
 |---|---|---|---|
 | `show_clock` | boolean | `true` | Date and time of the device (footer). |
