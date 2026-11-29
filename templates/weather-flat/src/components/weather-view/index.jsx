@@ -3,6 +3,7 @@ import FullScreen from '../full-screen';
 import WideScreen from '../wide-screen';
 import BarH from '../bar-h';
 import BarV from '../bar-v';
+import BarVT from '../bar-vt';
 import Unavailable from '../unavailable';
 
 /** Picks the screen of the format; no usable weather: the unavailable screen. */
@@ -16,6 +17,8 @@ function WeatherView() {
       return <BarH />;
     case 'bar-v':
       return <BarV />;
+    case 'bar-vt':
+      return <BarVT />;
     case 'wide':
       return <WideScreen />;
     default:

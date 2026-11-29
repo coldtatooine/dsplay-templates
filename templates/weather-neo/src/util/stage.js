@@ -7,16 +7,17 @@ export const DESIGN = {
   sq: { w: 108, h: 108 },
   wide: { w: 192, h: 48 },
   v: { w: 20, h: 192 },
+  vt: { w: 8 },
 };
 
-/** land = landscape, 4:3, 16:9; port = portrait; sq = square; wide = 1920x480; a = 1920x52; b = 1920x120; v = 200x1920 */
+/** land = landscape, 4:3, 16:9; port = portrait; sq = square; wide = 1920x480; a = 1920x52 (and any bar under 70 px tall); b = 1920x120 (and taller bars, e.g. 1920x81, 1920x240); v = 200x1920; vt = a thin vertical bar (up to 130 px wide: 120x1920, 81x1920, 56x1920) */
 export function setOf(width, height) {
   const ratio = width / Math.max(1, height);
   if (ratio >= 6) {
     return height < 70 ? 'a' : 'b';
   }
   if (ratio <= 1 / 6) {
-    return 'v';
+    return width <= 130 ? 'vt' : 'v';
   }
   if (ratio >= 3) {
     return 'wide';
@@ -35,7 +36,10 @@ export default function stageOf(width, height) {
   const set = setOf(width, height);
   let remPx;
   if (set === 'a' || set === 'b') {
-    remPx = height / 12;
+    // 12 rem tall by default; a bar taller than its width allows (1920x240) scales by the 192 rem the row needs, centered
+    remPx = Math.min(height / 12, width / 192);
+  } else if (set === 'vt') {
+    remPx = width / DESIGN.vt.w;
   } else {
     remPx = Math.min(width / DESIGN[set].w, height / DESIGN[set].h);
   }
@@ -45,6 +49,6 @@ export default function stageOf(width, height) {
     set,
     remPx,
     w: bar ? width / remPx : DESIGN[set].w,
-    h: bar ? 12 : DESIGN[set].h,
+    h: bar ? 12 : (set === 'vt' ? height / remPx : DESIGN[set].h),
   };
 }

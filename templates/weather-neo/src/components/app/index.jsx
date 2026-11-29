@@ -6,6 +6,7 @@ import Forecast from '../forecast';
 import Details from '../details';
 import Bar from '../bar';
 import VBar from '../vbar';
+import VThin from '../vthin';
 import Unavailable from '../unavailable';
 import Badge from '../badge';
 import i18n from '../../i18n';
@@ -67,6 +68,8 @@ function Screen() {
     content = <Bar />;
   } else if (set === 'v') {
     content = <VBar />;
+  } else if (set === 'vt') {
+    content = <VThin />;
   } else {
     content = (
       <>

@@ -11,6 +11,7 @@ import Square from '../screen-square';
 import Wide from '../screen-wide';
 import BarH from '../bar-h';
 import BarV from '../bar-v';
+import BarVT from '../bar-vt';
 import i18n from '../../i18n';
 import ViewContext from '../../hooks/view-context';
 import useSettings from '../../hooks/use-settings';
@@ -25,7 +26,7 @@ import '../../entrance.css';
 const fonts = [{ family: 'Oswald', weight: 400 }, { family: 'Roboto Condensed', weight: 400 }];
 
 const LAYOUTS = {
-  landscape: Landscape, portrait: Portrait, square: Square, wide: Wide, 'bar-h': BarH, 'bar-v': BarV,
+  landscape: Landscape, portrait: Portrait, square: Square, wide: Wide, 'bar-h': BarH, 'bar-v': BarV, 'bar-vt': BarVT,
 };
 
 function Screen() {
@@ -51,7 +52,7 @@ function Screen() {
     [settings, stage, logo, data, locale],
   );
 
-  const bar = stage.format === 'bar-h' || stage.format === 'bar-v';
+  const bar = stage.format === 'bar-h' || stage.format === 'bar-v' || stage.format === 'bar-vt';
   const cond = data ? conditionOf(data.current.code, data.day) : { family: 'clouds' };
   const night = data ? !data.day : true;
   const photo = !bar && settings.backgroundImage

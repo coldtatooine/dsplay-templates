@@ -7,6 +7,7 @@ export const FORMATS = {
   wide: { w: 192, h: 48 },
   'bar-h': { h: 12 },
   'bar-v': { h: 192 },
+  'bar-vt': { w: 8 },
 };
 
 /** Format by window proportions. Bars: 1920x52, 1920x120 (H) and 200x1920 (V). Wide: 1920x480. */
@@ -16,7 +17,8 @@ export function formatOf(width, height) {
     return 'bar-h';
   }
   if (ratio <= 1 / 6) {
-    return 'bar-v';
+    // up to 130 px wide (120x1920, 81x1920, 56x1920) is a thin bar with its own, shorter layout
+    return width <= 130 ? 'bar-vt' : 'bar-v';
   }
   if (ratio >= 3) {
     return 'wide';
@@ -39,9 +41,12 @@ export function stageOf(width, height) {
   let remPx;
   if (format === 'bar-h') {
     // the bar is always 12 rem tall (1920x120: 1 rem = 10 px; 1920x52: 4.33 px), as the information bars (M-014 v2)
-    remPx = height / ref.h;
+    // ...but never wider than the 192 rem the row needs: 1920x240 scales by its width and the bar stays centered
+    remPx = Math.min(height / ref.h, width / 192);
   } else if (format === 'bar-v') {
     remPx = height / ref.h;
+  } else if (format === 'bar-vt') {
+    remPx = width / ref.w;
   } else {
     remPx = Math.min(width / ref.w, height / ref.h);
   }
