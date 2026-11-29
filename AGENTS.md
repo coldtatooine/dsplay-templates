@@ -24,6 +24,29 @@ Guidance for AI agents (and humans) working in this repository. Each template/bo
 - New template: `npm run new-template -- --from <source> --name <name>`, then review the files it lists.
 - **No template has a loader screen.** `Loader` runs in `reveal` mode (mounted hidden, shown with the class `dsplay-ready` once fonts and images are in) and the template animates its own entrance from that class, written in the house style of [`docs/entrance-style.md`](docs/entrance-style.md): read it before adding a template or touching an entrance.
 
+## Validation sizes (every template, every time)
+
+A template must render, with nothing cut off, nothing outside the screen and no blank frame, at **all** of these sizes (width x height, px). Thin bars are real layouts (a bar under a channel), not an edge case: the 1920x81 and 1920x56 bars are mandatory.
+
+| Group | Sizes |
+|---|---|
+| Landscape | 1920x1080, 1366x768, 1280x720, 1024x768, 800x480, 3840x2160 |
+| Portrait | 1080x1920, 768x1024, 720x1280, 480x800 |
+| Square | 1080x1080 |
+| Zones | 1920x945, 1920x540, 1920x480 |
+| Horizontal bars | 1920x240, 1920x120, **1920x81**, **1920x56** |
+| Vertical bars | 240x1920, 120x1920, 81x1920, 56x1920 |
+
+How to check: run the template's dev server and open it at each size in Chrome (a viewport of exactly that size), with the longest realistic texts and with the `empty`/`outdated` scenarios of its `public/dsplay-data.js`. The pass criteria are the ones above plus: the entrance starts from `dsplay-ready`, the data is never fully static (an idle motion), and no loader screen is drawn. Android 4.4 / Chrome 45 is checked on a real device when one is available; say plainly when it was not.
+
+## Test data
+
+`public/dsplay-data.js` is the template's mock. It uses **example texts** and **images from free image providers by public URL** (e.g. `https://picsum.photos/seed/<word>/<w>/<h>` or Unsplash `images.unsplash.com`), chosen to fit the template's subject; never a local path, a file outside the template or a placeholder that is just a colour. A logo is a public URL too.
+
+## Weather templates: the unit belongs to the media
+
+The temperature unit is chosen in the Weather media, not in the template. The template receives the values already in that unit plus which unit they are in, and only writes them (never converts). Until the API sends it, a missing unit means Celsius.
+
 ## Verifying a change
 
 ```bash
