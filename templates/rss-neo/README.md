@@ -63,7 +63,7 @@ npm install
 npm start
 ```
 
-`public/dsplay-data.js` is the mock for local development only. Try scenarios by URL, e.g. `http://localhost:3000/?layout=cards&theme=dark&headline=140&items=4` (the keys are listed at the top of that file). Test photos and logo are in `public/test-assets` (local files, not shipped).
+`public/dsplay-data.js` is the mock for local development only. Try scenarios by URL, e.g. `http://localhost:3000/?layout=cards&theme=dark&headline=140&items=4` (the keys are listed at the top of that file). The test photos and logos are public images from free providers (picsum.photos, placehold.co); `public/test-assets` only keeps the saved real feeds (`npm run feed`), never shipped.
 
 > This folder is standalone: `npm install` needs a recent npm (the one bundled with older Node 22 can crash without a lockfile; `npx npm@11 install` works). The `.npmrc` (`ignore-scripts`, `min-release-age`) must not be weakened.
 

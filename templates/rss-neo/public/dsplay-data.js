@@ -47,6 +47,16 @@ function description() {
   return size === 'long' ? mid + ' ' + mid + ' ' + mid : mid;
 }
 
+// example photos: public images from a free provider (the shape of ?image=vertical|3x2|collage tests the photo fit; ?image=white is a plain white one)
+function photo(kind, index) {
+  var seed = 'dsplay-news-' + (index % 8);
+  if (kind === 'white') {
+    return 'https://placehold.co/1200x800/ffffff/ffffff/png';
+  }
+  var size = { vertical: '600/900', '3x2': '1200/800', collage: '1600/500' }[kind] || '1200/800';
+  return 'https://picsum.photos/seed/' + seed + '/' + size;
+}
+
 function item(index) {
   var image = q('image', '1');
   return {
@@ -55,7 +65,7 @@ function item(index) {
     content: 'Conteúdo da notícia',
     link: q('link', '1') === '0' ? '' : 'https://dsplay.tv/noticia/' + (index + 1),
     categories: q('category', '1') === '0' ? [] : [categories[index % categories.length]],
-    images: image === '0' ? [] : [{ url: ['white', 'collage', 'vertical', '3x2'].indexOf(image) !== -1 ? 'test-assets/news-' + image + '.svg' : 'test-assets/news-' + ((index % 8) + 1) + '.svg', title: 'Foto ' + (index + 1) }],
+    images: image === '0' ? [] : [{ url: photo(image, index), title: 'Foto ' + (index + 1) }],
   };
 }
 
@@ -118,12 +128,12 @@ var dsplay_template = {
   show_qr_code: 'true',
   // logo: none (default), the test upload ('1') or an upload that fails ('broken'); logourl: public link (valid, or 'bad' = javascript:), tried when the upload is absent/fails
   // no operator logo by default, so the standard DSPLAY logo shows; ?logo=1 sends the test logo
-  logo: q('logo', '0') === '1' ? 'test-assets/logo.svg' : (q('logo', '0') === 'broken' ? 'test-assets/missing-logo.png' : ''),
+  logo: q('logo', '0') === '1' ? 'https://placehold.co/480x160/ffffff/1f5fa3/png?text=Your+logo' : (q('logo', '0') === 'broken' ? 'test-assets/missing-logo.png' : ''),
   logo_url: q('logourl', '') === 'bad' ? 'javascript:alert(1)' : q('logourl', ''),
   background_image: q('photo', ''),
   photo_fit: q('photo_fit', 'auto'),
   // the feed's logo (a small circle): a test logo by default; ?rsslogo=0 none, ?rsslogo=broken a failing upload, ?rsslogourl=<url> a link
-  rss_logo: q('rsslogo', '1') === '0' ? '' : (q('rsslogo', '1') === 'broken' ? 'test-assets/missing-feed-logo.png' : 'test-assets/feed-logo.svg'),
+  rss_logo: q('rsslogo', '1') === '0' ? '' : (q('rsslogo', '1') === 'broken' ? 'test-assets/missing-feed-logo.png' : 'https://placehold.co/200x200/c4170c/ffffff/png?text=G1'),
   rss_logo_url: q('rsslogourl', ''),
   show_logo: q('showlogo', '1') === '0' ? 'false' : 'true',
   debug: 'false',

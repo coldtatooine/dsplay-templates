@@ -55,7 +55,7 @@ function item(index) {
     content: 'Conteúdo da notícia',
     link: q('link', '1') === '0' ? '' : 'https://dsplay.tv/noticia/' + (index + 1),
     categories: q('category', '1') === '0' ? [] : [categories[index % categories.length]],
-    images: image === '0' ? [] : [{ url: image === 'white' ? 'test-assets/news-white.svg' : 'test-assets/news-' + ((index % 8) + 1) + '.svg', title: 'Foto ' + (index + 1) }],
+    images: image === '0' ? [] : [{ url: image === 'white' ? 'https://placehold.co/1200x800/ffffff/ffffff/png' : 'https://picsum.photos/seed/dsplay-news-' + (index % 8) + '/1200/800', title: 'Foto ' + (index + 1) }],
   };
 }
 
@@ -116,11 +116,11 @@ var dsplay_template = {
   show_category: 'true',
   show_qr_code: 'true',
   // logo: upload ('1'), none ('0') or an upload that fails ('broken'); logourl: public link (valid, or 'bad' = javascript:), tried when the upload is absent/fails
-  logo: q('logo', '0') === '1' ? 'test-assets/logo.svg' : (q('logo', '0') === 'broken' ? 'test-assets/missing-logo.png' : ''),
+  logo: q('logo', '0') === '1' ? 'https://placehold.co/480x160/ffffff/1f5fa3/png?text=Your+logo' : (q('logo', '0') === 'broken' ? 'test-assets/missing-logo.png' : ''),
   logo_url: q('logourl', '') === 'bad' ? 'javascript:alert(1)' : q('logourl', ''),
   background_image: q('photo', ''),
   photo_fit: q('fit', ''),
-  rss_logo: q('rsslogo', '0') === '1' ? 'test-assets/news-circle.svg' : '',
+  rss_logo: q('rsslogo', '0') === '1' ? 'https://placehold.co/200x200/c4170c/ffffff/png?text=G1' : '',
   rss_logo_url: q('rsslogourl', ''),
   show_logo: q('showlogo', '1') === '0' ? 'false' : 'true',
   debug: 'false',

@@ -6,7 +6,7 @@ export const FORMATS = {
   square: { w: 108, h: 108 },
   wide: { w: 192, h: 48 },
   'bar-h': { h: 12 },
-  'bar-v': { h: 192 },
+  'bar-v': { w: 20 },
 };
 
 /** Format by window proportions. Bars: 1920x52, 1920x120 (H) and 200x1920 (V). Wide: 1920x480. */
@@ -30,7 +30,7 @@ export function formatOf(width, height) {
 /**
  * Size of one rem in px and the stage in rem. The stage IS the window (no centered design screen, no side bands): the scale
  * is the smaller of the two ratios against the design screen, so the stage is never smaller than the design screen and the
- * layout absorbs what is left (hero height, description card width). Bars scale by their long side.
+ * layout absorbs what is left (hero height, description card width). The horizontal bar scales by its height (12 rem), the vertical bar by its width (20 rem).
  * @returns {{ format: string, remPx: number, w: number, h: number }}
  */
 export function stageOf(width, height) {
@@ -41,7 +41,8 @@ export function stageOf(width, height) {
     // the bar is always 12 rem tall (1920x120: 1 rem = 10 px; 1920x52: 4.33 px), as the information bars (M-014 v2)
     remPx = height / ref.h;
   } else if (format === 'bar-v') {
-    remPx = height / ref.h;
+    // the vertical bar scales by its width: 200 px = 20 rem (a 56 px bar is 20 rem at 2.8 px per rem), so its content always fits across
+    remPx = width / ref.w;
   } else {
     remPx = Math.min(width / ref.w, height / ref.h);
   }

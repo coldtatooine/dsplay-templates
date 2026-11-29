@@ -8,7 +8,7 @@ import QrTile from '../qr-tile';
 import './style.sass';
 
 /**
- * Vertical bar (20 x 192 rem, spec M-001b 2.3): a flat column. The feed's circle (6 rem) centered, 3 rem above the chip and the headline
+ * Vertical bar (20 rem wide, scaled by its width: 200 px = 20 rem, spec M-001b 2.3): a flat column. The feed's circle (6 rem) centered, 3 rem above the chip and the headline
  * (3.6 rem); the QR code of 20 rem; the company tile 16 x 10 at the bottom.
  */
 function BarV({ news }) {
