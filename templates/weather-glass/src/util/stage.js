@@ -55,6 +55,6 @@ export function stageOf(width, height) {
     format,
     remPx,
     w: width / remPx,
-    h: format === 'bar-h' ? ref.h : height / remPx,
+    h: height / remPx,
   };
 }
