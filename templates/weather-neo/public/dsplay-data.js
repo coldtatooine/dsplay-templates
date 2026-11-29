@@ -1,6 +1,6 @@
 // Mock data for local development. Scenarios by URL, e.g. http://localhost:5185/?code=500&night=1&unit=F&days=5
 //   code=800|801|804|500|600|700|300|200|900   night=1   days=0..5 (forecast entries)   empty=1 (no media.result)
-//   outdated=1   locale=en_US   plus any template variable: theme=dark, relief_strength=strong, show_logo=false, logo_url=...
+//   outdated=1   locale=en_US   plus any template variable: theme=dark, relief_strength=strong, show_logo=false, logo_url=..., nologo=1 (no logo: the tile disappears)
 (function () {
   var query = {};
   window.location.search.replace(/^\?/, '').split('&').forEach(function (pair) {
@@ -77,9 +77,10 @@
     },
   };
 
-  var template = {};
+  // the logo is optional: an example one (a public image) unless ?nologo=1
+  var template = query.nologo === '1' ? {} : { logo_url: 'https://placehold.co/480x160/ffffff/1f5fa3/png?text=Your+logo' };
   Object.keys(query).forEach(function (key) {
-    if (['unit', 'code', 'night', 'days', 'empty', 'outdated', 'locale', 'city', 'show_outdated', 'measure'].indexOf(key) < 0) {
+    if (['unit', 'code', 'night', 'days', 'empty', 'nologo', 'outdated', 'locale', 'city', 'show_outdated', 'measure'].indexOf(key) < 0) {
       template[key] = query[key];
     }
   });

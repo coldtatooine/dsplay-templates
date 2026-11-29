@@ -53,7 +53,7 @@ export default function useSettings() {
     showDetails,
     theme,
     weatherBackground: weatherBackground === 'solid' ? 'solid' : 'auto',
-    showLogo,
+    showLogo: showLogo && logoSources(logoUpload, logoUrlRaw).length > 0,
     logoSources: logoSources(logoUpload, logoUrlRaw),
     logoBackground,
     rounded: roundedCorners,

@@ -3,7 +3,7 @@
 //   code=200|300|500|600|700|800|801|804|900 (current weather code; the forecast cycles through other codes)   night=1
 //   days=0..7 (the forecast has 5 days by default; the template shows at most 5)   unit=C|F   windunit=kmh|ms   wind=<m/s>|none
 //   theme=dark|light|custom   bg=<css color> (with theme=custom)   solid=1 (weather_background=solid)   photo=1 (background photo)
-//   fx=off (glass_effect=off)   city=<long name>   none=1 (no data)   outdated=1|nodata   humidity=none   sun=none   logo=1|broken   logourl=   showlogo=0
+//   fx=off (glass_effect=off)   city=<long name>   none=1 (no data)   outdated=1|nodata   humidity=none   sun=none   nologo=1  logo=broken   logourl=   showlogo=0
 //   details=0 desc=0 minmax=0 showcity=0   debug=1   locale=pt_br
 var query = {};
 (typeof location !== 'undefined' ? location.search.replace(/^\?/, '') : '').split('&').forEach(function (pair) {
@@ -92,9 +92,9 @@ var dsplay_template = {
   weather_background: q('solid', '') === '1' ? 'solid' : 'auto',
   background_image: q('photo', '') === '1' ? 'test-assets/news-1.svg' : '',
   glass_effect: q('fx', 'auto'),
-  // company logo: none by default (the DSPLAY default shows), upload ('1') or an upload that fails ('broken')
-  logo: q('logo', '0') === '1' ? 'test-assets/logo.svg' : (q('logo', '0') === 'broken' ? 'test-assets/missing-logo.png' : ''),
-  logo_url: q('logourl', '') === 'bad' ? 'javascript:alert(1)' : q('logourl', ''),
+  // the logo is optional: an example one (a public image) by default; ?nologo=1 sends none, ?logo=broken a failing one, ?logourl=<url>
+  logo: q('logo', '') === 'broken' ? 'https://example.invalid/missing-logo.png' : '',
+  logo_url: q('logourl', '') === 'bad' ? 'javascript:alert(1)' : q('logourl', q('nologo', '') === '1' ? '' : 'https://placehold.co/480x160/ffffff/1f5fa3/png?text=Your+logo'),
   show_logo: q('showlogo', '1') === '0' ? 'false' : 'true',
   debug: flag('debug', false),
 };

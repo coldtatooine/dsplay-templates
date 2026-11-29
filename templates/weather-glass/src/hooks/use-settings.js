@@ -57,7 +57,7 @@ export default function useSettings() {
     backgroundImage,
     backgroundImagePortrait,
     veil: Math.max(0, Math.min(100, Number.isFinite(overlay) ? overlay : 45)) / 100,
-    showLogo,
+    showLogo: showLogo && logoSources(logoUpload, logoUrlRaw).length > 0,
     logoSources: logoSources(logoUpload, logoUrlRaw),
     logoBackground,
     glassEffect,

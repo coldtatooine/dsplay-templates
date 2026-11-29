@@ -2,6 +2,7 @@ import {
   useTemplateVal, useTemplateBoolVal,
 } from '@dsplay/react-template-utils';
 import buildTheme from '../util/theme';
+import { candidatesOf } from '../util/logo';
 
 const first = (...values) => values.find((v) => v !== undefined && v !== null && v !== '');
 
@@ -50,7 +51,7 @@ export default function useSettings() {
     solid: backgroundMode === 'solid' || mode === 'custom',
     companyLogo,
     companyLogoUrl,
-    showLogo,
+    showLogo: showLogo && candidatesOf(companyLogo, companyLogoUrl).length > 0,
     logoBackground,
     animationEnabled,
     debug,

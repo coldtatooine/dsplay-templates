@@ -1,10 +1,6 @@
 import { useView } from '../../hooks/view-context';
-import { contrast } from '../../util/color';
 import Logo from '../logo';
 import './style.sass';
-
-// the ink of the DSPLAY logo: its tile stays white unless the operator's tile color keeps 3:1 with it
-const DSPLAY_INK = '#54595C';
 
 /**
  * The company logo tile (spec M-001b 2.4): `color_logo_background` (white by default), radius 1.2 rem, a 0.15 rem ring in the theme's
@@ -16,12 +12,11 @@ function CompanyTile({
   width, height, style, className,
 }) {
   const { settings, logo, theme } = useView();
-  if (!settings.showLogo) {
+  // optional: no logo given (or it failed to load) = no tile
+  if (!settings.showLogo || (!logo.pending && !logo.src)) {
     return null;
   }
-  const isDefault = !logo.pending && !logo.src;
-  const operatorBg = settings.logoBackground;
-  const background = isDefault && contrast(operatorBg, DSPLAY_INK) < 3 ? '#FFFFFF' : operatorBg;
+  const background = settings.logoBackground;
   return (
     <div
       className={`company-tile ${className || ''}`}

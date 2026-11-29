@@ -2,7 +2,7 @@
 // Scenarios by URL, e.g. http://localhost:5187/?code=500&night=1&unit=F&days=3
 //   wind=kmh|ms  windms=<m/s value, default 4.58>  code=<weather code>  night=1  unit=C|F  days=<items in the forecast, default 5; 0-8>
 //   result=none (no data)  outdated=1 (validity in the past)  showoutdated=0  nodetails=1 (no humidity/wind/sun)  city=long
-//   theme=light|dark|custom  bg=<css color> (custom)  wbg=solid  logo=1|broken  logourl=<url>|bad  showlogo=0
+//   theme=light|dark|custom  bg=<css color> (custom)  wbg=solid  nologo=1  logo=broken  logourl=<url>|bad  showlogo=0
 //   showcity=0 showdesc=0 showminmax=0 showdetails=0  locale=pt_BR|en_us|es_ES  rounded=0  nofc=1 (no forecast key)
 var query = {};
 (typeof location !== 'undefined' ? location.search.replace(/^\?/, '') : '').split('&').forEach(function (pair) {
@@ -108,9 +108,9 @@ var dsplay_template = {
   theme: q('theme', 'light'),
   weather_background: q('wbg', 'auto'),
   rounded_corners: bool('rounded', true),
-  // no operator logo by default: the DSPLAY logo shows; ?logo=1 sends a test logo, ?logo=broken a failing one
-  logo: q('logo', '0') === '1' ? 'test-assets/logo.svg' : (q('logo', '0') === 'broken' ? 'test-assets/missing-logo.png' : ''),
-  logo_url: q('logourl', '') === 'bad' ? 'javascript:alert(1)' : q('logourl', ''),
+  // the logo is optional: an example one (a public image) by default; ?nologo=1 sends none, ?logo=broken a failing one, ?logourl=<url>
+  logo: q('logo', '') === 'broken' ? 'https://example.invalid/missing-logo.png' : '',
+  logo_url: q('logourl', '') === 'bad' ? 'javascript:alert(1)' : q('logourl', q('nologo', '') === '1' ? '' : 'https://placehold.co/480x160/ffffff/1f5fa3/png?text=Your+logo'),
   show_logo: bool('showlogo', true),
   debug: 'false',
 };
