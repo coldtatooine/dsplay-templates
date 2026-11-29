@@ -16,6 +16,8 @@
       them relative to `base` (see vite.config.js) at build time.
     -->
     <title>DSPLAY Analog Clock Neo</title>
+    <!-- first paint: the page is the base color from the first frame, before any script or font loads -->
+    <style>html, body { margin: 0; background: #E4E9F0; }</style>
   </head>
   <body>
     <noscript>
@@ -23,6 +25,19 @@
     </noscript>
     <div id="root"></div>
     <script src="/dsplay-data.js"></script>
+    <script>
+      // first paint: the page is already the base color of the theme (or the operator's), before the app and its fonts load
+      (function () {
+        try {
+          var t = window.dsplay_template || {};
+          var hex = function (v) { v = String(v || '').replace(/^\s+|\s+$/g, ''); return /^([0-9a-f]{3}|[0-9a-f]{6})$/i.test(v) ? '#' + v : v; };
+          var dark = t.theme === 'dark' || t.theme === 'sky';
+          var color = t.background_color ? hex(t.background_color) : (dark ? '#23272E' : '#E4E9F0');
+          document.documentElement.style.background = color;
+          document.body.style.background = color;
+        } catch (e) { /* the default color stays */ }
+      }());
+    </script>
     <script type="module" src="/src/index.jsx"></script>
     <!--
       This HTML file is a template.
