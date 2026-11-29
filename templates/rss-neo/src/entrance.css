@@ -7,17 +7,6 @@
   from { opacity: 0; -webkit-transform: translateY(25%); transform: translateY(25%); }
 }
 
-/* idle: every keyframe starts and ends at rest */
-@-webkit-keyframes rss-kenburns {
-  0%, 100% { -webkit-transform: scale(1); transform: scale(1); }
-  50% { -webkit-transform: scale(1.045); transform: scale(1.045); }
-}
-
-@keyframes rss-kenburns {
-  0%, 100% { -webkit-transform: scale(1); transform: scale(1); }
-  50% { -webkit-transform: scale(1.045); transform: scale(1.045); }
-}
-
 @-webkit-keyframes rss-glow {
   0%, 100% { opacity: 1; }
   50% { opacity: 0.8; }
@@ -94,16 +83,57 @@
   animation: rss-rise 500ms ease-out 80ms both, rss-glow 5s ease-in-out 1.5s infinite;
 }
 
-/* idle: the cover photo drifts closer and back (the cover clips it), "Read more" calls for the QR code */
-.dsplay-ready .app.animated .cover .photo-layers > .picture,
-.dsplay-ready .app.animated .cover .photo-layers > .blurred {
-  -webkit-animation: rss-kenburns 36s ease-in-out 1s infinite;
-  animation: rss-kenburns 36s ease-in-out 1s infinite;
-}
-
+/* idle: "Read more" calls for the QR code */
 .dsplay-ready .app.animated .qr-box .read-more {
   -webkit-animation: rss-nudge 4.5s ease-in-out 2s infinite;
   animation: rss-nudge 4.5s ease-in-out 2s infinite;
+}
+
+/* idle: the photo drifts closer (or away) for the whole showing, one direction, alternating on every news; the frame clips it. The line along
+   the bottom fills over the duration of the media. Transform and opacity only. */
+@-webkit-keyframes rss-zoom-a {
+  from { -webkit-transform: scale(1) translate(0, 0); transform: scale(1) translate(0, 0); }
+  to { -webkit-transform: scale(1.14) translate(-1.6%, -1.2%); transform: scale(1.14) translate(-1.6%, -1.2%); }
+}
+
+@keyframes rss-zoom-a {
+  from { -webkit-transform: scale(1) translate(0, 0); transform: scale(1) translate(0, 0); }
+  to { -webkit-transform: scale(1.14) translate(-1.6%, -1.2%); transform: scale(1.14) translate(-1.6%, -1.2%); }
+}
+
+@-webkit-keyframes rss-zoom-b {
+  from { -webkit-transform: scale(1.14) translate(1.6%, 1.2%); transform: scale(1.14) translate(1.6%, 1.2%); }
+  to { -webkit-transform: scale(1) translate(0, 0); transform: scale(1) translate(0, 0); }
+}
+
+@keyframes rss-zoom-b {
+  from { -webkit-transform: scale(1.14) translate(1.6%, 1.2%); transform: scale(1.14) translate(1.6%, 1.2%); }
+  to { -webkit-transform: scale(1) translate(0, 0); transform: scale(1) translate(0, 0); }
+}
+
+@-webkit-keyframes rss-progress {
+  from { opacity: 1; -webkit-transform: scaleX(0); transform: scaleX(0); }
+  to { opacity: 1; -webkit-transform: scaleX(1); transform: scaleX(1); }
+}
+
+@keyframes rss-progress {
+  from { opacity: 1; -webkit-transform: scaleX(0); transform: scaleX(0); }
+  to { opacity: 1; -webkit-transform: scaleX(1); transform: scaleX(1); }
+}
+
+.dsplay-ready .app.animated.kb-a .cover .photo-layers {
+  -webkit-animation: rss-zoom-a 24s linear both;
+  animation: rss-zoom-a 24s linear both;
+}
+
+.dsplay-ready .app.animated.kb-b .cover .photo-layers {
+  -webkit-animation: rss-zoom-b 24s linear both;
+  animation: rss-zoom-b 24s linear both;
+}
+
+.dsplay-ready .app.animated .show-progress i {
+  -webkit-animation: rss-progress 15s linear both;
+  animation: rss-progress 15s linear both;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -117,8 +147,8 @@
   .dsplay-ready .app .bar-text,
   .dsplay-ready .app .bar-logo,
   .dsplay-ready .app .bar-qr,
-  .dsplay-ready .app .photo-layers > .picture,
-  .dsplay-ready .app .photo-layers > .blurred,
+  .dsplay-ready .app .cover .photo-layers,
+  .dsplay-ready .app .show-progress i,
   .dsplay-ready .app .read-more {
     -webkit-animation: none !important;
     animation: none !important;

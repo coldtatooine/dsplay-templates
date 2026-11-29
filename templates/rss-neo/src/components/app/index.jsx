@@ -2,6 +2,7 @@ import { useEffect, useMemo } from 'react';
 import { I18nextProvider, useTranslation } from 'react-i18next';
 import { Loader, useConfig, useMedia } from '@dsplay/react-template-utils';
 import News from '../news';
+import ShowProgress from '../show-progress';
 import i18n from '../../i18n';
 import ViewContext from '../../hooks/view-context';
 import useSettings from '../../hooks/use-settings';
@@ -49,6 +50,8 @@ function Screen() {
   // the cover photo of this showing is the one picture the first frame needs; the Loader waits for it (4 s cap, a broken one never blocks)
   const photo = useMemo(() => currentNews(media, config).image, [media, config]);
   const images = useMemo(() => (photo ? [photo] : []), [photo]);
+  // the photo drifts closer on one news and away on the next
+  const kenBurns = (Number(media && media.iteration) || 0) % 2 === 0 ? 'kb-a' : 'kb-b';
   const surface = { backgroundColor: settings.theme.base };
 
   return (
@@ -58,13 +61,14 @@ function Screen() {
         fonts={fonts}
         images={images}
       >
-        <div className={`app format-${stage.format}${settings.animationEnabled ? ' animated' : ''}`} style={surface}>
+        <div className={`app format-${stage.format}${settings.animationEnabled ? ` animated ${kenBurns}` : ''}`} style={surface}>
           <div
             className="stage"
             style={{ width: `${stage.w}rem`, height: `${stage.h}rem`, color: settings.theme.text }}
           >
             <News />
           </div>
+          {settings.animationEnabled && <ShowProgress />}
         </div>
       </Loader>
     </ViewContext.Provider>
