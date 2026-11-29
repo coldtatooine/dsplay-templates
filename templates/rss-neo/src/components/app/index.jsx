@@ -50,8 +50,6 @@ function Screen() {
   // the cover photo of this showing is the one picture the first frame needs; the Loader waits for it (4 s cap, a broken one never blocks)
   const photo = useMemo(() => currentNews(media, config).image, [media, config]);
   const images = useMemo(() => (photo ? [photo] : []), [photo]);
-  // the photo drifts closer on one news and away on the next
-  const kenBurns = (Number(media && media.iteration) || 0) % 2 === 0 ? 'kb-a' : 'kb-b';
   const surface = { backgroundColor: settings.theme.base };
 
   return (
@@ -61,7 +59,7 @@ function Screen() {
         fonts={fonts}
         images={images}
       >
-        <div className={`app format-${stage.format}${settings.animationEnabled ? ` animated ${kenBurns}` : ''}`} style={surface}>
+        <div className={`app format-${stage.format}${settings.animationEnabled ? ' animated' : ''}`} style={surface}>
           <div
             className="stage"
             style={{ width: `${stage.w}rem`, height: `${stage.h}rem`, color: settings.theme.text }}

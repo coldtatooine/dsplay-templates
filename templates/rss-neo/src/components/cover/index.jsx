@@ -21,6 +21,7 @@ function Cover({ rect, sources, children }) {
         <Photo
           key={src}
           src={src}
+          drift
           frameRatio={rect.w / rect.h}
           onError={() => setFailed((list) => list.concat(src))}
         />

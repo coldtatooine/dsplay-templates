@@ -89,37 +89,6 @@
   animation: rss-nudge 4.5s ease-in-out 2s infinite;
 }
 
-/* idle: the photo drifts closer (or away) for the whole showing, one direction, alternating on every news; the frame clips it. (The line along the bottom is a JS clock, see show-progress.) Transform and opacity only. */
-@-webkit-keyframes rss-zoom-a {
-  from { -webkit-transform: scale(1) translate(0, 0); transform: scale(1) translate(0, 0); }
-  to { -webkit-transform: scale(1.14) translate(-1.6%, -1.2%); transform: scale(1.14) translate(-1.6%, -1.2%); }
-}
-
-@keyframes rss-zoom-a {
-  from { -webkit-transform: scale(1) translate(0, 0); transform: scale(1) translate(0, 0); }
-  to { -webkit-transform: scale(1.14) translate(-1.6%, -1.2%); transform: scale(1.14) translate(-1.6%, -1.2%); }
-}
-
-@-webkit-keyframes rss-zoom-b {
-  from { -webkit-transform: scale(1.14) translate(1.6%, 1.2%); transform: scale(1.14) translate(1.6%, 1.2%); }
-  to { -webkit-transform: scale(1) translate(0, 0); transform: scale(1) translate(0, 0); }
-}
-
-@keyframes rss-zoom-b {
-  from { -webkit-transform: scale(1.14) translate(1.6%, 1.2%); transform: scale(1.14) translate(1.6%, 1.2%); }
-  to { -webkit-transform: scale(1) translate(0, 0); transform: scale(1) translate(0, 0); }
-}
-
-.dsplay-ready .app.animated.kb-a .cover .photo-layers {
-  -webkit-animation: rss-zoom-a 24s linear both;
-  animation: rss-zoom-a 24s linear both;
-}
-
-.dsplay-ready .app.animated.kb-b .cover .photo-layers {
-  -webkit-animation: rss-zoom-b 24s linear both;
-  animation: rss-zoom-b 24s linear both;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .dsplay-ready .fade-in,
   .dsplay-ready .crossfade,
@@ -131,7 +100,6 @@
   .dsplay-ready .app .bar-text,
   .dsplay-ready .app .bar-logo,
   .dsplay-ready .app .bar-qr,
-  .dsplay-ready .app .cover .photo-layers,
   .dsplay-ready .app .read-more {
     -webkit-animation: none !important;
     animation: none !important;

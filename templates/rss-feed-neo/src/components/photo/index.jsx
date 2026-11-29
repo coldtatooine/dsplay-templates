@@ -5,6 +5,7 @@ import { useView } from '../../hooks/view-context';
 import {
   needsBlur, blurCanvasSize, coverSource, FINAL_SIZE,
 } from '../../util/photo-fit';
+import Drift from '../drift';
 import './style.sass';
 
 // is a 2D canvas available? (old WebViews, jsdom)
@@ -75,7 +76,7 @@ function Photo({ photo, style, radius }) {
   return (
     <div className="photo" style={{ ...style, ...round, backgroundColor: whole && !blur ? flat : theme.base }}>
       {photo.status === 'ok' && (
-        <div className={`photo-layers${ready ? ` ready${fade}` : ''}`} style={round}>
+        <Drift className={`photo-layers${ready ? ` ready${fade}` : ''}`} style={round}>
           {blur && <canvas ref={canvasRef} className="blurred" style={round} />}
           <img
             key={photo.src}
@@ -86,7 +87,7 @@ function Photo({ photo, style, radius }) {
             style={round}
             onLoad={(event) => setNatural({ w: event.target.naturalWidth, h: event.target.naturalHeight })}
           />
-        </div>
+        </Drift>
       )}
     </div>
   );

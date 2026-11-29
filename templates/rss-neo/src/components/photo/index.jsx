@@ -3,10 +3,14 @@ import { useView } from '../../hooks/view-context';
 import {
   needsBlur, blurCanvasSize, coverSource, FINAL_SIZE,
 } from '../../util/photo-fit';
+import Drift from '../drift';
 import './style.sass';
 
 // the container color, visible only if the canvas fails
 const BASE = '#15181D';
+
+// the layers box: it drifts for the whole showing when `drift` is set (the cover), else it is a plain box
+const Plain = ({ className, style, children }) => <div className={className} style={style}>{children}</div>;
 
 // is a 2D canvas available? (old WebViews, jsdom)
 const canvasSupported = () => {
@@ -27,9 +31,10 @@ const canvasSupported = () => {
  * @param {number} frameRatio width / height of the frame
  * @param {boolean} [small] thumbnails: always blurred + whole
  * @param {string} [radius] border-radius of the layers (thumbnails)
+ * @param {boolean} [drift] the photo zooms and pans slowly for the whole showing (the cover)
  */
 function Photo({
-  src, frameRatio, small, radius, onError,
+  src, frameRatio, small, radius, drift, onError,
 }) {
   const { settings } = useView();
   const imgRef = useRef(null);
@@ -65,12 +70,13 @@ function Photo({
     }
   }, [blur, natural, frameRatio]);
 
+  const Layers = drift ? Drift : Plain;
   const ready = Boolean(natural);
   const fade = settings.animationEnabled ? ' crossfade' : '';
   const style = radius ? { borderRadius: radius } : undefined;
 
   return (
-    <div className={`photo-layers${ready ? ` ready${fade}` : ''}`} style={{ backgroundColor: BASE, ...style }}>
+    <Layers className={`photo-layers${ready ? ` ready${fade}` : ''}`} style={{ backgroundColor: BASE, ...style }}>
       {blur && <canvas ref={canvasRef} className="blurred" style={style} />}
       <img
         ref={imgRef}
@@ -81,7 +87,7 @@ function Photo({
         onLoad={(event) => setNatural({ w: event.target.naturalWidth, h: event.target.naturalHeight })}
         onError={onError}
       />
-    </div>
+    </Layers>
   );
 }
 

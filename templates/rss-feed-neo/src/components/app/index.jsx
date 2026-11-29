@@ -53,8 +53,6 @@ function Screen() {
     const [lead] = feedStories(media, config);
     return lead && lead.image ? [lead.image] : [];
   }, [media, config]);
-  // the photo drifts closer on one news and away on the next
-  const kenBurns = (Number(media && media.iteration) || 0) % 2 === 0 ? 'kb-a' : 'kb-b';
   const surface = { backgroundColor: settings.theme.base };
 
   return (
@@ -64,7 +62,7 @@ function Screen() {
         fonts={fonts}
         images={leadImage}
       >
-        <div className={`app format-${stage.format}${settings.animationEnabled ? ` animated ${kenBurns}` : ''}`} style={surface}>
+        <div className={`app format-${stage.format}${settings.animationEnabled ? ' animated' : ''}`} style={surface}>
           <div
             className="stage"
             style={{ width: `${stage.w}rem`, height: `${stage.h}rem`, color: settings.theme.text }}
