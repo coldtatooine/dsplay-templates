@@ -89,8 +89,7 @@
   animation: rss-nudge 4.5s ease-in-out 2s infinite;
 }
 
-/* idle: the photo drifts closer (or away) for the whole showing, one direction, alternating on every news; the frame clips it. The line along
-   the bottom fills over the duration of the media. Transform and opacity only. */
+/* idle: the photo drifts closer (or away) for the whole showing, one direction, alternating on every news; the frame clips it. (The line along the bottom is a JS clock, see show-progress.) Transform and opacity only. */
 @-webkit-keyframes rss-zoom-a {
   from { -webkit-transform: scale(1) translate(0, 0); transform: scale(1) translate(0, 0); }
   to { -webkit-transform: scale(1.14) translate(-1.6%, -1.2%); transform: scale(1.14) translate(-1.6%, -1.2%); }
@@ -111,16 +110,6 @@
   to { -webkit-transform: scale(1) translate(0, 0); transform: scale(1) translate(0, 0); }
 }
 
-@-webkit-keyframes rss-progress {
-  from { opacity: 1; -webkit-transform: scaleX(0); transform: scaleX(0); }
-  to { opacity: 1; -webkit-transform: scaleX(1); transform: scaleX(1); }
-}
-
-@keyframes rss-progress {
-  from { opacity: 1; -webkit-transform: scaleX(0); transform: scaleX(0); }
-  to { opacity: 1; -webkit-transform: scaleX(1); transform: scaleX(1); }
-}
-
 .dsplay-ready .app.animated.kb-a .cover .photo-layers {
   -webkit-animation: rss-zoom-a 24s linear both;
   animation: rss-zoom-a 24s linear both;
@@ -129,11 +118,6 @@
 .dsplay-ready .app.animated.kb-b .cover .photo-layers {
   -webkit-animation: rss-zoom-b 24s linear both;
   animation: rss-zoom-b 24s linear both;
-}
-
-.dsplay-ready .app.animated .show-progress i {
-  -webkit-animation: rss-progress 15s linear both;
-  animation: rss-progress 15s linear both;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -148,7 +132,6 @@
   .dsplay-ready .app .bar-logo,
   .dsplay-ready .app .bar-qr,
   .dsplay-ready .app .cover .photo-layers,
-  .dsplay-ready .app .show-progress i,
   .dsplay-ready .app .read-more {
     -webkit-animation: none !important;
     animation: none !important;
