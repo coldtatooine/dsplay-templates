@@ -1,11 +1,18 @@
 import { useView } from '../../hooks/view-context';
+import { useMemo } from 'react';
 import ICONS from '../../util/icons';
+import { animateSvg, iconsMove } from '../../util/icon-motion';
 import './style.sass';
 
 /** A weather icon. On the light theme it sits on a dark seal (1.25 x the icon): the icons are white and yellow. */
 function Icon({ name, size, className }) {
-  const { theme } = useView();
-  const img = <img className="icon-img" alt="" src={ICONS[name] || ICONS.clouds} style={{ width: `${size}rem`, height: `${size}rem` }} />;
+  const { theme, settings } = useView();
+  const moving = iconsMove(settings.animationEnabled);
+  const src = useMemo(() => {
+    const svg = ICONS[name] || ICONS.clouds;
+    return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(moving ? animateSvg(name, svg) : svg)}`;
+  }, [name, moving]);
+  const img = <img className="icon-img" alt="" src={src} style={{ width: `${size}rem`, height: `${size}rem` }} />;
   if (theme.seal) {
     const d = Math.round(size * 1.25 * 10) / 10;
     return (

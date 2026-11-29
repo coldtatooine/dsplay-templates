@@ -1,5 +1,7 @@
 import { useMemo } from 'react';
 import { recolor } from '../../util/palette';
+import { animateSvg, iconsMove } from '../../util/icon-motion';
+import { useView } from '../../hooks/view-context';
 import './style.sass';
 
 // the nine icons of the set, as text (they are our own bundled files, never user content)
@@ -16,7 +18,12 @@ const ICONS = Object.keys(FILES).reduce((all, path) => {
  * @param {number} size rem
  */
 function WeatherIcon({ name, size, light }) {
-  const markup = useMemo(() => recolor(ICONS[name] || ICONS.clouds, light), [name, light]);
+  const { settings } = useView();
+  const moving = iconsMove(settings.animationEnabled);
+  const markup = useMemo(() => {
+    const svg = ICONS[name] || ICONS.clouds;
+    return recolor(moving ? animateSvg(name, svg) : svg, light);
+  }, [name, light, moving]);
   return (
     <span
       className="weather-icon"
