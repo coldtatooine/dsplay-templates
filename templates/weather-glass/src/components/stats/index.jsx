@@ -44,6 +44,9 @@ function Stats({ items, box, s }) {
               borderTopColor: film.top,
               borderRadius: `${s.radius}rem`,
               color: theme.text,
+              ...(s.center && {
+                display: 'flex', flexDirection: 'column', justifyContent: 'center', paddingTop: 0,
+              }),
             }}
           >
             <div className="label" style={{ color: theme.muted }}>{t(item.key)}</div>

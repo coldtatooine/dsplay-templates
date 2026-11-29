@@ -11,7 +11,7 @@ const SIZES = {
 const DAY = {
   day: 3.8, date: 2.6, icon: 7.5, max: 4.6, min: 3.8,
 };
-const STAT_H = 13;
+const STAT_H = 16;
 const DAY_H = 11;
 const GAP = 2;
 
@@ -44,7 +44,7 @@ function Strip() {
           items={row}
           box={{ left: '4rem', top: `${statsTop + i * (STAT_H + GAP)}rem`, width: `${width}rem`, height: `${STAT_H}rem` }}
           s={{
-            width: (width - 3 * (row.length - 1)) / row.length, height: STAT_H, radius: 2.4, value: 5, sun: 4.6,
+            width: (width - 3 * (row.length - 1)) / row.length, height: STAT_H, radius: 2.4, value: 5, sun: 4.6, center: true,
           }}
         />
       ))}
