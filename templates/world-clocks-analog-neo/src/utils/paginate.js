@@ -2,8 +2,8 @@
 // ceil(n / pages) cities, in the order of the CMS (5 -> 3+2, 6 -> 3+3, 7 -> 4+3, 8 -> 4+4), so no page has a lone clock.
 export const PAGE_FADE_MS = 800;
 export const DEFAULT_ZONES_PER_PAGE = 4;
-export const DEFAULT_PAGE_INTERVAL = 30; // seconds
-export const MIN_PAGE_INTERVAL = 10;
+export const DEFAULT_PAGE_INTERVAL = 20; // seconds: the longest a page stays (the cap)
+export const MIN_PAGE_INTERVAL = 5;
 export const MAX_PAGE_INTERVAL = 120;
 
 /**
@@ -16,11 +16,27 @@ export function zonesPerPage(value) {
 
 /**
  * @param {number} value seconds
- * @returns {number} the interval between page changes, 10-120 s (below/above: clamped; not a number: 30)
+ * @returns {number} the longest a page may stay, 5-120 s (below/above: clamped; not a number: 20)
  */
 export function pageInterval(value) {
   if (!Number.isFinite(value)) return DEFAULT_PAGE_INTERVAL;
   return Math.min(MAX_PAGE_INTERVAL, Math.max(MIN_PAGE_INTERVAL, value));
+}
+
+/**
+ * How long each page stays (fade included), so the pages share the media's duration equally: the media's duration is cut in
+ * whole turns of all the pages, as few as keep every page under the cap. 60 s and 2 pages with a 20 s cap: 2 turns, 15 s each;
+ * 25 s: one turn, 12.5 s each. Without a usable duration (or one page) the cap itself.
+ * @param {number} durationMs the media's duration
+ * @param {number} pageCount
+ * @param {number} capSeconds
+ * @returns {number} ms per page
+ */
+export function pagePeriodMs(durationMs, pageCount, capSeconds) {
+  const cap = capSeconds * 1000;
+  if (!Number.isFinite(durationMs) || durationMs <= 0 || pageCount < 2) return cap;
+  const turns = Math.max(1, Math.ceil(durationMs / (pageCount * cap)));
+  return durationMs / (pageCount * turns);
 }
 
 /**

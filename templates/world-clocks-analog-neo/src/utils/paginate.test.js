@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import paginate, { zonesPerPage, pageInterval } from './paginate';
+import paginate, { zonesPerPage, pageInterval, pagePeriodMs } from './paginate';
 
 const list = (n) => Array.from({ length: n }, (_, i) => i + 1);
 const sizes = (n, per = 4) => paginate(list(n), per).map((p) => p.length);
@@ -28,8 +28,38 @@ describe('page settings', () => {
     expect([0, 5, NaN, undefined, 2.5].map(zonesPerPage)).toEqual([4, 4, 4, 4, 4]);
   });
 
-  it('clamps page_interval to 10-120 s (not a number: 30)', () => {
-    expect([5, 500, 45].map(pageInterval)).toEqual([10, 120, 45]);
-    expect([NaN, undefined].map(pageInterval)).toEqual([30, 30]);
+  it('clamps page_interval (the longest a page stays) to 5-120 s (not a number: 20)', () => {
+    expect([2, 500, 45].map(pageInterval)).toEqual([5, 120, 45]);
+    expect([NaN, undefined].map(pageInterval)).toEqual([20, 20]);
+  });
+});
+
+describe('pagePeriodMs (every page the same share of the media, under the cap)', () => {
+  it('splits a short media into equal pages in one turn', () => {
+    expect(pagePeriodMs(25000, 2, 20)).toBe(12500);
+    expect(pagePeriodMs(15000, 2, 20)).toBe(7500);
+    expect(pagePeriodMs(15000, 4, 20)).toBe(3750);
+  });
+
+  it('adds whole turns of all the pages until each stays under the cap', () => {
+    expect(pagePeriodMs(60000, 2, 20)).toBe(15000); // 2 turns
+    expect(pagePeriodMs(120000, 2, 20)).toBe(20000); // 3 turns
+    expect(pagePeriodMs(120000, 3, 20)).toBe(20000); // 2 turns
+    expect(pagePeriodMs(90000, 2, 20)).toBe(15000); // 3 turns
+  });
+
+  it('always fills the media with whole turns and never passes the cap', () => {
+    [10000, 15000, 25000, 30000, 45000, 60000, 75000, 100000, 180000].forEach((duration) => {
+      [2, 3, 4].forEach((pages) => {
+        const period = pagePeriodMs(duration, pages, 20);
+        expect(period).toBeLessThanOrEqual(20000);
+        expect((duration / period) % pages).toBeCloseTo(0, 6);
+      });
+    });
+  });
+
+  it('falls back to the cap without a usable duration', () => {
+    [undefined, NaN, 0, -5].forEach((d) => expect(pagePeriodMs(d, 2, 20)).toBe(20000));
+    expect(pagePeriodMs(60000, 1, 20)).toBe(20000);
   });
 });
