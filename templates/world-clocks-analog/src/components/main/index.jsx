@@ -85,6 +85,7 @@ function Main() {
               clockStyle={clockStyle}
               cityStyle={cityStyle}
               dateStyle={dateStyle}
+              side={screenFormat === screen.H_BANNER}
               clockClassName={city.name === LOCAL_CITY ? 'local-timezone' : ''}
               name={city.name === LOCAL_CITY ? t('Local Time') : city.name}
             />
