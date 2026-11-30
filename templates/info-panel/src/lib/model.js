@@ -184,16 +184,18 @@ const slideOf = (type, id, data, ctx) => {
 };
 
 const MAX_SLOTS = 7;
+// a marquee of the news alone has room for many; shared with other widgets, news takes a few
 const MAX_TICKER_NEWS = 8;
+const MAX_TICKER_NEWS_ALONE = 20;
 
-/** The lines a marquee rolls for one rotating widget, each with the icon of its slide: every news title (not just the turn's one, with the feed's logo or the "N"), the headline of anything else with its tile, a joke as its question and answer. */
-function tickerOf(type, data, ctx) {
+/** The lines a marquee rolls for one rotating widget, each with the icon of its slide: every news title (not just the turn's one, with the feed's logo or the "N"), the headline of anything else with its tile (the number of days and the sign's name too, or "dias para Natal" says nothing), a joke as its question and answer. */
+function tickerOf(type, data, ctx, newsMax) {
   if (type === 'news') {
     const logo = /^https?:/.test(text(data.logo)) ? text(data.logo) : '';
-    return (Array.isArray(data.items) ? data.items : []).map((it) => text(it && it.title)).filter(Boolean).slice(0, MAX_TICKER_NEWS).map((title) => ({ text: title, ico: true, logo }));
+    return (Array.isArray(data.items) ? data.items : []).map((it) => text(it && it.title)).filter(Boolean).slice(0, newsMax).map((title) => ({ text: title, ico: true, logo }));
   }
   const slides = type === 'alerts' ? alertSlides(data, ctx) : [slideOf(type, null, data, ctx)];
-  return slides.filter(Boolean).map((slide) => ({ text: [slide.headline, slide.alt].filter(Boolean).join(' \u2014 '), tile: slide.tile }));
+  return slides.filter(Boolean).map((slide) => ({ text: [[slide.big, slide.lead && `${slide.lead} \u00b7`, slide.headline].filter(Boolean).join(' '), slide.alt].filter(Boolean).join(' \u2014 '), tile: slide.tile }));
 }
 
 /**
@@ -219,7 +221,7 @@ export function readPanel(media, { lng = 'en', iteration = 0, now = new Date() }
     if (!data) return;
     if (rotating.includes(id)) {
       if (!order.includes('rot')) order.push('rot');
-      ticker = [...ticker, ...tickerOf(type, data, ctx)];
+      ticker = [...ticker, ...tickerOf(type, data, ctx, rotating.every((r) => typeOfId(r) === 'news') ? MAX_TICKER_NEWS_ALONE : MAX_TICKER_NEWS)];
       (type === 'alerts' ? alertSlides(data, ctx) : [slideOf(type, id, data, ctx)]).forEach((slide) => {
         if (slide && slots + slide.slots <= MAX_SLOTS) {
           slots += slide.slots;

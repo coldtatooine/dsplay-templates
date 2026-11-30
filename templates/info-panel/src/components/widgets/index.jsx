@@ -141,10 +141,18 @@ const TICKER_SPEED = 70;
 export function Ticker({ lines }) {
   const track = useRef(null);
   const [seconds, setSeconds] = useState(0);
+  // how many times the lines are drawn in each half of the track: enough for one half to be as wide as the strip, so the loop never shows a gap
+  const [reps, setReps] = useState(1);
+  const shown = useRef(1);
   const text = lines.map((line) => line.text).join('|');
   useEffect(() => {
     const measure = () => {
-      if (track.current) setSeconds(Math.max(12, track.current.offsetWidth / 2 / TICKER_SPEED));
+      if (!track.current) return;
+      const unit = track.current.offsetWidth / 2 / shown.current;
+      const need = Math.max(1, Math.ceil(track.current.parentNode.clientWidth / unit));
+      shown.current = need;
+      setReps(need);
+      setSeconds(Math.max(12, (unit * need) / TICKER_SPEED));
     };
     measure();
     // the fonts may still be loading when the first measure runs
@@ -152,13 +160,13 @@ export function Ticker({ lines }) {
     return () => clearTimeout(timer);
   }, [text]);
   const style = seconds ? { WebkitAnimationDuration: `${seconds}s`, animationDuration: `${seconds}s` } : { animationName: 'none' };
-  const items = (key) => lines.map((line, i) => (
-    <span className="it" key={`${key}${i}`}>
+  const items = (key) => Array.from({ length: reps }, (_, r) => lines.map((line, i) => (
+    <span className="it" key={`${key}${r}-${i}`}>
       {line.ico && <span className={`ico ${line.logo ? 'logo' : ''}`}>{line.logo ? <img src={line.logo} alt="" /> : 'N'}</span>}
       {line.tile && <span className="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={line.tile} /></svg></span>}
       <span className="tx">{line.text}</span>
     </span>
-  ));
+  )));
   return (
     <div className="track" ref={track} style={style}>
       {items('a')}
