@@ -1,8 +1,9 @@
 import {
-  useConfig, useTemplateVal, useTemplateBoolVal,
+  useConfig, useMedia, useTemplateVal, useTemplateBoolVal,
 } from '@dsplay/react-template-utils';
 import useLegacyVal from './use-template-any';
 import buildClockTheme from '../utils/theme';
+import mediaField from '../utils/media-field';
 
 const RELIEF = ['normal', 'strong'];
 
@@ -13,6 +14,9 @@ const RELIEF = ['normal', 'strong'];
  */
 export default function useSettings() {
   const { locale } = useConfig();
+  const media = useMedia();
+  // the time zone is the media's own (empty: the terminal's time); a clock made before kept it in the template variable
+  const templateTimeZone = useTemplateVal('time_zone', '');
 
   // legacy `background_theme`: `sky` (removed) becomes `dark`
   // (`theme` is read twice on purpose: the literal default `light` is what the manifest scanner publishes, and the raw
@@ -45,7 +49,7 @@ export default function useSettings() {
     showNumerals: useTemplateBoolVal('show_numerals', true),
     showSecondsHand: useTemplateBoolVal('show_seconds_hand', true),
     label: useTemplateVal('clock_label', ''),
-    timeZone: useTemplateVal('time_zone', ''),
+    timeZone: mediaField(media, 'time_zone', templateTimeZone),
     animationEnabled: useTemplateBoolVal('animation_enabled', true),
     hour12: (locale || '').toLowerCase() === 'en_us',
   };

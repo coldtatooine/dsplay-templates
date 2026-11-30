@@ -18,6 +18,11 @@ A [React](https://reactjs.org/) [HTML-based template](https://developers.dsplay.
 
 > The clock count shown adapts per format (`src/components/main/index.jsx`): square drops to 3 clocks (fewer, larger) to stay legible, while the banner formats show one extra clock and hide the date/time text line to fit the reduced height/width.
 
+## Media fields
+
+The cities are the media's own fields (the ANALOG_WORLD_CLOCKS media form): `city_01` … `city_08`, read with `useMedia()` (an empty slot is not used). A media made before kept them in the template variables `city_1` … `city_8`, still read as a fallback (`src/utils/cities-of.js`).
+
+
 ## Template variables
 
 | Key                 | Type   | Description                                                                                     |
