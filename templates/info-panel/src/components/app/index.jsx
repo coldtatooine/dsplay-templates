@@ -6,10 +6,11 @@ import { formatOf, isFlat, spotFormatOf } from '../../lib/layout';
 import { fillOf, scaleOf } from '../../lib/scale';
 import { readPanel } from '../../lib/model';
 import { readSpotlight } from '../../lib/spotlight';
+import buildTheme, { neoCss } from '../../lib/neo-theme';
 import { PANEL_MAX_PHASE, SPOT_MAX_PHASE, useRotation } from '../../lib/rotation';
 import { lngOf } from '../../lib/strings';
 import {
-  Clock, Weather, Quotes, Logo, Slide,
+  Clock, Weather, Quotes, Logo, Slide, Ticker,
 } from '../widgets';
 import '../../fonts.sass';
 import Spotlight from '../spotlight';
@@ -17,7 +18,7 @@ import '../../style.sass';
 import '../../spotlight.sass';
 
 // the panel family (every widget at once) and the spotlight family (one widget at a time, with its detail)
-const PANEL_STYLES = ['classic', 'terminal', 'glass', 'newsroom', 'paper', 'neon'];
+const PANEL_STYLES = ['classic', 'terminal', 'glass', 'newsroom', 'paper', 'neon', 'neo', 'neo-ticker'];
 const SPOTLIGHT_STYLES = ['poster', 'cards', 'split', 'night', 'minimal'];
 // one source, two templates: `vite build --mode panel` and `--mode spotlight` each keep only their family's styles (the dev server and the tests keep both)
 const FAMILIES = { panel: PANEL_STYLES, spotlight: SPOTLIGHT_STYLES };
@@ -32,6 +33,8 @@ const FONTS = {
   newsroom: [{ family: 'Inter', weight: 700 }, { family: 'Barlow Condensed', weight: 700 }],
   paper: [{ family: 'Inter', weight: 700 }, { family: 'Newsreader', weight: 700 }],
   neon: [{ family: 'Inter', weight: 700 }, { family: 'Space Grotesk', weight: 700 }],
+  neo: [{ family: 'Inter', weight: 700 }],
+  'neo-ticker': [{ family: 'Inter', weight: 700 }],
   poster: [{ family: 'Inter', weight: 700 }],
   cards: [{ family: 'Inter', weight: 700 }],
   split: [{ family: 'Inter', weight: 700 }],
@@ -99,6 +102,8 @@ function App() {
   const bgColor = useTemplateVal('bg_color');
   const bgImage = useTemplateVal('bg_image');
   const textColor = useTemplateVal('text_color');
+  const themeVar = useTemplateVal('theme', 'light');
+  const relief = useTemplateVal('relief_strength', 'normal');
   const quoteBox = boxOf(useTemplateVal('currency_box_color'), useTemplateVal('currency_text_color'));
   const newsBox = boxOf(useTemplateVal('rss_logo_box_color'));
   const logoBox = boxOf(useTemplateVal('sponsor_logo_box_color'));
@@ -108,6 +113,11 @@ function App() {
   const rotation = useRotation({ phases: panel ? panel.slides.map((s) => s.slots) : [], duration: media && media.duration, max: maxPhase, hold: !revealed });
   const spotlight = spotlightFamily ? readSpotlight(media, { lng, iteration, pin }) : null;
   const flat = isFlat(format);
+  // the neo styles (neomorphism) take their colors from a theme: light, dark, or the operator's own background (`bg_color`) with its text color
+  const neo = style === 'neo' || style === 'neo-ticker';
+  const theme = neo ? buildTheme({ mode: bgColor ? 'custom' : themeVar, background: bgColor, text: textColor, reliefStrength: relief }) : null;
+  // the marquee only fits the strips; the tile formats keep the rotating area
+  const marquee = style === 'neo-ticker' && /fmt-(slim|band)/.test(format) && panel && panel.ticker.length > 0;
   const tall = format === 'fmt-tall';
   const fit = FIT[format.split(' ')[0]];
 
@@ -135,7 +145,7 @@ function App() {
     const rotBoost = boost * (/fmt-(landscape|square|portrait)/.test(format) ? 1.3 : 1);
     const rotFill = rotBoost > 1.02 ? { fontSize: `${rotBoost}em` } : undefined;
     const rotStyle = tall ? { maxHeight: `${share}%` } : { maxWidth: `${share}%` };
-    const rot = (
+    const rot = marquee ? <div key="rot" className="rot ticker"><Ticker lines={panel.ticker} /></div> : (
       <div key="rot" className="rot" style={flat ? rotStyle : rotFill}>
         {slides.map((slide, i) => <Slide key={slide.type + i} slide={slide} fit={fit} lines={linesOf(format)} newsBoxStyle={newsBox} active={rotation.active === i} phase={rotation.phase} />)}
       </div>
@@ -162,7 +172,7 @@ function App() {
     }
   }
 
-  const rootClass = `ip ${format} st-${style} ${flat ? 'flat' : ''} ${panel && panel.widgets.logo ? 'withlogo' : 'nologo'}`;
+  const rootClass = `ip ${format} st-${style}${neo ? ' st-neo' : ''} ${flat ? 'flat' : ''} ${panel && panel.widgets.logo ? 'withlogo' : 'nologo'}`;
   if (spotlightFamily) {
     return (
       <Loader reveal fonts={FONTS[style]}>
@@ -179,7 +189,8 @@ function App() {
     <Loader reveal fonts={FONTS[style]}>
         <Revealed onReveal={setRevealed} />
       <Scaled format={format} size={size}>
-        <div className={rootClass} style={{ width: '100%', height: '100%', color: textColor || undefined }}>
+        <div className={rootClass} style={{ width: '100%', height: '100%', color: neo ? undefined : textColor || undefined }}>
+          {theme && <style>{neoCss(theme)}</style>}
           <div className="bg" style={bgStyle} />
           {content}
         </div>
