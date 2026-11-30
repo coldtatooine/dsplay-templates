@@ -2,7 +2,7 @@
 //
 // `dsplay_media.result` is what the DSPLAY player gateway answers for an Information panel media: the widgets that play (`order`), split into `fixed` (side by side) and `rotating`
 // (taking turns in the long area), and, by id, the body of each widget's own provider. To try another screen from the dev server add ?size=1920x120 (also 1920x81, 1920x56, 1920x240,
-// 1080x1080, 1080x1920, 320x1080), ?style=classic|terminal|glass|newsroom|paper|neon|poster|cards|split|night|minimal, ?pin=both (spotlight), ?locale=en, ?iteration=N (the next headline, joke), ?few=1 (only a clock and the news), ?only=weather|quotes|news|holidays|countdown|jokes|clock|logo (one widget).
+// 1080x1080, 1080x1920, 320x1080), ?style=classic|terminal|glass|newsroom|paper|neon|neo|neo-ticker|poster|cards|split|night|minimal, ?pin=both (spotlight), ?locale=en, ?iteration=N (the next headline, joke), ?few=1 (only a clock and the news), ?only=weather|quotes|news|holidays|countdown|jokes|clock|logo (one widget).
 var dsplay_media = {
   duration: 30000,
   iteration: 0,
@@ -88,9 +88,10 @@ var dsplay_media = {
 };
 
 var dsplay_template = {
-  // the style: classic, terminal, glass, newsroom, paper or neon
+  // the style: classic, terminal, glass, newsroom, paper, neon, neo or neo-ticker
   style: 'classic',
-  // the style: the panel family (classic, terminal, glass, newsroom, paper, neon) or the spotlight family (poster, cards, split, night, minimal)
+  // the style: the panel family (classic, terminal, glass, newsroom, paper, neon, neo, neo-ticker) or the spotlight family (poster, cards, split, night, minimal)
+  // theme: 'light' or 'dark', relief_strength: 'normal' or 'strong' (neo and neo-ticker)
   // pin: 'both' keeps the clock and the logo on the top bar of a spotlight instead of making them slides
   // the colors every style can take (leave out to keep the style's own)
   // bg_color: '#0b1d3a',
@@ -114,6 +115,8 @@ var dsplay_config = {
   var params = new URLSearchParams(window.location.search);
   var style = params.get('style');
   if (style) dsplay_template.style = style;
+  var theme = params.get('theme');
+  if (theme) dsplay_template.theme = theme;
   var pin = params.get('pin');
   if (pin) dsplay_template.pin = pin;
   var locale = params.get('locale');

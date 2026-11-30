@@ -184,10 +184,20 @@ const slideOf = (type, id, data, ctx) => {
 };
 
 const MAX_SLOTS = 7;
+const MAX_TICKER_NEWS = 8;
+
+/** The lines a marquee rolls for one rotating widget: every news title (not just the turn's one), the headline of anything else, a joke as its question and answer. */
+function tickerOf(type, data, ctx) {
+  if (type === 'news') {
+    return (Array.isArray(data.items) ? data.items : []).map((it) => text(it && it.title)).filter(Boolean).slice(0, MAX_TICKER_NEWS);
+  }
+  const slides = type === 'alerts' ? alertSlides(data, ctx) : [slideOf(type, null, data, ctx)];
+  return slides.filter(Boolean).map((slide) => [slide.headline, slide.alt].filter(Boolean).join(' \u2014 '));
+}
 
 /**
  * The panel: `order` is the list of what is drawn left to right (or top to bottom), with `rot` where the rotating area sits (where the first rotating widget was put); `slides` are the
- * showings of the rotating widgets, at most MAX_SLOTS turns; `quotes`, `weather`, `logo` and `clock` are the fixed widgets' data. Returns null when the answer is not a panel's.
+ * showings of the rotating widgets, at most MAX_SLOTS turns; `ticker` is every line of them for a marquee; `quotes`, `weather`, `logo` and `clock` are the fixed widgets' data. Returns null when the answer is not a panel's.
  */
 export function readPanel(media, { lng = 'en', iteration = 0, now = new Date() } = {}) {
   const body = bodyOf(media);
@@ -200,6 +210,7 @@ export function readPanel(media, { lng = 'en', iteration = 0, now = new Date() }
   const widgets = {};
   const order = [];
   let slides = [];
+  let ticker = [];
   let slots = 0;
   ids.forEach((id) => {
     const type = typeOfId(id);
@@ -207,6 +218,7 @@ export function readPanel(media, { lng = 'en', iteration = 0, now = new Date() }
     if (!data) return;
     if (rotating.includes(id)) {
       if (!order.includes('rot')) order.push('rot');
+      ticker = [...ticker, ...tickerOf(type, data, ctx)];
       (type === 'alerts' ? alertSlides(data, ctx) : [slideOf(type, id, data, ctx)]).forEach((slide) => {
         if (slide && slots + slide.slots <= MAX_SLOTS) {
           slots += slide.slots;
@@ -230,6 +242,6 @@ export function readPanel(media, { lng = 'en', iteration = 0, now = new Date() }
     } else return;
     order.push(type);
   });
-  if (!slides.length) return { order: order.filter((k) => k !== 'rot'), widgets, slides: [], slots: 0 };
-  return { order, widgets, slides, slots };
+  if (!slides.length) return { order: order.filter((k) => k !== 'rot'), widgets, slides: [], ticker: [], slots: 0 };
+  return { order, widgets, slides, ticker, slots };
 }

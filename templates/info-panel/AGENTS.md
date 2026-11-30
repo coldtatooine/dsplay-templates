@@ -4,7 +4,7 @@ Guidance for AI agents (and humans) working in this template. The repository-wid
 
 ## What this is
 
-The DSPLAY **Information Panel** template: one responsive layout (a strip, a banner, tiles, a tall column), six styles, drawn from the answer of the gateway for an Information panel media (`HORIZONTAL_INFO_BAR`, ADR 0070 in `dsplay-web-apps`). It replaces nothing: the older `horizontal-info-bar` template stays as it is, for the old `HORIZONTAL_BAR` media.
+The DSPLAY **Information Panel** template: one responsive layout (a strip, a banner, tiles, a tall column), eight panel styles and five spotlight styles, drawn from the answer of the gateway for an Information panel media (`HORIZONTAL_INFO_BAR`, ADR 0070 in `dsplay-web-apps`). It replaces nothing: the older `horizontal-info-bar` template stays as it is, for the old `HORIZONTAL_BAR` media.
 
 ## Directory structure
 
@@ -32,3 +32,5 @@ src/
 - **No service calls.** The media type is gateway-only; do not add a fetch.
 - **Long text goes through `FittedText`** (one line, biggest size that fits, ellipsis only below the minimum); the tall banner wraps.
 - **Tests:** `npm test` from this folder (or `npx turbo run test --filter=dsplay-template-info-panel` from the root, which builds the libraries first).
+
+- **The neo styles take their colors from a theme, not from the sass.** `lib/neo-theme.js` builds the theme (light, dark or the operator's `bg_color`) and writes the colors and the relief as plain CSS rules injected in a `<style>` (Chrome 30 has no custom properties); `style.sass` holds only their structure. `neo-ticker`'s marquee (`Ticker`) lists every line of the rotating widgets from `readPanel(...).ticker` and only replaces the rotating area in the slim and band formats.

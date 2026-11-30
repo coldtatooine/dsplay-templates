@@ -39,6 +39,12 @@ describe('readPanel', () => {
     expect(panel.slides[3]).toMatchObject({ headline: 'Por quê?', alt: 'Porque sim.' });
   });
 
+  it('lists every line a marquee rolls: all the news titles, the other widgets\' headlines, a joke as question and answer', () => {
+    const { ticker } = readPanel(answer(), { lng: 'pt', now: NOW });
+    expect(ticker).toEqual(['A', 'B', 'dias para Natal', 'dias para a Black Friday', 'Por quê? \u2014 Porque sim.', 'Um bom dia.']);
+    expect(readPanel(answer({ rotating: [] }), { lng: 'pt', now: NOW }).ticker).toEqual([]);
+  });
+
   it('reads one sign per showing: the glyph, the name and the text of the day', () => {
     const first = readPanel(answer(), { lng: 'pt', iteration: 0, now: NOW }).slides[4];
     expect(first).toMatchObject({ type: 'horoscope', lead: 'Leão', headline: 'Um bom dia.', sub: 'Confiança' });

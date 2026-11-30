@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { FittedText } from '@dsplay/react-template-utils';
 import { formatTemp } from '../../lib/model';
 
@@ -131,6 +131,31 @@ export function Slide({
         {slide.sub && <span className="sub">{slide.sub}</span>}
         <div className="bar" style={{ width: '5em' }} />
       </div>
+    </div>
+  );
+}
+
+const TICKER_SPEED = 70;
+
+/** A marquee: the lines one after the other, rolled from right to left and repeated without a gap (the text is drawn twice and the track slides half its width). Its speed does not depend on the size of the text. */
+export function Ticker({ lines }) {
+  const track = useRef(null);
+  const [seconds, setSeconds] = useState(0);
+  const text = lines.join('  \u2022  ');
+  useEffect(() => {
+    const measure = () => {
+      if (track.current) setSeconds(Math.max(12, track.current.offsetWidth / 2 / TICKER_SPEED));
+    };
+    measure();
+    // the fonts may still be loading when the first measure runs
+    const timer = setTimeout(measure, 800);
+    return () => clearTimeout(timer);
+  }, [text]);
+  const style = seconds ? { WebkitAnimationDuration: `${seconds}s`, animationDuration: `${seconds}s` } : { animationName: 'none' };
+  return (
+    <div className="track" ref={track} style={style}>
+      <span>{text}</span>
+      <span>{`  \u2022  ${text}  \u2022  `}</span>
     </div>
   );
 }
