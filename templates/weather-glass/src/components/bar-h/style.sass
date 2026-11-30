@@ -1,0 +1,95 @@
+.bar-h
+  position: absolute
+  left: 0
+  top: 0
+  right: 0
+  bottom: 0
+  display: flex
+  align-items: center
+  padding: 0 5rem
+  box-sizing: border-box
+  white-space: nowrap
+
+  &.thin
+    padding: 0 10rem
+
+  // the city gives way first (ellipsis) so the row never pushes the logo tile past the right margin
+  .b-city
+    flex: 0 1 auto
+    min-width: 8rem
+    font-family: Oswald, sans-serif
+    overflow: hidden
+    text-overflow: ellipsis
+    margin-right: 4rem
+
+  .b-icon
+    margin-right: 3rem
+
+  .b-temp
+    flex: none
+    font-family: Oswald, sans-serif
+    line-height: 1
+    margin-right: 4rem
+
+  .b-mm, .b-desc
+    font-family: 'Roboto Condensed', sans-serif
+    overflow: hidden
+    text-overflow: ellipsis
+
+  .b-mm
+    flex: none
+    margin-right: 4rem
+
+  // the description only exists in the thin bar
+  .b-desc
+    flex: 0 1 auto
+    min-width: 0
+    margin-right: 4rem
+
+  // the details take the room that is left; the ones that do not fit are cut at the end
+  .b-stats
+    flex: 1
+    min-width: 0
+    display: flex
+    flex-wrap: wrap
+    align-items: baseline
+    align-content: flex-start
+    line-height: 1.5
+    height: 1.5em
+    overflow: hidden
+    margin: 0 4rem
+
+  .b-stat
+    flex: none
+    display: flex
+    align-items: baseline
+    margin-right: 4.5rem
+
+  .b-sl
+    font-family: 'Roboto Condensed', sans-serif
+    text-transform: uppercase
+    letter-spacing: 0.08em
+    font-size: 0.8em
+    margin-right: 1.4rem
+
+  .b-sv
+    font-family: Oswald, sans-serif
+
+  .b-tile
+    flex: none
+
+  // maximum and minimum with a small triangle each (up = warm, down = cool): plain CSS, no glyph from a font
+  .tri
+    display: inline-block
+    width: 0
+    height: 0
+    margin-right: 0.22em
+    vertical-align: middle
+    border-left: 0.27em solid transparent
+    border-right: 0.27em solid transparent
+    &.up
+      border-bottom: 0.46em solid #FF9A6B
+    &.down
+      border-top: 0.46em solid #8CC8FF
+  .lo
+    margin-left: 0.7em

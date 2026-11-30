@@ -1,0 +1,59 @@
+.bar-h
+  position: absolute
+  left: 0
+  top: 0
+  right: 0
+  bottom: 0
+  box-sizing: border-box
+  padding: 0 4rem
+  display: -webkit-flex
+  display: flex
+  -webkit-align-items: center
+  align-items: center
+  white-space: nowrap
+
+  > *
+    -webkit-flex: none
+    flex: none
+  .temp
+    font-size: 6rem
+    line-height: 1
+    margin-left: 1.6rem
+  .city
+    -webkit-flex: 0 1 auto
+    flex: 0 1 auto
+    min-width: 14rem
+    overflow: hidden
+    text-overflow: ellipsis
+    font-family: 'Roboto Regular', sans-serif
+    font-size: 4rem
+    margin-left: 3rem
+  .minmax
+    font-size: 3.8rem
+    margin-left: 3rem
+    opacity: 0.9
+  // the details take the room that is left, on one line: what does not fit ends in an ellipsis
+  .details-line
+    -webkit-flex: 1 1 0px
+    flex: 1 1 0px
+    min-width: 0
+    overflow: hidden
+    text-overflow: ellipsis
+    font-size: 3.8rem
+    margin-left: 4rem
+    opacity: 0.95
+  // maximum and minimum with a small triangle each (up = warm, down = cool): plain CSS, no glyph from a font
+  .tri
+    display: inline-block
+    width: 0
+    height: 0
+    margin-right: 0.22em
+    vertical-align: middle
+    border-left: 0.27em solid transparent
+    border-right: 0.27em solid transparent
+    &.up
+      border-bottom: 0.46em solid #FF9A6B
+    &.down
+      border-top: 0.46em solid #8CC8FF
+  .lo
+    margin-left: 0.7em

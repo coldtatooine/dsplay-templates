@@ -1,0 +1,79 @@
+.bar
+  box-sizing: border-box
+  width: 100%
+  height: 100%
+  display: flex
+  align-items: center
+  white-space: nowrap
+
+  > *
+    flex: none
+  .now-icon
+    display: flex
+  .temp
+    font-family: 'Oswald', sans-serif
+    line-height: 1
+    min-width: 2.2em
+    text-align: center
+  .city
+    font-family: 'Roboto Condensed', sans-serif
+    overflow: hidden
+    text-overflow: ellipsis
+    line-height: 1.2
+    flex: 1
+    min-width: 8rem
+  .range
+    font-family: 'Roboto Condensed', sans-serif
+    line-height: 1
+  // the details take the room that is left, on one row: an item that does not fit is cut whole
+  .bar-details
+    flex: 1
+    min-width: 0
+    display: flex
+    flex-wrap: wrap
+    align-content: flex-start
+    font-family: 'Roboto Condensed', sans-serif
+    line-height: 1.5
+    height: 1.5em
+    overflow: hidden
+  .bar-item
+    margin-right: 4.5rem
+
+.set-a .bar
+  padding: 0 10rem
+  > * + *
+    margin-left: 12rem
+  .temp
+    font-size: 6rem
+  .city
+    font-size: 4.6rem
+    flex: 0 1 auto
+  .bar-details
+    font-size: 4rem
+  .range
+    font-size: 4.6rem
+  // the tile goes to the far right
+  .company
+    margin-left: auto
+
+.set-b .bar
+  padding: 0 5rem
+  > * + *
+    margin-left: 6rem
+  .temp
+    font-size: 5.2rem
+  .city
+    font-size: 3.8rem
+    min-width: 20rem
+    flex: 0 1 auto
+  .bar-details
+    font-size: 3.4rem
+  .range
+    font-size: 3.8rem
+
+// cessions of bar B when the city would get under 20 rem (spec weather-neo 2.5)
+.set-b .bar.tight1,
+.set-b .bar.tight2,
+.set-b .bar.tight3
+  > * + *
+    margin-left: 4rem

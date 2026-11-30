@@ -1,0 +1,244 @@
+.now
+  box-sizing: border-box
+  display: -webkit-flex
+  display: flex
+  -webkit-flex-direction: column
+  flex-direction: column
+  min-width: 0
+  padding: 5rem 6rem
+
+  .today-row
+    display: -webkit-flex
+    display: flex
+    -webkit-align-items: baseline
+    align-items: baseline
+    font-size: 4.6rem
+  .today
+    opacity: 0.75
+    margin-right: 2.4rem
+  .city
+    font-family: 'Roboto Regular', sans-serif
+    overflow: hidden
+    text-overflow: ellipsis
+    white-space: nowrap
+    min-width: 0
+  .desc
+    margin-top: 1.4rem
+    font-size: 4.2rem
+    text-transform: capitalize
+  // the icon and the temperature with min and max, side by side and together, centered in the room between the header and the cards
+  .hero
+    -webkit-flex: 1 1 auto
+    flex: 1 1 auto
+    min-height: 0
+    display: -webkit-flex
+    display: flex
+    -webkit-align-items: center
+    align-items: center
+    -webkit-justify-content: center
+    justify-content: center
+  .reading
+    display: -webkit-flex
+    display: flex
+    -webkit-flex-direction: column
+    flex-direction: column
+    -webkit-align-items: flex-end
+    align-items: flex-end
+    margin-left: 5rem
+  .temp
+    font-size: 30rem
+    line-height: 1
+    white-space: nowrap
+    text-shadow: -0.3rem 0 0.2rem rgba(73, 73, 73, 0.9)
+    small
+      font-size: 0.5em
+      margin-left: 0.1em
+  .minmax
+    margin-top: 1rem
+    font-size: 6.4rem
+    white-space: nowrap
+    span
+      margin-left: 5rem
+    i
+      font-style: normal
+      text-transform: uppercase
+      opacity: 0.8
+      font-size: 0.6em
+  .details
+    display: -webkit-flex
+    display: flex
+    padding-top: 2rem
+
+.details
+  .detail
+    -webkit-flex: 1 1 0
+    flex: 1 1 0
+    min-width: 0
+    box-sizing: border-box
+    margin-left: 2.4rem
+    padding: 2.8rem 2.6rem
+    border-radius: 2.4rem
+    background: rgba(255, 255, 255, 0.18)
+    display: -webkit-flex
+    display: flex
+    -webkit-flex-direction: column
+    flex-direction: column
+    &:first-child
+      margin-left: 0
+    &.sun
+      -webkit-flex: 1.7 1 0
+      flex: 1.7 1 0
+  .label
+    font-size: 2.8rem
+    text-transform: uppercase
+    letter-spacing: 0.1em
+    opacity: 0.85
+  .value
+    font-family: 'Roboto Regular', sans-serif
+    font-size: 5rem
+    line-height: 1.15
+    white-space: nowrap
+    overflow: hidden
+    text-overflow: ellipsis
+  .sun .value
+    font-size: 4.6rem
+
+// landscape: the gradient takes 62 % of the width, the days the rest
+.format-landscape .now
+  -webkit-flex: 0 0 62%
+  flex: 0 0 62%
+
+// portrait: the gradient on top, the days below
+.format-portrait .full
+  -webkit-flex-direction: column
+  flex-direction: column
+.format-portrait .now
+  -webkit-flex: 0 0 56%
+  flex: 0 0 56%
+  padding: 5rem
+  .today-row
+    font-size: 4.4rem
+  .desc
+    font-size: 4rem
+  .temp
+    font-size: 30rem
+  .minmax
+    font-size: 6rem
+    span
+      margin-left: 4rem
+  .details
+    padding-top: 2rem
+  .detail
+    margin-left: 1.6rem
+    padding: 2.2rem 2rem
+  .label
+    font-size: 2.6rem
+  .value
+    font-size: 5rem
+  .sun .value
+    font-size: 4.4rem
+
+// square: the gradient on top, the five days side by side below
+.format-square .full
+  -webkit-flex-direction: column
+  flex-direction: column
+.format-square .now
+  -webkit-flex: 1 1 auto
+  flex: 1 1 auto
+  padding: 4rem 5rem
+  .today-row
+    font-size: 4.2rem
+  .desc
+    font-size: 3.8rem
+  .temp
+    font-size: 26rem
+  .minmax
+    font-size: 5.4rem
+  .detail
+    padding: 2rem 2.4rem
+  .label
+    font-size: 2.4rem
+  .value
+    font-size: 4.8rem
+  .sun .value
+    font-size: 4.2rem
+
+// wide (1920x480): the gradient on the left, the five days side by side on the right
+.format-wide .now
+  -webkit-flex: 0 0 52%
+  flex: 0 0 52%
+  padding: 2.6rem 3.6rem
+  .today-row
+    font-size: 2.8rem
+  .desc
+    margin-top: 0.6rem
+    font-size: 2.6rem
+  .temp
+    font-size: 17rem
+  .minmax
+    font-size: 4rem
+    margin-top: 0.4rem
+    span
+      margin-left: 3rem
+  .details
+    padding-top: 1.2rem
+  .detail
+    padding: 1.2rem 1.6rem
+    border-radius: 1.4rem
+  .label
+    font-size: 1.6rem
+  .value
+    font-size: 3rem
+  .sun .value
+    font-size: 2.7rem
+
+// strip: a tall narrow region (a side column of a channel): everything in one column, the details stacked
+.format-strip .full
+  -webkit-flex-direction: column
+  flex-direction: column
+.format-strip .now
+  -webkit-flex: 0 0 64%
+  flex: 0 0 64%
+  padding: 3rem
+  .today-row
+    font-size: 3.6rem
+    -webkit-flex-wrap: wrap
+    flex-wrap: wrap
+  .desc
+    font-size: 3.4rem
+  .hero
+    -webkit-flex-direction: column
+    flex-direction: column
+    -webkit-justify-content: center
+    justify-content: center
+  .reading
+    -webkit-align-items: center
+    align-items: center
+  .temp
+    font-size: 24rem
+  .minmax
+    font-size: 5.4rem
+    margin-top: 1rem
+    span
+      margin: 0 2rem
+  .details
+    -webkit-flex-direction: column
+    flex-direction: column
+    padding-top: 2rem
+  .detail
+    margin: 1.2rem 0 0
+    -webkit-flex-direction: row
+    flex-direction: row
+    -webkit-justify-content: space-between
+    justify-content: space-between
+    -webkit-align-items: baseline
+    align-items: baseline
+    padding: 1.8rem 2.2rem
+    &:first-child
+      margin-top: 0
+  .label
+    font-size: 2.6rem
+  .value
+    font-size: 4.8rem
+  .sun .value
+    font-size: 4.8rem

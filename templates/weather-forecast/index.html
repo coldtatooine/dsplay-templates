@@ -16,6 +16,8 @@
       them relative to `base` (see vite.config.js) at build time.
     -->
     <title>DSPLAY Template</title>
+    <!-- first paint: the page is the color of the template from the first frame, before any script or font loads -->
+    <style>html, body { margin: 0; background: #2a7fb0; }</style>
   </head>
   <body>
     <noscript>
@@ -23,6 +25,23 @@
     </noscript>
     <div id="root"></div>
     <script src="/dsplay-data.js"></script>
+    <script>
+      // the background of the weather in the media (same table as src/util/weather.js, day side), so the screen is never white while the app loads
+      (function () {
+        try {
+          var w = window.dsplay_media.result.data.weather;
+          var code = Number(w.current.code);
+          var family = [[200, 233, '#2c394e'], [300, 302, '#5a6475'], [500, 522, '#394b5a'], [600, 623, '#808388'], [700, 751, '#cfa46b'], [800, 801, '#2a7fb0'], [802, 802, '#5188a5'], [803, 803, '#465a68'], [804, 804, '#6c7a80']];
+          for (var i = 0; i < family.length; i += 1) {
+            if (code >= family[i][0] && code <= family[i][1]) {
+              document.documentElement.style.background = family[i][2];
+              document.body.style.background = family[i][2];
+              break;
+            }
+          }
+        } catch (e) { /* no weather yet: the default color stays */ }
+      }());
+    </script>
     <script type="module" src="/src/index.jsx"></script>
     <!--
       This HTML file is a template.

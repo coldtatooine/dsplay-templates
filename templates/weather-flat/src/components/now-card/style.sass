@@ -1,0 +1,67 @@
+.now-card
+  position: absolute
+  box-sizing: border-box
+  padding: 3rem
+  // the city on top, the icon and the temperature in the middle of what is left, min/max and the lines below
+  display: -webkit-flex
+  display: flex
+  -webkit-flex-direction: column
+  flex-direction: column
+
+  .city
+    font-family: Oswald, sans-serif
+    line-height: 1.2
+    white-space: nowrap
+    overflow: hidden
+    text-overflow: ellipsis
+
+  .main
+    -webkit-flex: 1 1 auto
+    flex: 1 1 auto
+    min-height: 0
+    display: flex
+    align-items: center
+    margin-top: 0.6rem
+
+  .temp
+    font-family: Oswald, sans-serif
+    line-height: 1
+    margin-left: 2rem
+
+  .minmax
+    font-family: 'Roboto Condensed', sans-serif
+    text-transform: uppercase
+    letter-spacing: 0.08em
+    line-height: 1.2
+    margin-top: 0.8rem
+    white-space: nowrap
+
+    .second
+      margin-left: 3rem
+
+    b
+      font-family: Oswald, sans-serif
+      font-weight: 400
+
+  .description
+    font-family: 'Roboto Condensed', sans-serif
+    line-height: 1.2
+    margin-top: 0.6rem
+    white-space: nowrap
+    overflow: hidden
+    text-overflow: ellipsis
+
+  .line
+    font-family: 'Roboto Condensed', sans-serif
+    line-height: 1.2
+    margin-top: 0.6rem
+    white-space: nowrap
+    overflow: hidden
+    text-overflow: ellipsis
+
+  .badge
+    font-family: 'Roboto Condensed', sans-serif
+    font-size: 3rem
+    line-height: 1.2
+    margin-top: 0.6rem
+    white-space: nowrap

@@ -11,6 +11,10 @@ i18n
     resources: {
       en: {
         translations: {
+          Humidity: 'Humidity',
+          Wind: 'Wind',
+          Sun: 'Sun',
+          'Weather unavailable': 'Weather unavailable',
           Today: 'Today',
           Min: 'Min',
           Max: 'Max',
@@ -18,6 +22,10 @@ i18n
       },
       pt: {
         translations: {
+          Humidity: 'Umidade',
+          Wind: 'Vento',
+          Sun: 'Sol',
+          'Weather unavailable': 'Clima indisponível',
           Today: 'Hoje',
           Min: 'Min',
           Max: 'Máx',
@@ -25,6 +33,10 @@ i18n
       },
       fr: {
         translations: {
+          Humidity: 'Humidité',
+          Wind: 'Vent',
+          Sun: 'Soleil',
+          'Weather unavailable': 'Météo indisponible',
           Today: 'Aujourd\'hui',
           Min: 'Min',
           Max: 'Max',
@@ -32,6 +44,10 @@ i18n
       },
       es: {
         translations: {
+          Humidity: 'Humedad',
+          Wind: 'Viento',
+          Sun: 'Sol',
+          'Weather unavailable': 'Clima no disponible',
           Today: 'Hoy',
           Min: 'Min',
           Max: 'Max',
@@ -39,6 +55,10 @@ i18n
       },
       de: {
         translations: {
+          Humidity: 'Luftfeuchte',
+          Wind: 'Wind',
+          Sun: 'Sonne',
+          'Weather unavailable': 'Wetter nicht verfügbar',
           Today: 'Heute',
           Min: 'Min',
           Max: 'Max',
@@ -46,6 +66,10 @@ i18n
       },
       nl: {
         translations: {
+          Humidity: 'Vochtigheid',
+          Wind: 'Wind',
+          Sun: 'Zon',
+          'Weather unavailable': 'Weer niet beschikbaar',
           Today: 'Vandaag',
           Min: 'Min',
           Max: 'Max',
@@ -53,6 +77,10 @@ i18n
       },
       it: {
         translations: {
+          Humidity: 'Umidità',
+          Wind: 'Vento',
+          Sun: 'Sole',
+          'Weather unavailable': 'Meteo non disponibile',
           Today: 'Oggi',
           Min: 'Min',
           Max: 'Max',
@@ -62,7 +90,7 @@ i18n
     fallbackLng: {
       default: ['en'],
     },
-    debug: true,
+    debug: false,
 
     // have a common namespace used around the full app
     ns: ['translations'],

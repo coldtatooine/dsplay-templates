@@ -1,0 +1,86 @@
+.bar-h
+  position: absolute
+  left: 0
+  top: 0
+  right: 0
+  bottom: 0
+  display: flex
+  align-items: center
+  padding: 0 4rem 0 4rem
+  box-sizing: border-box
+  font-family: 'Roboto Condensed', sans-serif
+  white-space: nowrap
+
+  .city
+    font-family: Oswald, sans-serif
+    font-size: 4.6rem
+    margin-right: 3rem
+    flex: 0 1 auto
+    min-width: 12rem
+    overflow: hidden
+    text-overflow: ellipsis
+
+  .temp
+    font-family: Oswald, sans-serif
+    font-size: 6rem
+    line-height: 1
+    margin-left: 2rem
+
+  .minmax
+    font-family: Oswald, sans-serif
+    font-size: 4.6rem
+    margin-left: 3rem
+
+  .description
+    font-size: 4.6rem
+    margin-left: 4rem
+    flex: none
+
+  // the details take the room that is left, on one row: an item that does not fit is cut whole
+  .details
+    flex: 1
+    min-width: 0
+    display: flex
+    flex-wrap: wrap
+    align-content: flex-start
+    line-height: 1.5
+    height: 1.5em
+    overflow: hidden
+    font-size: 4rem
+    margin-left: 4rem
+
+  .detail
+    margin-right: 4.5rem
+
+  .bar-logo
+    margin-left: auto
+    padding-left: 6rem
+    flex: none
+
+  &.compact
+    padding: 0 4rem 0 4rem
+
+    .city
+      font-size: 4.6rem
+
+    .temp
+      font-size: 6.5rem
+
+    .bar-logo
+      padding-left: 4rem
+
+  // maximum and minimum with a small triangle each (up = warm, down = cool): plain CSS, no glyph from a font
+  .tri
+    display: inline-block
+    width: 0
+    height: 0
+    margin-right: 0.22em
+    vertical-align: middle
+    border-left: 0.27em solid transparent
+    border-right: 0.27em solid transparent
+    &.up
+      border-bottom: 0.46em solid #FF9A6B
+    &.down
+      border-top: 0.46em solid #8CC8FF
+  .lo
+    margin-left: 0.7em

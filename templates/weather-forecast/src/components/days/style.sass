@@ -1,0 +1,119 @@
+.days
+  -webkit-flex: 1 1 0
+  flex: 1 1 0
+  min-width: 0
+  min-height: 0
+  box-sizing: border-box
+  background: #efeff1
+  color: #555
+  display: -webkit-flex
+  display: flex
+  font-family: 'Roboto Regular', sans-serif
+
+  .day
+    -webkit-flex: 1 1 0
+    flex: 1 1 0
+    min-width: 0
+    min-height: 0
+    display: -webkit-flex
+    display: flex
+    -webkit-align-items: center
+    align-items: center
+    box-sizing: border-box
+  .dn
+    display: -webkit-flex
+    display: flex
+    -webkit-flex-direction: column
+    flex-direction: column
+    line-height: 1.15
+    b
+      font-weight: 400
+      font-size: 5.2rem
+    span
+      font-size: 3.2rem
+      opacity: 0.7
+  .mm
+    display: -webkit-flex
+    display: flex
+    font-size: 6rem
+  .mn
+    color: #3b8f8f
+    margin-right: 3rem
+  .mx
+    color: #c0605f
+
+.days.rows
+  -webkit-flex-direction: column
+  flex-direction: column
+  -webkit-justify-content: center
+  justify-content: center
+  padding: 1.6rem 3.6rem
+  // a day is at most 21 rem tall: with five days the column is full, with fewer they stay together in the middle
+  .day
+    -webkit-flex: 0 1 21rem
+    flex: 0 1 21rem
+    border-bottom: 0.1rem solid #dcdce0
+    &:last-child
+      border-bottom: 0
+  .dn
+    -webkit-flex: 1 1 auto
+    flex: 1 1 auto
+  .weather-icon
+    margin: 0 3rem
+
+.days.cols
+  -webkit-flex: 0 0 auto
+  flex: 0 0 auto
+  padding: 1.6rem 2rem
+  .day
+    -webkit-flex-direction: column
+    flex-direction: column
+    -webkit-justify-content: center
+    justify-content: center
+    text-align: center
+    border-left: 0.1rem solid #dcdce0
+    &:first-child
+      border-left: 0
+  .dn
+    -webkit-align-items: center
+    align-items: center
+  .weather-icon
+    margin: 1rem 0
+  .mm
+    font-size: 3.6rem
+
+.format-portrait .days.rows
+  .dn b
+    font-size: 5.6rem
+  .dn span
+    font-size: 3.4rem
+  .mm
+    font-size: 6.4rem
+
+.format-square .days.cols
+  height: 36%
+  .weather-icon
+    margin: 0.6rem 0
+  .mm
+    font-size: 3.8rem
+
+.format-wide .days.cols
+  -webkit-flex: 1 1 0
+  flex: 1 1 0
+  .dn b
+    font-size: 3rem
+  .dn span
+    font-size: 2rem
+  .mm
+    font-size: 3.2rem
+
+.format-strip .days.rows
+  padding: 1rem 2.4rem
+  .dn b
+    font-size: 3.8rem
+  .dn span
+    font-size: 2.6rem
+  .weather-icon
+    margin: 0 2rem
+  .mm
+    font-size: 4.2rem

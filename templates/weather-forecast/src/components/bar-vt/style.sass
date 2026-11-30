@@ -1,0 +1,61 @@
+.bar-vt
+  position: absolute
+  left: 0
+  top: 0
+  right: 0
+  bottom: 0
+  box-sizing: border-box
+  padding: 1rem 0
+  display: -webkit-flex
+  display: flex
+  -webkit-flex-direction: column
+  flex-direction: column
+  -webkit-align-items: center
+  align-items: center
+  -webkit-justify-content: space-around
+  justify-content: space-around
+  text-align: center
+
+  .temp
+    font-size: 2.6rem
+    line-height: 1
+    white-space: nowrap
+  .vt-mm
+    font-size: 2.2rem
+    line-height: 1.3
+    white-space: nowrap
+  .vt-fact
+    display: -webkit-flex
+    display: flex
+    -webkit-flex-direction: column
+    flex-direction: column
+    -webkit-align-items: center
+    align-items: center
+    width: 80%
+    padding-top: 1rem
+    border-top: 0.1rem solid rgba(255, 255, 255, 0.35)
+    .vl
+      font-size: 1.7rem
+      text-transform: uppercase
+      line-height: 1.1
+      opacity: 0.8
+    b
+      font-weight: 400
+      font-family: 'Roboto Regular', sans-serif
+      font-size: 2.2rem
+      line-height: 1.15
+      white-space: nowrap
+
+  // maximum and minimum with a small triangle each (up = warm, down = cool): plain CSS, no glyph from a font
+  .tri
+    display: inline-block
+    width: 0
+    height: 0
+    margin-right: 0.22em
+    vertical-align: middle
+    border-left: 0.27em solid transparent
+    border-right: 0.27em solid transparent
+    &.up
+      border-bottom: 0.46em solid #FF9A6B
+    &.down
+      border-top: 0.46em solid #8CC8FF

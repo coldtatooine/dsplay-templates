@@ -1,0 +1,71 @@
+// The stage is the design screen of each format (spec, section 2), in rem. 1 rem = 10 px on the design screen.
+
+/** The height (rem) a strip is designed for: below it the strip scales by its height instead of its width. */
+const STRIP_H = 165;
+
+export const FORMATS = {
+  landscape: { w: 192, h: 108 },
+  portrait: { w: 108, h: 192 },
+  square: { w: 108, h: 108 },
+  wide: { w: 192, h: 48 },
+  'bar-h': { h: 12 },
+  'bar-v': { h: 192 },
+  'bar-vt': { w: 8 },
+  strip: { w: 60 },
+};
+
+/** Format by window proportions. Bars: 1920x52, 1920x120 (H) and 200x1920 (V). Wide: 1920x480. */
+export function formatOf(width, height) {
+  const ratio = width / Math.max(1, height);
+  if (ratio >= 8) {
+    return 'bar-h';
+  }
+  if (ratio <= 1 / 6) {
+    // up to 130 px wide (120x1920, 81x1920, 56x1920) is a thin bar with its own, shorter layout
+    return width <= 130 ? 'bar-vt' : 'bar-v';
+  }
+  if (ratio < 0.5) {
+    // a tall narrow region (a side column of a channel): scaled by its width, laid out as one column
+    return 'strip';
+  }
+  if (ratio >= 3) {
+    return 'wide';
+  }
+  if (Math.abs(1 - ratio) < 0.2) {
+    return 'square';
+  }
+  return ratio > 1 ? 'landscape' : 'portrait';
+}
+
+/**
+ * Size of one rem in px and the stage in rem. The stage IS the window (no centered design screen, no side bands): the scale
+ * is the smaller of the two ratios against the design screen, so the stage is never smaller than the design screen and the
+ * layout absorbs what is left (hero height, description card width). Bars scale by their long side.
+ * @returns {{ format: string, remPx: number, w: number, h: number }}
+ */
+export function stageOf(width, height) {
+  const format = formatOf(width, height);
+  const ref = FORMATS[format];
+  let remPx;
+  if (format === 'bar-h') {
+    // the bar is always 12 rem tall (1920x120: 1 rem = 10 px; 1920x52: 4.33 px), as the information bars (M-014 v2)
+    // ...but never wider than the 192 rem the row needs: 1920x240 scales by its width and the bar stays centered
+    remPx = Math.min(height / ref.h, width / 192);
+  } else if (format === 'bar-v') {
+    remPx = height / ref.h;
+  } else if (format === 'strip') {
+    // 60 rem across, but a strip that is not very tall (ratio up to 0.5) scales by its height (165 rem), so its content always fits
+    remPx = Math.min(width / ref.w, height / STRIP_H);
+  } else if (format === 'bar-vt') {
+    remPx = width / ref.w;
+  } else {
+    remPx = Math.min(width / ref.w, height / ref.h);
+  }
+  remPx = Math.max(remPx, 0.1);
+  return {
+    format,
+    remPx,
+    w: width / remPx,
+    h: height / remPx,
+  };
+}
