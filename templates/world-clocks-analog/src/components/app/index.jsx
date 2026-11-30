@@ -1,11 +1,12 @@
 import { useEffect } from 'react';
 import { I18nextProvider } from 'react-i18next';
 import {
-  Loader, useTemplateVal, useScreenInfo, useConfig,
+  Loader, useMedia, useTemplateVal, useScreenInfo, useConfig,
 } from '@dsplay/react-template-utils';
 import Main from '../main';
 import i18n from '../../i18n';
 import { loadData } from '../../services/time-zones';
+import citiesOf from '../../utils/cities-of';
 import './style.sass';
 
 // fonts to preload
@@ -27,7 +28,9 @@ function App() {
   // images to preload
   const images = [brand, bg];
 
-  const cities = new Array(8).fill(1).map(useCities).filter((city) => city);
+  // the cities are the media's own (city_01..city_08); a media made before kept them in the template variables (city_1..city_8)
+  const templateCities = new Array(8).fill(1).map(useCities);
+  const cities = citiesOf(useMedia(), templateCities);
 
   // other tasks (Promises) to run during template intro
   const tasks = [

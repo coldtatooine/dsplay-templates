@@ -4,6 +4,10 @@
 
 A React [HTML-based template](https://developers.dsplay.tv/docs/html-templates) for an analog clock in neomorphic style. The screen is the clock: a rounded-rectangle face (elevated) with a carved dial (well); 12/3/6/9 on the middle of the sides, 3 numerals per side, hands that point at their mark. Wide and the thin bars use a compact square face plus the digital `HH:MM`. Spec: `.team/specs/analog-clock-neo.md` (geometry: `M-007-relogio-analogico.md`).
 
+## Media fields
+
+The time zone is the media's own field (the ANALOG_CLOCK media form), read with `useMedia()`: `time_zone` is an IANA name (`Asia/Tokyo`); empty means the terminal's own time. A clock made before kept it in the template variable `time_zone`, which is still read as a fallback (`src/utils/media-field.js`). Everything else below is the look and stays a template variable.
+
 ## Template variables
 
 | Key | Type | Default | Description |

@@ -4,6 +4,17 @@
 
 A React [HTML-based template](https://developers.dsplay.tv/docs/html-templates) with up to 8 analog clocks for cities around the world, in neomorphic style: round elevated discs on one base color, a carved well under the dial (only when the disc is big enough), the world map flat on the base (black on the light theme, a quiet lighter tone on the dark one; no frame, no shadow), the company logo on an elevated tile. Up to 4 clocks per page; with more cities the pages turn by themselves with a cross-fade. Specs: `.team/specs/world-clocks-analog-neo.md` (base: `M-011-horario-mundial-analogico.md`).
 
+## Media fields
+
+What the clocks show is the media's own content (the ANALOG_WORLD_CLOCKS media form), read with `useMedia()`:
+
+| Field | Notes |
+|---|---|
+| `city_01` … `city_08` | up to 8 cities; `Local` is the terminal's own time; an empty slot is not used; all empty: one local clock |
+| `logo_url` | public link of the logo, the fallback of the upload |
+
+The logo upload is still delivered as a template asset (`logo`, legacy `brand`): it is the only path by which the Android player hands a file to a template, so the form shows it with the media's content. A media made before kept the cities and the link in the template variables (`city_1`…`city_8`, `logo_url`); they are still read as a fallback (`src/utils/media-field.js`). Everything below is the look and stays a template variable.
+
 ## Template variables
 
 | Key | Type | Default | Description |

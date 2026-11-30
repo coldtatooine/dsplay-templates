@@ -2,20 +2,23 @@ import { describe, it, expect, vi } from 'vitest';
 import { renderHook } from '@testing-library/react';
 
 let template = {};
+let media = {};
 let locale = 'pt_BR';
 // same semantics as the library: an empty value gives the default
 const raw = (key, def) => (template[key] ? template[key] : def);
 vi.mock('@dsplay/react-template-utils', () => ({
   useTemplate: () => template,
   useConfig: () => ({ locale }),
+  useMedia: () => media,
   useTemplateVal: (key, def) => raw(key, def),
   useTemplateBoolVal: (key, def) => (template[key] ? ['true', '1'].includes(template[key]) : def),
 }));
 
 const { default: useSettings } = await import('./use-settings');
 
-function settingsFor(values, loc = 'pt_BR') {
+function settingsFor(values, loc = 'pt_BR', mediaValues = {}) {
   template = values;
+  media = mediaValues;
   locale = loc;
   return renderHook(() => useSettings()).result.current;
 }
@@ -55,5 +58,11 @@ describe('useSettings', () => {
 
   it('en_US uses 12 h', () => {
     expect(settingsFor({}, 'en_US').hour12).toBe(true);
+  });
+
+  it('the time zone is the media\'s own; empty means the terminal\'s time; a clock made before keeps the template variable', () => {
+    expect(settingsFor({}, 'pt_BR', { time_zone: 'Asia/Tokyo' }).timeZone).toBe('Asia/Tokyo');
+    expect(settingsFor({ time_zone: 'Europe/Lisbon' }, 'pt_BR', { time_zone: '' }).timeZone).toBe('');
+    expect(settingsFor({ time_zone: 'Europe/Lisbon' }).timeZone).toBe('Europe/Lisbon');
   });
 });

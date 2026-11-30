@@ -7,6 +7,7 @@ vi.mock('@dsplay/react-template-utils', async () => {
   return {
     LoaderContext: createContext({ ready: true }),
     useTemplate: () => template,
+    useMedia: () => ({}),
     useConfig: () => ({ locale: 'pt_BR' }),
     useTemplateVal: (key, def) => (template[key] ? template[key] : def),
     useTemplateBoolVal: (key, def) => (template[key] ? ['true', '1'].includes(template[key]) : def),

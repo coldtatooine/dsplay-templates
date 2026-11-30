@@ -3,6 +3,7 @@ import { render, cleanup } from '@testing-library/react';
 
 vi.mock('@dsplay/react-template-utils', () => ({
   useTemplate: () => ({}),
+  useMedia: () => ({}),
   useTemplateVal: (key, def) => def,
   useTemplateBoolVal: (key, def) => def,
   useConfig: () => ({ locale: 'pt_BR' }),
