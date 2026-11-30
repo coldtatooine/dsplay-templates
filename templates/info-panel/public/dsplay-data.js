@@ -56,6 +56,10 @@ var dsplay_media = {
           items: [
             { title: 'Prefeitura inaugura nova ciclovia na zona sul da cidade', description: 'A obra tem 12 km e liga três bairros; a abertura é neste sábado.', images: ['https://upload.wikimedia.org/wikipedia/commons/4/48/Gradient_Abstract_Background.jpg'] },
             { title: 'Feira de tecnologia reúne mais de 300 expositores', description: 'O evento segue até domingo, com entrada gratuita.' },
+            { title: 'Previsão indica semana de chuva forte no litoral', description: 'A Defesa Civil pede atenção em áreas de encosta.' },
+            { title: 'Metrô amplia horário de funcionamento aos sábados', description: 'A mudança vale a partir do próximo mês.' },
+            { title: 'Campanha de vacinação começa na segunda-feira', description: 'Os postos abrem às 8h em todo o município.' },
+            { title: 'Biblioteca central reabre após reforma de seis meses' },
           ],
         },
       },

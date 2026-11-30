@@ -184,7 +184,7 @@ const slideOf = (type, id, data, ctx) => {
 };
 
 const MAX_SLOTS = 7;
-// a marquee of the news alone has room for many; shared with other widgets, news takes a few
+// a marquee whose only long text is the news (alerts come and go by themselves) has room for many; shared with other widgets, news takes a few
 const MAX_TICKER_NEWS = 8;
 const MAX_TICKER_NEWS_ALONE = 20;
 
@@ -221,7 +221,7 @@ export function readPanel(media, { lng = 'en', iteration = 0, now = new Date() }
     if (!data) return;
     if (rotating.includes(id)) {
       if (!order.includes('rot')) order.push('rot');
-      ticker = [...ticker, ...tickerOf(type, data, ctx, rotating.every((r) => typeOfId(r) === 'news') ? MAX_TICKER_NEWS_ALONE : MAX_TICKER_NEWS)];
+      ticker = [...ticker, ...tickerOf(type, data, ctx, rotating.every((r) => ['news', 'alerts'].includes(typeOfId(r))) ? MAX_TICKER_NEWS_ALONE : MAX_TICKER_NEWS)];
       (type === 'alerts' ? alertSlides(data, ctx) : [slideOf(type, id, data, ctx)]).forEach((slide) => {
         if (slide && slots + slide.slots <= MAX_SLOTS) {
           slots += slide.slots;

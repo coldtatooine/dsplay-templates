@@ -46,6 +46,7 @@ describe('readPanel', () => {
     expect(ticker[2].tile).toBeTruthy();
     const news = (n) => answer({ order: ['news'], fixed: [], rotating: ['news'], widgets: { news: { type: 'news', status: 'ok', data: { items: Array.from({ length: n }, (_, i) => ({ title: `T${i}` })) } } } });
     expect(readPanel(news(30), { lng: 'pt', now: NOW }).ticker).toHaveLength(20);
+    expect(readPanel(answer({ rotating: ['news', 'jokes'] }), { lng: 'pt', now: NOW }).ticker.filter((t) => t.ico)).toHaveLength(2);
     expect(readPanel(answer({ rotating: [] }), { lng: 'pt', now: NOW }).ticker).toEqual([]);
   });
 
