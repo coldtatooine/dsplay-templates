@@ -55,9 +55,9 @@ describe('useSettings', () => {
     expect(result.current.cities).toBe(first);
   });
 
-  it('legacy brand is the logo; sky becomes dark; the new logo wins', () => {
-    expect(settingsFor({ brand: 'old.png' }).logo).toBe('old.png');
-    expect(settingsFor({ logo: 'new.png', brand: 'old.png' }).logo).toBe('new.png');
+  it('brand is the logo (the old template\'s name); an earlier logo variable is still read; sky becomes dark', () => {
+    expect(settingsFor({ logo: 'old.png' }).logo).toBe('old.png');
+    expect(settingsFor({ brand: 'new.png', logo: 'old.png' }).logo).toBe('new.png');
     expect(settingsFor({ theme: 'sky' }).look.theme).toBe('dark');
   });
 

@@ -20,7 +20,7 @@ function useCity(slot) {
 
 /**
  * Every template variable (spec world-clocks-analog-neo section 6) with defaults, fallback to the legacy keys (`city_1..8`,
- * `brand`, `theme=sky`) and validation. The new key wins; when it is empty the legacy one is used; then the default.
+ * `logo`, `theme=sky`) and validation. The new key wins; when it is empty the legacy one is used; then the default.
  * NOT read: `background_image`, `background_image_portrait`, `background_overlay_opacity`, `background` and `clock_theme`
  * (neumorphism needs a smooth surface, and the theme decides the surface).
  */
@@ -37,7 +37,8 @@ export default function useSettings() {
   const citiesKey = slots.filter(Boolean).join('\u0001');
   const cities = useMemo(() => (citiesKey ? citiesKey.split('\u0001') : ['Local']), [citiesKey]);
 
-  const legacyLogo = useLegacyVal(['brand', 'sponsor_logo']);
+  // `brand` is the logo file, as in the old template (the one name both share, so the media's form writes the same variable to either); `logo` and `sponsor_logo` are still read
+  const legacyLogo = useLegacyVal(['logo', 'sponsor_logo']);
   const templateLogoUrl = useTemplateVal('logo_url', '');
   const themeValue = useTemplateVal('theme', 'light');
   const theme = themeValue === 'dark' || themeValue === 'sky' ? 'dark' : 'light'; // `sky` was removed
@@ -58,7 +59,7 @@ export default function useSettings() {
     look,
     hour12: timeFormat === '12h',
     showDayOffset: useTemplateBoolVal('show_day_offset', true),
-    logo: useTemplateVal('logo', legacyLogo),
+    logo: useTemplateVal('brand', legacyLogo),
     logoUrl: mediaField(media, 'logo_url', templateLogoUrl),
     logoBackground: useTemplateVal('color_logo_background', '#FFFFFF'),
     showLogo: useTemplateBoolVal('show_logo', true),
