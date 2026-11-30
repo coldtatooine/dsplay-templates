@@ -4,7 +4,7 @@
 $ink: #141414
 
 // Layers (4), bottom to top: plate (.alert background) / perforation (.plate-holes) / frame (stripes, plate edge) / ink (symbol + text).
-// Nothing here animates except the symbol's opacity pulse. Hard shadows have blur 0.
+// Animation: the plate fades in once (enter, 0.5 s) and the symbol then pulses (opacity only); the holes, frame, block and shadow never move. Hard shadows have blur 0.
 .alert
   position: relative
   box-sizing: border-box
@@ -25,6 +25,7 @@ $ink: #141414
   left: 3rem
   box-sizing: border-box
   background-color: inherit
+  @include animation(enter .5s ease-out both)
   // 4rem to the frame; the hard shadow (1.2rem) is added on the right and bottom
   padding: 4rem 5.2rem 5.2rem 4rem
   display: -webkit-flex
