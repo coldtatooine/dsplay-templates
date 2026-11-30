@@ -1,4 +1,3 @@
-import { useTranslation } from 'react-i18next';
 import iconAlkaline from '../../assets/image/alkaline.svg';
 import iconBiological from '../../assets/image/biological.svg';
 import iconChemical from '../../assets/image/chemical.svg';
@@ -35,17 +34,7 @@ const icons = {
   warning: iconWarning,
 };
 
+// An empty or unknown name shows the warning icon (the default of the template)
 export default function Icon({ name }) {
-  const { t } = useTranslation();
-
-  // Verifica se o ícone existe no mapa
-  const iconSrc = icons[name];
-
-  // Se o ícone for encontrado, renderiza a imagem
-  if (iconSrc) {
-    return <img src={iconSrc} alt={name} className="icon" />;
-  }
-
-  // Se o ícone não for encontrado, renderiza um aviso
-  return <span>{t('Icon not found')}</span>;
+  return <img src={icons[name] || icons.warning} alt={icons[name] ? name : 'warning'} className="icon" />;
 }
