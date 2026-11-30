@@ -141,7 +141,7 @@ const TICKER_SPEED = 70;
 export function Ticker({ lines }) {
   const track = useRef(null);
   const [seconds, setSeconds] = useState(0);
-  const text = lines.join('  \u2022  ');
+  const text = lines.map((line) => line.text).join('|');
   useEffect(() => {
     const measure = () => {
       if (track.current) setSeconds(Math.max(12, track.current.offsetWidth / 2 / TICKER_SPEED));
@@ -152,10 +152,17 @@ export function Ticker({ lines }) {
     return () => clearTimeout(timer);
   }, [text]);
   const style = seconds ? { WebkitAnimationDuration: `${seconds}s`, animationDuration: `${seconds}s` } : { animationName: 'none' };
+  const items = (key) => lines.map((line, i) => (
+    <span className="it" key={`${key}${i}`}>
+      {line.ico && <span className={`ico ${line.logo ? 'logo' : ''}`}>{line.logo ? <img src={line.logo} alt="" /> : 'N'}</span>}
+      {line.tile && <span className="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={line.tile} /></svg></span>}
+      <span className="tx">{line.text}</span>
+    </span>
+  ));
   return (
     <div className="track" ref={track} style={style}>
-      <span>{text}</span>
-      <span>{`  \u2022  ${text}  \u2022  `}</span>
+      {items('a')}
+      {items('b')}
     </div>
   );
 }

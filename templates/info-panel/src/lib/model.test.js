@@ -41,7 +41,9 @@ describe('readPanel', () => {
 
   it('lists every line a marquee rolls: all the news titles, the other widgets\' headlines, a joke as question and answer', () => {
     const { ticker } = readPanel(answer(), { lng: 'pt', now: NOW });
-    expect(ticker).toEqual(['A', 'B', 'dias para Natal', 'dias para a Black Friday', 'Por quê? \u2014 Porque sim.', 'Um bom dia.']);
+    expect(ticker.map((t) => t.text)).toEqual(['A', 'B', 'dias para Natal', 'dias para a Black Friday', 'Por quê? \u2014 Porque sim.', 'Um bom dia.']);
+    expect(ticker[0]).toMatchObject({ ico: true, logo: '' });
+    expect(ticker[2].tile).toBeTruthy();
     expect(readPanel(answer({ rotating: [] }), { lng: 'pt', now: NOW }).ticker).toEqual([]);
   });
 

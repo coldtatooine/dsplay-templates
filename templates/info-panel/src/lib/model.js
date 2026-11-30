@@ -186,13 +186,14 @@ const slideOf = (type, id, data, ctx) => {
 const MAX_SLOTS = 7;
 const MAX_TICKER_NEWS = 8;
 
-/** The lines a marquee rolls for one rotating widget: every news title (not just the turn's one), the headline of anything else, a joke as its question and answer. */
+/** The lines a marquee rolls for one rotating widget, each with the icon of its slide: every news title (not just the turn's one, with the feed's logo or the "N"), the headline of anything else with its tile, a joke as its question and answer. */
 function tickerOf(type, data, ctx) {
   if (type === 'news') {
-    return (Array.isArray(data.items) ? data.items : []).map((it) => text(it && it.title)).filter(Boolean).slice(0, MAX_TICKER_NEWS);
+    const logo = /^https?:/.test(text(data.logo)) ? text(data.logo) : '';
+    return (Array.isArray(data.items) ? data.items : []).map((it) => text(it && it.title)).filter(Boolean).slice(0, MAX_TICKER_NEWS).map((title) => ({ text: title, ico: true, logo }));
   }
   const slides = type === 'alerts' ? alertSlides(data, ctx) : [slideOf(type, null, data, ctx)];
-  return slides.filter(Boolean).map((slide) => [slide.headline, slide.alt].filter(Boolean).join(' \u2014 '));
+  return slides.filter(Boolean).map((slide) => ({ text: [slide.headline, slide.alt].filter(Boolean).join(' \u2014 '), tile: slide.tile }));
 }
 
 /**
