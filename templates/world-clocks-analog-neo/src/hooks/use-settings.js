@@ -8,6 +8,7 @@ import buildClockTheme from '../utils/theme';
 import {
   zonesPerPage, pageInterval, DEFAULT_ZONES_PER_PAGE, DEFAULT_PAGE_INTERVAL,
 } from '../utils/paginate';
+import usableImage from '../utils/usable-image';
 
 const SLOTS = [1, 2, 3, 4, 5, 6, 7, 8];
 const RELIEF = ['normal', 'strong'];
@@ -59,7 +60,7 @@ export default function useSettings() {
     look,
     hour12: timeFormat === '12h',
     showDayOffset: useTemplateBoolVal('show_day_offset', true),
-    logo: useTemplateVal('brand', legacyLogo),
+    logo: usableImage(useTemplateVal('brand', legacyLogo)),
     logoUrl: mediaField(media, 'logo_url', templateLogoUrl),
     logoBackground: useTemplateVal('color_logo_background', '#FFFFFF'),
     showLogo: useTemplateBoolVal('show_logo', true),

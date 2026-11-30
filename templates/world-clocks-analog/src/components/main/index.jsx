@@ -14,6 +14,7 @@ import './style.sass';
 import clockOffset from '../../utils/clock-offset';
 import { LOCAL_CITY } from '../../utils/constants';
 import gridLayout from '../../utils/grid-layout';
+import usableImage from '../../utils/usable-image';
 
 function Main() {
   const context = useContext(LoaderContext);
@@ -24,8 +25,8 @@ function Main() {
   } = context;
   const { t } = useTranslation();
 
-  const brandImage = useTemplateVal('brand');
-  const background = useTemplateVal('background');
+  const brandImage = usableImage(useTemplateVal('brand'));
+  const background = usableImage(useTemplateVal('background'));
   const { screenFormat, w, h } = useScreenInfo();
 
   let maxCities = brandImage ? 7 : 8;
@@ -59,7 +60,7 @@ function Main() {
 
     <div
       className={`main ${useTemplateVal('theme')}`}
-      style={{ backgroundImage: `url(${background})` }}
+      style={background ? { backgroundImage: `url(${background})` } : undefined}
     >
       <div className="ds-container">
         {
