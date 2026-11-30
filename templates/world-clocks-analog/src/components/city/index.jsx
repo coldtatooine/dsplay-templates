@@ -7,10 +7,6 @@ import { utcOffsetMinutes } from '../../services/time-zones';
 
 function City({
   clockClassName = '',
-  cellStyle,
-  clockStyle,
-  cityStyle,
-  dateStyle,
   timeZone,
   name,
   date,
@@ -34,14 +30,14 @@ function City({
   }, [instant, language, timeZone]);
 
   return (
-    <div className="ds-grid-item" style={cellStyle}>
-      <div className={`clock-box ${clockClassName}`} style={clockStyle}>
+    <div className="ds-grid-item">
+      <div className={`clock-box ${clockClassName}`}>
         <Clock className="the-clock" date={finalDate} />
       </div>
-      <div className="city" style={cityStyle}>
+      <div className="city">
         <FitText>{name}</FitText>
       </div>
-      <div className="date" style={dateStyle}>
+      <div className="date">
         <FitText className="time">
           {dateText}
         </FitText>
