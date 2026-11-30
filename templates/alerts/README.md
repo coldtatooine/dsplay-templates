@@ -8,6 +8,8 @@ A [React](https://reactjs.org/) [HTML-based template](https://developers.dsplay.
 
 ## Supported screen formats
 
+Every format renders, with and without a message: landscape and horizontal banners (the icon at the left, the message at the right; a banner 6:1 or flatter is a single line), portrait, square and vertical banners (the icon on top, the message below). With no message the icon fills the screen.
+
 | Landscape | Portrait |
 |-----------|----------|
 | ![Landscape](docs/screenshots/landscape.png) | ![Portrait](docs/screenshots/portrait.png) |
@@ -16,8 +18,8 @@ A [React](https://reactjs.org/) [HTML-based template](https://developers.dsplay.
 
 | Key             | Type   | Description                                                              |
 |-----------------|--------|---------------------------------------------------------------------------|
-| `icon`          | string | Alert icon name — see `src/components/icon/index.jsx` for the full map (`alkaline`, `biological`, `chemical`, `co2`, `cross`, `death`, `electrical`, `explosion`, `fire`, `frost`, `heat`, `magnetism`, `radiation`, `radio`, `warning`). Falls back to "Icon not found" if the name doesn't match. |
-| `alert_message` | string | The alert text shown next to the icon.                                   |
+| `icon`          | string | Alert icon name — see `src/components/icon/index.jsx` for the full map (`alkaline`, `biological`, `chemical`, `co2`, `cross`, `death`, `electrical`, `explosion`, `fire`, `frost`, `heat`, `magnetism`, `radiation`, `radio`, `warning`). Empty or unknown: the `warning` icon. |
+| `alert_message` | longText | The alert text shown next to the icon (register it as long text: real alerts run to 400 characters). Empty: only the icon, full screen. |
 
 > Remember to also register these as Template Vars (same name and type) when configuring this template in the DSPLAY CMS.
 
@@ -32,7 +34,7 @@ npm install                       # once
 npm start -- --filter=dsplay-template-alerts
 ```
 
-`public/dsplay-data.js` defines `dsplay_config`/`dsplay_media`/`dsplay_template` mock globals used only when the template isn't running inside the actual DSPLAY app. Edit it to try out different icons/messages — the DSPLAY Player App replaces it with real content at runtime.
+`public/dsplay-data.js` defines `dsplay_config`/`dsplay_media`/`dsplay_template` mock globals used only when the template isn't running inside the actual DSPLAY app. Edit it, or pass the variables in the address (`?icon=fire&alert_message=Perigo`; an empty value stays empty), to try out different icons/messages — the DSPLAY Player App replaces it with real content at runtime.
 
 ## Packing (release build)
 

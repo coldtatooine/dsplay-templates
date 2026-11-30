@@ -7,13 +7,14 @@ import Icon from '../icon';
 
 function Main() {
   const iconName = useTemplateVal('icon');
-  const alertMessage = useTemplateVal('alert_message');
+  const alertMessage = String(useTemplateVal('alert_message', '') || '').trim();
+  const hasMessage = alertMessage.length > 0;
   return (
-    <div className="main">
-      <div className="flex-container">
-        <div className="item1">
-          <Icon name={iconName} />
-        </div>
+    <div className={`flex-container${hasMessage ? '' : ' no-message'}`}>
+      <div className="item1">
+        <Icon name={iconName} />
+      </div>
+      {hasMessage && (
         <div className="item2">
           <div className="alert-text">
             <FitText>
@@ -21,7 +22,7 @@ function Main() {
             </FitText>
           </div>
         </div>
-      </div>
+      )}
     </div>
 
   );

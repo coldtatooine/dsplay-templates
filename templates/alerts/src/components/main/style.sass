@@ -1,91 +1,108 @@
 @import ../../styles/effects
 
+// one padding for every format (the outline of the message box pulses into it)
+$pad: 5vmin
+
 .dsplay-fit-text-ready
   @include animation(fadeIn 1s ease-in)
 
-
 .flex-container
   display: flex
-  justify-content: flex-start 
-  /* flex-flow: row wrap */ 
-  flex-direction: row 
-  flex-wrap: wrap 
-  align-content: stretch
-  background-color: rgba(0, 0, 0, 0.7)
+  box-sizing: border-box
+  width: 100vw
   height: 100vh
+  padding: $pad
+  background-color: rgba(0, 0, 0, 0.7)
 
-.flex-container > .item2
-    background: #FFE739
-    border-radius: 16px
-    outline-width: 16px
-    outline-offset: 0
-    outline-color: red
-    outline-style: solid
-    animation: animateOutline 4s ease infinite
+.item1
+  flex: none
+  display: flex
+  align-items: center
+  justify-content: center
 
+.item2
+  position: relative
+  flex: 1 1 0
+  min-width: 0
+  min-height: 0
+  background: #FFE739
+  border-radius: 2vmin
+  outline-width: 1.5vmin
+  outline-offset: 0
+  outline-color: red
+  outline-style: solid
+  animation: animateOutline 4s ease infinite
+
+// FitText takes the size of its box: the box is the message area minus its inner padding
+.alert-text
+  position: absolute
+  left: 2vmin
+  top: 2vmin
+  right: 2vmin
+  bottom: 2vmin
 
 .app h1
   color: #000 !important
   text-align: center
-  captlize: uppercase
+  text-transform: uppercase
+  margin: 0
 
-.portrait
-  .alert-text
-    height: 40vh
-    width: auto
-  .item1
-    /* flex:1 1 auto */
-    flex-grow: 1
-    height: 45vh
-    width: 50vw
-    padding: 1em
-    margin: 1em
-  .item2
-    /* flex:1 1 auto */
-    flex-grow: 1
-    height: 40vh
-    width: 40vw
-    padding: 1em
-    margin: 4em
-    align-content: center
+// no message: the icon is the whole alert
+.no-message .item1
+  flex: 1 1 0
+  min-width: 0
+  min-height: 0
 
-.landscape
-  .alert-text
-    text-align: center
-    height: 80vh
-    width: auto
-  .item1
-    /* flex:1 1 auto */
-    flex-grow: 1
-    height: 92vh
-    width: 40vw
-    margin: 2em
-  .item2
-    /* flex:1 1 auto */
-    flex-grow: 1
-    height: 80vh
-    width: 30vw
-    padding: 1em
-    margin: 4em
-    border-radius: 1em
-    align-items: center
+// row: the icon is a square as tall as the screen, the message takes the rest (landscape, horizontal banners)
+.landscape .flex-container,
+.h-banner .flex-container
+  flex-direction: row
 
+.landscape .item1,
+.h-banner .item1
+  width: calc(100vh - #{2 * $pad})
+  height: calc(100vh - #{2 * $pad})
+  margin-right: $pad
 
-@keyframes animateOutline 
-  0% 
-    outline-width: 16px
+// column: the icon on top, the message below (portrait, square, vertical banner)
+.portrait .flex-container,
+.v-banner .flex-container,
+.square .flex-container
+  flex-direction: column
+
+.portrait .item1,
+.square .item1
+  width: 100%
+  height: 38%
+  margin-bottom: $pad
+
+.v-banner .item1
+  width: 100%
+  height: calc(100vw - #{2 * $pad})
+  margin-bottom: $pad
+
+.no-message .item1
+  width: auto
+  height: auto
+  margin: 0
+
+// a thin strip: one line, a smaller outline
+.strip .item2
+  outline-width: 0.5vmin
+  animation: none
+
+@keyframes animateOutline
+  0%
+    outline-width: 1.5vmin
     outline-offset: 0
     outline-color: red
-  10% 
+  10%
     outline-color: red
-    /* The animation finishes at 50% */
-  50% 
-    outline-width: 32px
-    outline-offset: 16px
+  50%
+    outline-width: 3vmin
+    outline-offset: 1.5vmin
     outline-color: rgba(0, 130, 206, 0)
-  100% 
-    outline-width: 32px
-    outline-offset: 16px
+  100%
+    outline-width: 3vmin
+    outline-offset: 1.5vmin
     outline-color: rgba(102, 102, 102, 0)
-  
-
