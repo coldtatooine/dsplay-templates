@@ -4,7 +4,9 @@ import {
 import { render, cleanup } from '@testing-library/react';
 
 const vals = {};
+const media = {};
 vi.mock('@dsplay/react-template-utils', () => ({
+  useMedia: () => media,
   useTemplateVal: (key, def) => (vals[key] === undefined ? def : vals[key]),
   FitText: ({ children }) => children,
 }));
@@ -14,6 +16,7 @@ const { default: Main } = await import('.');
 afterEach(() => {
   cleanup();
   Object.keys(vals).forEach((k) => delete vals[k]);
+  Object.keys(media).forEach((k) => delete media[k]);
 });
 
 const setup = (icon, message) => {
@@ -23,6 +26,14 @@ const setup = (icon, message) => {
 };
 
 describe('Main', () => {
+  it('the media fields win over the template variables of an alert made before them', () => {
+    media.icon = 'fire';
+    media.alert_message = 'Do media';
+    const el = setup('chemical', 'Do template');
+    expect(el.querySelector('.item1 img').getAttribute('alt')).toBe('fire');
+    expect(el.querySelector('.item2 h1').textContent).toBe('Do media');
+  });
+
   it('shows the icon and the message', () => {
     const el = setup('fire', 'Perigo');
     expect(el.querySelector('.item1 img').getAttribute('alt')).toBe('fire');

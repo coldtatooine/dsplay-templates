@@ -3,11 +3,19 @@
 DSPLAY alert template, **brutalist** (`-impact`): flat plate in the alert color, perforation, striped frame, symbol in ink and
 the message on a white block with a thick border and a hard shadow. 
 
-## Variables (CMS)
+## What the alert says: media fields
+The symbol and the message are the media's own fields (the ALERT media form in the DSPLAY app), read with `useMedia()`:
+
+| Field | Notes |
+|---|---|
+| `icon` | alkaline, biological, chemical, co2, cross, death, electrical, explosion, fire, frost, heat, magnetism, radiation, radio, warning (unknown/empty: `warning`) |
+| `alert_message` | trimmed, up to 1000 characters; empty = only the symbol, full screen |
+
+An alert made before these were media fields kept both in the template variables `icon` (selection) and `alert_message` (long text); the template still reads them as a fallback (`src/utils/alert-content.js`).
+
+## Variables (CMS): the look
 | Key | Type | Default | Notes |
 |---|---|---|---|
-| `icon` | select | `warning` | alkaline, biological, chemical, co2, cross, death, electrical, explosion, fire, frost, heat, magnetism, radiation, radio, warning (unknown/empty: `warning`) |
-| `alert_message` | longText | empty | trimmed; empty = only the symbol, full screen |
 | `color_primary` | color | `#FFD600` | plate color; the symbol uses ink `#141414` if contrast >= 7:1, else white if >= 4.5:1 |
 | `show_holes` | bool | `true` | perforation layer |
 | `animation_enabled` | bool | `true` | `false` = everything static (no entrance, no pulse) |

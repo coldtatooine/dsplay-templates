@@ -1,15 +1,17 @@
-import { useTemplateVal, useTemplateBoolVal } from '@dsplay/react-template-utils';
+import { useMedia, useTemplateVal, useTemplateBoolVal } from '@dsplay/react-template-utils';
 import Icon from '../icon';
 import FitBox from '../fit-box';
 import { LONG_MESSAGE_LENGTH, getFitRange } from '../../utils/layout';
 import { INK } from '../../utils/color';
+import alertContent from '../../utils/alert-content';
 import './style.sass';
 
 function Main({
   layout, plate, ink, remPx,
 }) {
-  const iconName = useTemplateVal('icon', 'warning');
-  const alertMessage = String(useTemplateVal('alert_message', '') || '').trim();
+  const media = useMedia();
+  // the media's own fields; the template variables are what an alert made before them kept
+  const { icon: iconName, message: alertMessage } = alertContent(media, useTemplateVal('icon', 'warning'), useTemplateVal('alert_message', ''));
   const showHoles = useTemplateBoolVal('show_holes', true);
 
   const hasMessage = alertMessage.length > 0;

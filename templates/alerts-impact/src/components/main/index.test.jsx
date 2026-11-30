@@ -4,7 +4,9 @@ import {
 import { render, cleanup } from '@testing-library/react';
 
 const vals = {};
+const media = {};
 vi.mock('@dsplay/react-template-utils', () => ({
+  useMedia: () => media,
   useTemplateVal: (key, def) => (vals[key] === undefined ? def : vals[key]),
   useTemplateBoolVal: (key, def) => (vals[key] === undefined ? def : vals[key]),
 }));
@@ -14,6 +16,7 @@ const { default: Main } = await import('.');
 afterEach(() => {
   cleanup();
   Object.keys(vals).forEach((k) => delete vals[k]);
+  Object.keys(media).forEach((k) => delete media[k]);
 });
 
 function setup(layout, icon, message, extra = {}) {
@@ -24,6 +27,13 @@ function setup(layout, icon, message, extra = {}) {
 }
 
 describe('Main', () => {
+  it('the media fields win over the template variables of an alert made before them', () => {
+    media.icon = 'fire';
+    media.alert_message = 'Do media';
+    const el = setup('landscape', 'chemical', 'Do template');
+    expect(el.querySelector('.alert-panel').textContent).toContain('Do media');
+  });
+
   it.each(['landscape', 'portrait', 'square', 'wide', 'strip-h', 'strip-v'])(
     'puts the %s layout class on the root',
     (layout) => {

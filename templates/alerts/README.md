@@ -14,12 +14,20 @@ Every format renders, with and without a message: landscape and horizontal banne
 |-----------|----------|
 | ![Landscape](docs/screenshots/landscape.png) | ![Portrait](docs/screenshots/portrait.png) |
 
+## What the alert says: media fields
+
+The symbol and the message are the media's own fields (the ALERT media form in the DSPLAY app), like the title and the date of a countdown. The template reads them from `useMedia()`:
+
+| Field           | Type   | Description |
+|-----------------|--------|-------------|
+| `icon`          | string | Alert icon name — see `src/components/icon/index.jsx` (`alkaline`, `biological`, `chemical`, `co2`, `cross`, `death`, `electrical`, `explosion`, `fire`, `frost`, `heat`, `magnetism`, `radiation`, `radio`, `warning`). Empty or unknown: the `warning` icon. |
+| `alert_message` | string | The alert text shown next to the icon (up to 1000 characters). Empty: only the icon, full screen. |
+
+An alert made before these were media fields kept both in the template variables `icon` and `alert_message`; the template still reads them as a fallback (`src/utils/alert-content.js`), so register them as Template Vars too (`icon` as a selection, `alert_message` as long text).
+
 ## Template variables
 
-| Key             | Type   | Description                                                              |
-|-----------------|--------|---------------------------------------------------------------------------|
-| `icon`          | string | Alert icon name — see `src/components/icon/index.jsx` for the full map (`alkaline`, `biological`, `chemical`, `co2`, `cross`, `death`, `electrical`, `explosion`, `fire`, `frost`, `heat`, `magnetism`, `radiation`, `radio`, `warning`). Empty or unknown: the `warning` icon. |
-| `alert_message` | longText | The alert text shown next to the icon (register it as long text: real alerts run to 400 characters). Empty: only the icon, full screen. |
+None for the look: this template is always yellow on black.
 
 > Remember to also register these as Template Vars (same name and type) when configuring this template in the DSPLAY CMS.
 
