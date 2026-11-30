@@ -1,6 +1,15 @@
+// Dev server only: ?icon=fire&alert_message=Perigo&locale=en_US set the template variables (an empty value stays empty)
+var query = {};
+window.location.search.replace(/^\?/, '').split('&').forEach(function (pair) {
+    if (pair) {
+        var kv = pair.split('=');
+        query[decodeURIComponent(kv[0])] = decodeURIComponent((kv[1] || '').replace(/\+/g, ' '));
+    }
+});
+
 var dsplay_config = {
     // config parameters
-    locale: 'pt_br',
+    locale: query.locale || 'pt_br',
     orientation: window.innerHeight < window.innerWidth ? 'landscape' : 'portrait',
     // Android SDK version
     osVersion: 19,
@@ -41,3 +50,9 @@ var dsplay_template = {
     // warning
 
 };
+
+Object.keys(query).forEach(function (key) {
+    if (key !== 'locale') {
+        dsplay_template[key] = query[key];
+    }
+});

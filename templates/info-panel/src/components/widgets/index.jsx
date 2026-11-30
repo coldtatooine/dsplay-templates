@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { FittedText } from '@dsplay/react-template-utils';
 import { formatTemp } from '../../lib/model';
 
@@ -131,6 +131,46 @@ export function Slide({
         {slide.sub && <span className="sub">{slide.sub}</span>}
         <div className="bar" style={{ width: '5em' }} />
       </div>
+    </div>
+  );
+}
+
+const TICKER_SPEED = 70;
+
+/** A marquee: the lines one after the other, rolled from right to left and repeated without a gap (the text is drawn twice and the track slides half its width). Its speed does not depend on the size of the text. */
+export function Ticker({ lines }) {
+  const track = useRef(null);
+  const [seconds, setSeconds] = useState(0);
+  // how many times the lines are drawn in each half of the track: enough for one half to be as wide as the strip, so the loop never shows a gap
+  const [reps, setReps] = useState(1);
+  const shown = useRef(1);
+  const text = lines.map((line) => line.text).join('|');
+  useEffect(() => {
+    const measure = () => {
+      if (!track.current) return;
+      const unit = track.current.offsetWidth / 2 / shown.current;
+      const need = Math.max(1, Math.ceil(track.current.parentNode.clientWidth / unit));
+      shown.current = need;
+      setReps(need);
+      setSeconds(Math.max(12, (unit * need) / TICKER_SPEED));
+    };
+    measure();
+    // the fonts may still be loading when the first measure runs
+    const timer = setTimeout(measure, 800);
+    return () => clearTimeout(timer);
+  }, [text]);
+  const style = seconds ? { WebkitAnimationDuration: `${seconds}s`, animationDuration: `${seconds}s` } : { animationName: 'none' };
+  const items = (key) => Array.from({ length: reps }, (_, r) => lines.map((line, i) => (
+    <span className="it" key={`${key}${r}-${i}`}>
+      {line.ico && <span className={`ico ${line.logo ? 'logo' : ''}`}>{line.logo ? <img src={line.logo} alt="" /> : 'N'}</span>}
+      {line.tile && <span className="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={line.tile} /></svg></span>}
+      <span className="tx">{line.text}</span>
+    </span>
+  )));
+  return (
+    <div className="track" ref={track} style={style}>
+      {items('a')}
+      {items('b')}
     </div>
   );
 }

@@ -19,7 +19,9 @@ const tasks = [
 ];
 
 function App() {
-  const { screenFormat } = useScreenInfo();
+  const { screenFormat, w, h } = useScreenInfo();
+  // an h-banner 6:1 or flatter only has room for one line
+  const strip = w / h >= 6;
   const { locale } = useConfig();
 
   const [lng] = (locale || 'en').split('_');
@@ -35,7 +37,7 @@ function App() {
         fonts={fonts}
         tasks={tasks}
       >
-        <div className={`app fade-in ${screenFormat}`}>
+        <div className={`app fade-in ${screenFormat}${strip ? ' strip' : ''}`}>
           <Main />
         </div>
       </Loader>

@@ -184,10 +184,23 @@ const slideOf = (type, id, data, ctx) => {
 };
 
 const MAX_SLOTS = 7;
+// a marquee whose only long text is the news (alerts come and go by themselves) has room for many; shared with other widgets, news takes a few
+const MAX_TICKER_NEWS = 8;
+const MAX_TICKER_NEWS_ALONE = 20;
+
+/** The lines a marquee rolls for one rotating widget, each with the icon of its slide: every news title (not just the turn's one, with the feed's logo or the "N"), the headline of anything else with its tile (the number of days and the sign's name too, or "dias para Natal" says nothing), a joke as its question and answer. */
+function tickerOf(type, data, ctx, newsMax) {
+  if (type === 'news') {
+    const logo = /^https?:/.test(text(data.logo)) ? text(data.logo) : '';
+    return (Array.isArray(data.items) ? data.items : []).map((it) => text(it && it.title)).filter(Boolean).slice(0, newsMax).map((title) => ({ text: title, ico: true, logo }));
+  }
+  const slides = type === 'alerts' ? alertSlides(data, ctx) : [slideOf(type, null, data, ctx)];
+  return slides.filter(Boolean).map((slide) => ({ text: [[slide.big, slide.lead && `${slide.lead} \u00b7`, slide.headline].filter(Boolean).join(' '), slide.alt].filter(Boolean).join(' \u2014 '), tile: slide.tile }));
+}
 
 /**
  * The panel: `order` is the list of what is drawn left to right (or top to bottom), with `rot` where the rotating area sits (where the first rotating widget was put); `slides` are the
- * showings of the rotating widgets, at most MAX_SLOTS turns; `quotes`, `weather`, `logo` and `clock` are the fixed widgets' data. Returns null when the answer is not a panel's.
+ * showings of the rotating widgets, at most MAX_SLOTS turns; `ticker` is every line of them for a marquee; `quotes`, `weather`, `logo` and `clock` are the fixed widgets' data. Returns null when the answer is not a panel's.
  */
 export function readPanel(media, { lng = 'en', iteration = 0, now = new Date() } = {}) {
   const body = bodyOf(media);
@@ -200,6 +213,7 @@ export function readPanel(media, { lng = 'en', iteration = 0, now = new Date() }
   const widgets = {};
   const order = [];
   let slides = [];
+  let ticker = [];
   let slots = 0;
   ids.forEach((id) => {
     const type = typeOfId(id);
@@ -207,6 +221,7 @@ export function readPanel(media, { lng = 'en', iteration = 0, now = new Date() }
     if (!data) return;
     if (rotating.includes(id)) {
       if (!order.includes('rot')) order.push('rot');
+      ticker = [...ticker, ...tickerOf(type, data, ctx, rotating.every((r) => ['news', 'alerts'].includes(typeOfId(r))) ? MAX_TICKER_NEWS_ALONE : MAX_TICKER_NEWS)];
       (type === 'alerts' ? alertSlides(data, ctx) : [slideOf(type, id, data, ctx)]).forEach((slide) => {
         if (slide && slots + slide.slots <= MAX_SLOTS) {
           slots += slide.slots;
@@ -230,6 +245,6 @@ export function readPanel(media, { lng = 'en', iteration = 0, now = new Date() }
     } else return;
     order.push(type);
   });
-  if (!slides.length) return { order: order.filter((k) => k !== 'rot'), widgets, slides: [], slots: 0 };
-  return { order, widgets, slides, slots };
+  if (!slides.length) return { order: order.filter((k) => k !== 'rot'), widgets, slides: [], ticker: [], slots: 0 };
+  return { order, widgets, slides, ticker, slots };
 }

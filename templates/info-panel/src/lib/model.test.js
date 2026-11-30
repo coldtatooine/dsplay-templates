@@ -39,6 +39,17 @@ describe('readPanel', () => {
     expect(panel.slides[3]).toMatchObject({ headline: 'Por quê?', alt: 'Porque sim.' });
   });
 
+  it('lists every line a marquee rolls: all the news titles, the other widgets\' headlines, a joke as question and answer', () => {
+    const { ticker } = readPanel(answer(), { lng: 'pt', now: NOW });
+    expect(ticker.map((t) => t.text)).toEqual(['A', 'B', '34 dias para Natal', '5 dias para a Black Friday', 'Por quê? \u2014 Porque sim.', 'Leão \u00b7 Um bom dia.']);
+    expect(ticker[0]).toMatchObject({ ico: true, logo: '' });
+    expect(ticker[2].tile).toBeTruthy();
+    const news = (n) => answer({ order: ['news'], fixed: [], rotating: ['news'], widgets: { news: { type: 'news', status: 'ok', data: { items: Array.from({ length: n }, (_, i) => ({ title: `T${i}` })) } } } });
+    expect(readPanel(news(30), { lng: 'pt', now: NOW }).ticker).toHaveLength(20);
+    expect(readPanel(answer({ rotating: ['news', 'jokes'] }), { lng: 'pt', now: NOW }).ticker.filter((t) => t.ico)).toHaveLength(2);
+    expect(readPanel(answer({ rotating: [] }), { lng: 'pt', now: NOW }).ticker).toEqual([]);
+  });
+
   it('reads one sign per showing: the glyph, the name and the text of the day', () => {
     const first = readPanel(answer(), { lng: 'pt', iteration: 0, now: NOW }).slides[4];
     expect(first).toMatchObject({ type: 'horoscope', lead: 'Leão', headline: 'Um bom dia.', sub: 'Confiança' });

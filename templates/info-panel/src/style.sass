@@ -1539,3 +1539,62 @@ body
 
 .ip .ri.sev-extreme .headline
   font-weight: 800
+// ---------- styles 7 and 8: neo, neo-ticker (neomorphism) ----------
+// Only the structure is here; the colors and the relief are written by lib/neo-theme.js from the theme (light, dark or the operator's color) and injected in a <style>,
+// because Chrome 30 has no custom properties. neo-ticker is the same with a marquee in the strips (slim and band), where the rotating area would be.
+.st-neo .bg
+  background-image: none
+.st-neo .q-v
+  border-radius: .7em
+  padding: .15em .6em
+.st-neo .q-d
+  background: transparent
+  padding: 0
+.st-neo .logo
+  border-radius: .7em
+.st-neo .ico
+  border-radius: 50%
+.st-neo.fmt-landscape .fx .w,
+.st-neo.fmt-square .fx .w,
+.st-neo.fmt-portrait .fx .w,
+.st-neo.fmt-tall .fx .w,
+.st-neo.fmt-tall.flat > .w
+  border-radius: .9em
+@keyframes tick
+  0%
+    transform: translateX(0)
+  100%
+    transform: translateX(-50%)
+.ip.flat > .rot.ticker
+  display: flex
+  align-items: center
+  align-self: center
+  overflow: hidden
+  height: 62%
+  margin: 0 1em
+  padding: 0 1.2em
+  border-radius: 999px
+.ip .ticker .track
+  display: flex
+  align-items: center
+  flex: none
+  white-space: nowrap
+  font-size: .66em
+  font-weight: 700
+  animation: tick 40s linear infinite
+.ip .ticker .it
+  display: flex
+  align-items: center
+  flex: none
+  margin-right: 2.2em
+.ip .ticker .tx
+  line-height: 1.2
+.ip .ticker .ico,
+.ip .ticker .tile
+  width: 1.5em
+  height: 1.5em
+  margin-right: .55em
+.ip .ticker .ico
+  font-size: .8em
+  width: 1.9em
+  height: 1.9em
