@@ -86,7 +86,7 @@ var dsplay_media = {
           ],
         },
       },
-      logo: { type: 'logo', status: 'ok', data: { url: 'https://developers.dsplay.tv/assets/images/dsplay-logo.png' } },
+      logo: { type: 'logo', status: 'ok', data: { url: 'https://upload.wikimedia.org/wikipedia/commons/a/ab/Logo_TV_2015.png' } },
     },
   },
 };

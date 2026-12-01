@@ -19,7 +19,7 @@ var dsplay_template = {
   // rss_url: 'http://rss.home.uol.com.br/index.xml',
 
   // sponsor config
-  sponsor_logo: 'https://developers.dsplay.tv/assets/images/dsplay-logo.png',
+  sponsor_logo: 'https://upload.wikimedia.org/wikipedia/commons/a/ab/Logo_TV_2015.png',
 
   // weather config
   // latitude: '38.7159817',
