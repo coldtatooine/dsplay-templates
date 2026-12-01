@@ -10,7 +10,7 @@ import 'moment/locale/nl';
 import { useConfig } from '@dsplay/react-template-utils';
 
 function Info({
-  link = 'https://dsplay.tv',
+  link = '',
   created = new Date().toDateString(),
   className = '',
 }) {

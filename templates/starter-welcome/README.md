@@ -17,7 +17,7 @@ One media serves both orientations. The layout is designed vertical-first (1080Ã
 | `logo`     | image  |                               | Logo shown top-left. Empty shows a dashed "YOUR LOGO" slot.                                       |
 | `kicker`   | string | `Welcome`                     | Small line above the title. Empty falls back to the default.                                     |
 | `title`    | string | `Your company here`           | Large title. Longer than 28 characters steps down a size.                                         |
-| `subtitle` | string | `Upload your media in DSPlay` | Line below the title. Empty falls back to the default.                                           |
+| `subtitle` | string | `Upload your media` | Line below the title. Empty falls back to the default.                                           |
 | `locale`   | string |                               | Language of the logo placeholder (`pt-BR`, `en-US`, â€¦). Empty uses the player's locale.         |
 
 > Remember to also register these as Template Vars (same name and type) when configuring this template in the DSPLAY CMS. The template editor suggests them from `template-variables.json`; set `logo` to type `image`, and none required.
