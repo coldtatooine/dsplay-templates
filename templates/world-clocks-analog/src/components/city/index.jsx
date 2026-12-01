@@ -11,6 +11,8 @@ function City({
   clockStyle,
   cityStyle,
   dateStyle,
+  // the horizontal banner: the clock and its name side by side, the height of the strip being what there is
+  side = false,
   timeZone,
   name,
   date,
@@ -32,6 +34,19 @@ function City({
       return new Date(instant).toLocaleString(language, options);
     }
   }, [instant, language, timeZone]);
+
+  if (side) {
+    return (
+      <div className="ds-grid-item" style={{ ...cellStyle, flexDirection: 'row' }}>
+        <div className={`clock-box ${clockClassName}`} style={{ width: '80vh', height: '80vh', flexShrink: 0 }}>
+          <Clock className="the-clock" date={finalDate} />
+        </div>
+        <div className="city" style={{ flex: '1 1 0', width: 'auto', minWidth: 0, height: '45vh', marginLeft: '3vh' }}>
+          <FitText>{name}</FitText>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="ds-grid-item" style={cellStyle}>

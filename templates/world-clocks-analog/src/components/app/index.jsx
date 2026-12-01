@@ -7,6 +7,7 @@ import Main from '../main';
 import i18n from '../../i18n';
 import { loadData } from '../../services/time-zones';
 import citiesOf from '../../utils/cities-of';
+import usableImage from '../../utils/usable-image';
 import './style.sass';
 
 // fonts to preload
@@ -21,8 +22,8 @@ function useCities(v, i) {
 }
 
 function App() {
-  const brand = useTemplateVal('brand');
-  const bg = useTemplateVal('background');
+  const brand = usableImage(useTemplateVal('brand'));
+  const bg = usableImage(useTemplateVal('background'));
   const { locale } = useConfig();
 
   // images to preload
