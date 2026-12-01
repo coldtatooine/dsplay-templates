@@ -11,38 +11,50 @@ i18n
     resources: {
       en: {
         translations: {
-          Dollar: 'Dollar',
-          Euro: 'Euro',
+          currency: {
+            USD: 'Dollar',
+            EUR: 'Euro',
+          },
         },
       },
       pt: {
         translations: {
-          Dollar: 'Dólar',
-          Euro: 'Euro',
+          currency: {
+            USD: 'Dólar',
+            EUR: 'Euro',
+          },
         },
       },
       es: {
         translations: {
-          Dollar: 'Dólar',
-          Euro: 'Euro',
+          currency: {
+            USD: 'Dólar',
+            EUR: 'Euro',
+          },
         },
       },
       it: {
         translations: {
-          Dollar: 'Dollaro',
-          Euro: 'Euro',
+          currency: {
+            USD: 'Dollaro',
+            EUR: 'Euro',
+          },
         },
       },
       de: {
         translations: {
-          Dollar: 'Dollar',
-          Euro: 'Euro',
+          currency: {
+            USD: 'Dollar',
+            EUR: 'Euro',
+          },
         },
       },
       nl: {
         translations: {
-          Dollar: 'Dollar',
-          Euro: 'Euro',
+          currency: {
+            USD: 'Dollar',
+            EUR: 'Euro',
+          },
         },
       },
     },
