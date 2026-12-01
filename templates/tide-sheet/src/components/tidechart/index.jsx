@@ -12,6 +12,15 @@ const TideChart = ({ tides }) => {
   const { t } = useTranslation();
   const chartData = tides;
 
+  // an inland place has no tide model: the other cards still have data, this one says so
+  if (chartData.length === 0) {
+    return (
+      <div className="flex h-full w-full items-center justify-center text-center text-2xl">
+        {t('No tides for this place')}
+      </div>
+    );
+  }
+
   const formatTime = (time) => {
     const date = moment(time);
     if (!date.isValid()) {
