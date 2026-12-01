@@ -24,7 +24,7 @@ var dsplay_template = {
   city_6: 'Cairo',
   city_7: 'Bangladesh',
   city_8: 'New York',
-  brand: "https://developers.dsplay.tv/assets/images/dsplay-logo.png",
+  brand: "https://upload.wikimedia.org/wikipedia/commons/a/ab/Logo_TV_2015.png",
   theme: 'light',
   background: 'https://upload.wikimedia.org/wikipedia/commons/1/1f/White_stone_brick_wall.jpg',
 };

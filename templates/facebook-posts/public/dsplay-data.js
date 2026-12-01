@@ -131,10 +131,10 @@ var dsplay_template = {
   // template parameter
   bg_horizontal: 'https://upload.wikimedia.org/wikipedia/commons/6/65/Abstract_Blue_Background.png',
   bg_vertical: 'https://upload.wikimedia.org/wikipedia/commons/6/65/Abstract_Blue_Background.png',
-  overlay: 'https://developers.dsplay.tv/assets/images/dsplay-logo.png',
+  overlay: 'https://upload.wikimedia.org/wikipedia/commons/a/ab/Logo_TV_2015.png',
   overlay_position: 'bottom-left',
   image_fit: 'cover',
-  logo: 'https://developers.dsplay.tv/assets/images/dsplay-logo.png',
+  logo: 'https://upload.wikimedia.org/wikipedia/commons/a/ab/Logo_TV_2015.png',
   // Cohesive palette for the blue bg_horizontal/bg_vertical background: white
   // for primary text/borders, a warm gold accent for hashtags/mentions/phone
   // numbers, a soft light-blue for links, and a dark navy chip behind post text.

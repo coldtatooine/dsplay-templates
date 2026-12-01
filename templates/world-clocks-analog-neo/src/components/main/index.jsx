@@ -58,7 +58,7 @@ function Main({ format }) {
   useInterval(() => setDate(now()), 1000);
 
   const strip = STRIPS.includes(format);
-  const hasLogo = settings.showLogo && !strip && format !== 'wide';
+  const hasLogo = settings.showLogo && companyLogo.status !== 'none' && !strip && format !== 'wide';
   const shown = useMemo(() => loaded.slice(0, maxCities(format)), [loaded, format]);
   const pages = useMemo(() => paginate(shown, settings.zonesPerPage), [shown, settings.zonesPerPage]);
   const paged = pages.length > 1;

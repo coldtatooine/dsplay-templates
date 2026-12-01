@@ -1,30 +1,28 @@
 import { useTranslation } from 'react-i18next';
-import { luminance } from '../../utils/color';
 import { reliefShadow } from '../../utils/theme';
-import defaultLogo from '../../assets/image/dsplay-logo-header.svg';
 import './style.sass';
 
 /**
- * The company logo tile (14 x 7 rem, elevated 1), centred on the top band. Upload -> link -> the DSPLAY logo (bundled,
- * never fails). While the operator's logo loads (max 8 s) the tile is reserved and empty; a failure swaps in the default,
- * same size. The default's text (#54595C) needs a light tile: a dark operator color is ignored for it.
+ * The company logo tile (14 x 7 rem, elevated 1), centred on the top band. The logo is optional and there is no default one:
+ * upload -> link -> nothing (the parent drops the band when `logo.status` is 'none'). While the operator's logo loads (max 8 s)
+ * the tile is reserved and empty.
  */
 function Logo({ logo, look, background, flat = false }) {
   const { t } = useTranslation();
   const loading = logo.status === 'loading';
-  const custom = logo.status === 'ok';
-  const src = custom ? logo.src : defaultLogo;
-  const color = custom || luminance(background) >= 0.5 ? background : '#FFFFFF';
+  if (logo.status === 'none') {
+    return null;
+  }
   return (
     <div
       className="logo-tile"
       style={{
-        backgroundColor: color,
+        backgroundColor: background,
         boxShadow: flat ? 'none' : reliefShadow(look, 'elevated1'),
         visibility: loading ? 'hidden' : 'visible',
       }}
     >
-      {!loading && <img alt={t('Company')} src={src} />}
+      {!loading && <img alt={t('Company')} src={logo.src} />}
     </div>
   );
 }

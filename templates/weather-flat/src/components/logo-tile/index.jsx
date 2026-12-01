@@ -4,7 +4,7 @@ import './style.sass';
 
 /**
  * The company logo on a flat tile (`color_logo_background`, white by default). The tile keeps its room while the operator's
- * logo resolves (max 8 s); if there is none or it fails, the tile shows the standard DSPLAY logo at the same size (white tile
+ * logo resolves (max 8 s); if there is none or it fails, no tile is drawn (white tile
  * unless the operator's color reads against its ink). `show_logo=false` removes the block.
  * @param {{ height: number, minWidth: number, inset?: number }} props rem; the logo is `height - inset` tall (breathing room, 2.4 by default)
  */

@@ -26,7 +26,7 @@ The logo upload is still delivered as a template asset (`brand`, the same name a
 | `background_color` | color | `#E4E9F0` / `#23272E` | Cor da base / Base color / Color de la base: the screen, the discs and the wells share it; shadows are derived from it |
 | `color_primary` | color | `#D94A22` (light) / `#E5562D` (dark) | Cor de destaque (seconds hand, pin). Under 3:1 against the base it falls back to the text color |
 | `relief_strength` | `normal` \| `strong` | `normal` | Intensidade do relevo / Relief strength / Intensidad del relieve |
-| `brand`, `logo_url`, `color_logo_background`, `show_logo` | image / text / color / bool | DSPLAY logo / empty / `#FFFFFF` / `true` | Company logo: upload, then public `http(s)` link, then the bundled DSPLAY logo (always on a light tile). An earlier `logo` is still read |
+| `brand`, `logo_url`, `color_logo_background`, `show_logo` | image / text / color / bool | none (optional) / empty / `#FFFFFF` / `true` | Company logo: upload, then public `http(s)` link, then nothing: the logo is optional, there is no default one and the band is dropped. An earlier `logo` is still read |
 | `zones_per_page` | int 1–4 | `4` | Fusos por página (anything else: 4) |
 | `page_interval` | int 10–120 (s) | `30` | Intervalo da troca (below 10: 10; above 120: 120; not a number: 30) |
 | `show_page_indicator` | bool | `true` | Mostrar indicador de página (only with more than one page) |

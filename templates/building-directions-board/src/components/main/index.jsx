@@ -6,7 +6,7 @@ function MainContainer({ mainLogo }) {
 
   return (
     <div className="main-container">
-      <img src={mainLogo} alt={t('Logo')} />
+      {mainLogo && <img src={mainLogo} alt={t('Logo')} />}
     </div>
   );
 }
