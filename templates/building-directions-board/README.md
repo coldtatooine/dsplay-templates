@@ -22,7 +22,7 @@ Unlike a generic custom template, the list of destinations comes from `media` (s
 
 ```jsonc
 {
-  "logo": "",             // optional, falls back to the DSPLAY logo
+  "logo": "",             // optional, falls back to a fictitious placeholder logo
   "duration": 30000,       // total display duration in ms, split evenly across pages
   "maxPageDurationSeconds": 60, // optional cap on how long a single page can show
   "targets": [

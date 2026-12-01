@@ -1,13 +1,13 @@
 import { useTranslation } from 'react-i18next';
 import { luminance } from '../../utils/color';
 import { reliefShadow } from '../../utils/theme';
-import defaultLogo from '../../assets/image/dsplay-logo-header.svg';
+import defaultLogo from '../../assets/image/placeholder-logo.svg';
 import './style.sass';
 
 /**
- * The company logo tile (14 x 7 rem, elevated 1), centred on the top band. Upload -> link -> the DSPLAY logo (bundled,
+ * The company logo tile (14 x 7 rem, elevated 1), centred on the top band. Upload -> link -> a fictitious placeholder logo (bundled,
  * never fails). While the operator's logo loads (max 8 s) the tile is reserved and empty; a failure swaps in the default,
- * same size. The default's text (#54595C) needs a light tile: a dark operator color is ignored for it.
+ * same size. The placeholder's ink (#54595C) needs a light tile: a dark operator color is ignored for it.
  */
 function Logo({ logo, look, background, flat = false }) {
   const { t } = useTranslation();

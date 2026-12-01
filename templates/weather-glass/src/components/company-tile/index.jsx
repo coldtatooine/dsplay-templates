@@ -5,7 +5,7 @@ import './style.sass';
 /**
  * The company logo tile (spec M-001b 2.4): `color_logo_background` (white by default), radius 1.2 rem, a 0.15 rem ring in the theme's
  * border color and NO shadow (the RSS is flat); the logo `contain` with 1.4 rem around it. While the operator's logo resolves
- * (max 8 s) the tile keeps its room, empty; with none or on failure it shows the DSPLAY logo at the same size (always on white).
+ * (max 8 s) the tile keeps its room, empty; with none or on failure no tile is drawn.
  * `show_logo=false` removes the block. `width` x `height` in rem (18 x 8; 16 x 7 in the square and under the wide QR; 20 x 8.4 in the bar).
  */
 function CompanyTile({
