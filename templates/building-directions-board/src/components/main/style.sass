@@ -1,20 +1,28 @@
 .main-container
   display: flex
-  flex-wrap: nowrap
+  flex: none
   background-color: rgb(255, 255, 255)
-  margin-bottom: 10px
+  margin-bottom: 1vh
   overflow: hidden
   justify-content: center
-  align-items: stretch
+  align-items: center
 
   img
-    max-width: 200px
-    max-height: 200px
     display: block
+    max-width: 30vh
+    max-height: 16vh
 
-@media (max-width: 768px)
-  .main-container
-    img
-      max-width: 120px !important
-      max-height: 120px
-      display: block
+.portrait .main-container, .v-banner .main-container
+  margin-bottom: 1vw
+
+  img
+    max-width: 40vw
+    max-height: 22vw
+
+.h-banner .main-container
+  margin: 0 2vh 0 0
+  padding: 0 2vh
+
+  img
+    max-width: 40vh
+    max-height: 80vh
