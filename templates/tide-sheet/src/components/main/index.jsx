@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import {
   FitText,
+  useMedia,
 } from '@dsplay/react-template-utils';
 import TideChart from '../tidechart';
 import OSMap from '../osmap';
@@ -10,6 +11,9 @@ import './style.sass';
 
 function Main() {
   const { t } = useTranslation();
+  // the `tide/1` answer of the DSPLAY player gateway: nothing is fetched here and no key is configured
+  const { result } = useMedia();
+  const data = result || {};
   return (
     <div className="main">
       <div className="flex flex-row h-full">
@@ -22,16 +26,16 @@ function Main() {
             </h1>
           </div>
           <div className="row-span-5 col-span-3 rounded-lg ds-card p-6">
-            <TideChart />
+            <TideChart tides={data.tides || []} />
           </div>
           <div className="row-span-5 rounded-lg ds-card">
-            <SolarData />
+            <SolarData uv={data.uv} />
           </div>
           <div className="row-span-5 rounded-lg ds-card">
-            <OSMap />
+            <OSMap place={data.place} />
           </div>
           <div className="row-span-5 rounded-lg ds-card place-content-center">
-            <WindData />
+            <WindData wind={data.wind} />
           </div>
         </div>
       </div>

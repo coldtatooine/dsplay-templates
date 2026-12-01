@@ -21,17 +21,9 @@ A [React](https://reactjs.org/) [HTML-based template](https://developers.dsplay.
 - Hourly UV index gauge.
 - Hourly wind speed/direction compass gauge.
 
-## Template variables
+## Data
 
-| Key                  | Type   | Description                                                                 |
-|-----------------------|--------|-------------------------------------------------------------------------------|
-| `latitude`            | string | Latitude of the location to show tide/solar/wind data for.                   |
-| `longitude`           | string | Longitude of the location to show tide/solar/wind data for.                  |
-| `storm_glass_api_key` | string | API key for [Storm Glass](https://stormglass.io/), used for all data fetches. |
-
-> Remember to also register these as Template Vars (same name and type) when configuring this template in the DSPLAY CMS.
-
-> New variable names should use `snake_case` (e.g. `background_color`, not `backgroundColor`) — the DSPLAY CMS Manager auto-generates each variable's label from its key, and snake_case reads more naturally there.
+The template fetches nothing and has no variables to configure. It shows `media.result`, the `tide/1` answer of the DSPLAY player gateway for the place chosen in the media (tide extremes for three days, hourly wind and UV index for two, all from [Storm Glass](https://stormglass.io/) with DSPLAY's own key). The screen picks the hour it is now from the hourly series. Only players that speak the gateway protocol can play it: old Android builds do not receive this media.
 
 ## Local development
 
@@ -42,7 +34,7 @@ npm install                       # once
 npm start -- --filter=dsplay-template-tide-sheet
 ```
 
-`public/dsplay-data.js` defines `dsplay_config`/`dsplay_media`/`dsplay_template` mock globals used only when the template isn't running inside the actual DSPLAY app. Edit it to try out a different location — the DSPLAY Player App replaces it with real content at runtime.
+`public/dsplay-data.js` defines `dsplay_config`/`dsplay_media`/`dsplay_template` mock globals used only when the template isn't running inside the actual DSPLAY app. Its `dsplay_media.result` is a sample `tide/1` answer; the DSPLAY Player App replaces it with the real one at runtime.
 
 ## Packing (release build)
 

@@ -1,84 +1,16 @@
- 
- 
- 
-import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import axios from 'axios';
 import moment from 'moment';
 import {
   AreaChart, Area, XAxis, YAxis, CartesianGrid,
   ResponsiveContainer, LabelList, Tooltip, ReferenceArea,
 } from 'recharts';
-import { useTemplateVal } from '@dsplay/react-template-utils';
 
-const TideChart = () => {
+/**
+ * The high and low tides of `media.result.tides` (`{ time, height, type }`), drawn as an area chart.
+ */
+const TideChart = ({ tides }) => {
   const { t } = useTranslation();
-  const [chartData, setChartData] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
-  const stormGlassAPIKey = useTemplateVal('storm_glass_api_key');
-  const latitude = useTemplateVal('latitude');
-  const longitude = useTemplateVal('longitude');
-
-  useEffect(() => {
-    const fetchData = async () => {
-      const lat = latitude;
-      const lng = longitude;
-      const apiKey = stormGlassAPIKey;
-      const extremesStorageKey = 'tideExtremesData';
-      const storageTimestampKey = 'tideDataTimestamp';
-
-      const storedExtremesData = localStorage.getItem(extremesStorageKey);
-      const storedTimestamp = localStorage.getItem(storageTimestampKey);
-      const currentTime = new Date().toISOString();
-      const endDate = new Date(Date.now() + 3 * 24 * 60 * 60 * 1000).toISOString();
-
-      if (storedExtremesData && storedTimestamp) {
-        const lastUpdateTime = new Date(parseInt(storedTimestamp, 10)).getTime();
-
-        // Check if the stored data is less than 24 hours old
-        if (Date.now() - lastUpdateTime < 24 * 60 * 60 * 1000) {
-          const extremesData = JSON.parse(storedExtremesData);
-          processChartData(extremesData);
-          setLoading(false);
-          return;
-        }
-      }
-
-      try {
-        const extremesEndpoint = `https://api.stormglass.io/v2/tide/extremes/point?datum=MLLW&lat=${lat}&lng=${lng}&start=${currentTime}&end=${endDate}`;
-
-        const response = await axios.get(extremesEndpoint, { headers: { Authorization: apiKey } });
-        const { data: extremesData } = response;
-
-        localStorage.setItem(extremesStorageKey, JSON.stringify(extremesData));
-        localStorage.setItem(storageTimestampKey, new Date().getTime().toString());
-
-        processChartData(extremesData);
-        setLoading(false);
-      } catch (err) {
-        console.error('Error fetching data:', err);
-        setError(err);
-        setLoading(false);
-      }
-    };
-
-    const processChartData = (extremesData) => {
-      // Process and aggregate data
-      const data = extremesData.data.map((item) => ({
-        time: item.time,
-        height: parseFloat(item.height),
-        type: item.type,
-      }));
-
-      setChartData(data);
-    };
-
-    fetchData();
-  }, [latitude, longitude, stormGlassAPIKey]);
-
-  if (loading) return <div>{t('Loading...')}</div>;
-  if (error) return <div>{t('Error fetching data')}</div>;
+  const chartData = tides;
 
   const formatTime = (time) => {
     const date = moment(time);

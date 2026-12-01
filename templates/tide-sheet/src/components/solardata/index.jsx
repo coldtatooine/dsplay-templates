@@ -1,76 +1,13 @@
- 
- 
-import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import axios from 'axios';
-import {
-  useTemplateVal,
-  FitText,
-} from '@dsplay/react-template-utils';
+import { FitText } from '@dsplay/react-template-utils';
 import PieChartUVGauge from '../piechartuvgauge';
+import currentHour from '../../util/current-hour';
 
-const SolarData = () => {
+/** The UV index of the hour it is now, from `media.result.uv` (`{ time, index }`, the value as Stormglass gives it). */
+const SolarData = ({ uv }) => {
   const { t } = useTranslation();
-  const [solarData, setSolarData] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
-  const stormGlassAPIKey = useTemplateVal('storm_glass_api_key');
-  const latitude = useTemplateVal('latitude');
-  const longitude = useTemplateVal('longitude');
-
-  useEffect(() => {
-    const fetchSolarData = async () => {
-      const lat = latitude;
-      const lng = longitude;
-      const apiKey = stormGlassAPIKey;
-      const solarStorageKey = 'solarData';
-      const storageTimestampKey = 'solarDataTimestamp';
-
-      const storedSolarData = localStorage.getItem(solarStorageKey);
-      const storedTimestamp = localStorage.getItem(storageTimestampKey);
-      const currentTime = new Date().getTime();
-      const params = 'uvIndex';
-
-      if (storedSolarData && storedTimestamp) {
-        const lastUpdateTime = new Date(parseInt(storedTimestamp, 10)).getTime();
-
-        // Check if the stored data is less than 24 hours old
-        if (currentTime - lastUpdateTime < 2 * 60 * 60 * 1000) {
-          const solarData = JSON.parse(storedSolarData);
-          setSolarData(solarData);
-          setLoading(false);
-          return;
-        }
-      }
-
-      try {
-        const solarEndpoint = `https://api.stormglass.io/v2/solar/point?lat=${lat}&lng=${lng}&params=${params}&start=${currentTime}&end=${currentTime}&source=noaa`;
-
-        const response = await axios.get(solarEndpoint, {
-          headers: {
-            Authorization: apiKey,
-          },
-        });
-
-        const { data: solarData } = response;
-
-        localStorage.setItem(solarStorageKey, JSON.stringify(solarData));
-        localStorage.setItem(storageTimestampKey, new Date().getTime().toString());
-
-        setSolarData(solarData);
-        setLoading(false);
-      } catch (err) {
-        console.error('Error fetching data:', err);
-        setError(err);
-        setLoading(false);
-      }
-    };
-
-    fetchSolarData();
-  }, [latitude, longitude, stormGlassAPIKey]);
-
-  if (loading) return <div>{t('Loading...')}</div>;
-  if (error) return <div>{t('Error fetching data')}</div>;
+  const hourData = currentHour(uv);
+  const solarData = hourData ? { hours: [{ time: hourData.time, uvIndex: hourData.index === null ? null : { noaa: hourData.index } }] } : null;
 
   return (
     <div className="flex flex-col items-center">
