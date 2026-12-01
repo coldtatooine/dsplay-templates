@@ -16,11 +16,15 @@ vi.mock('@dsplay/react-template-utils', async () => {
   };
 });
 vi.mock('react-i18next', () => ({ useTranslation: () => ({ t: (k) => k }) }));
-vi.mock('../../hooks/use-logo', () => ({ default: () => ({ status: 'none', src: '' }) }));
+let logo = { status: 'ok', src: 'https://example.com/logo.png' };
+vi.mock('../../hooks/use-logo', () => ({ default: () => logo }));
 
 const { default: Main } = await import('.');
 
-beforeEach(() => vi.useFakeTimers());
+beforeEach(() => {
+  logo = { status: 'ok', src: 'https://example.com/logo.png' };
+  vi.useFakeTimers();
+});
 afterEach(() => {
   cleanup();
   vi.useRealTimers();
@@ -140,6 +144,15 @@ describe('the local city', () => {
     const { container } = render(<Main format="landscape" />);
     expect(container.querySelector('.city-marker')).toBeNull();
     expect(container.querySelector('.clock-ring')).toBeNull();
+  });
+
+  it('no logo at all (optional, no default): no band and no tile, the rows get the room', () => {
+    resize(1920, 1080);
+    logo = { status: 'none', src: '' };
+    template = cities(4);
+    const { container } = render(<Main format="landscape" />);
+    expect(container.querySelector('.logo-band')).toBeNull();
+    expect(container.querySelector('.logo-tile')).toBeNull();
   });
 
   it('show_logo=false removes the logo band; show_map=false removes the map', () => {

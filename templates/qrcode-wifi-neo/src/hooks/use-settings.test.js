@@ -35,7 +35,7 @@ describe('legacy variables (4 scenarios of spec-variaveis section 2)', () => {
     })).toMatchObject({ companyLogo: 'new.png', logoBackground: '#EEEEEE' });
   });
 
-  it('none: defaults (placeholder logo, white tile, light theme, everything shown)', () => {
+  it('none: defaults (no logo, white tile, light theme, everything shown)', () => {
     const s = read({});
     expect(s).toMatchObject({
       companyLogo: '', logoBackground: '#FFFFFF', showLogo: true, showBadge: true, showNetworkName: true, showPassword: true,

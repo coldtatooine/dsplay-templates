@@ -32,7 +32,7 @@ Other sizes fall into the layout of the closest ratio and scale with `min(W/refW
 | `show_network_name` | bool | `true` | Mostrar nome da rede |
 | `show_password` | bool | `true` | Mostrar senha |
 | `show_wifi_badge` | bool | `true` | Mostrar selo do Wi-Fi |
-| `logo`, `logo_url`, `color_logo_background`, `show_logo` | image / text / bool / color | placeholder logo on a white tile | Company logo: upload, then public `http(s)` link (8 s limit), then the bundled fictitious placeholder logo. `show_logo=false` hides the tile. Legacy `sponsor_logo` is read |
+| `logo`, `logo_url`, `color_logo_background`, `show_logo` | image / text / bool / color | none (optional) | Company logo: upload, then public `http(s)` link (8 s limit), then nothing: the logo is optional and there is no default one. `show_logo=false` hides the tile. Legacy `sponsor_logo` is read |
 | `qr_code_logo`, `qr_code_logo_background_transparent`, `qr_code_foreground_color`, `qr_code_background_color`, `qr_code_quiet_zone_color`, `qr_code_dot_scale`, `qr_code_dot_scale_timing` | as before | as before | QR appearance (names unchanged) |
 | `animation_enabled` | bool | `true` | Animations: only a 600 ms fade of the content (never the shadows) |
 

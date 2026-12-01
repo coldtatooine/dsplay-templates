@@ -7,7 +7,6 @@ import MainContainer from '../main';
 import SecondaryContainer from '../secondary';
 import Seta from '../../assets/image/seta.png';
 import i18n from '../../i18n';
-import defaultLogo from '../../assets/image/placeholder-logo.svg';
 import noneBackground from '../../assets/image/noneBackground.png';
 import './style.sass';
 import '../../entrance.css';
@@ -15,7 +14,7 @@ import '../../entrance.css';
 function App() {
   const media = useMedia();
   const { locale } = useConfig();
-  const mainLogo = media.logo || defaultLogo;
+  const mainLogo = media.logo || '';
   const maxPageTimeMilliseconds = (media.maxPageDurationSeconds ?? 60) * 1000;
   const { screenFormat } = useScreenInfo();
 
