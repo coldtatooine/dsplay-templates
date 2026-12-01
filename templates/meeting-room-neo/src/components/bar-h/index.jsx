@@ -1,17 +1,17 @@
+import { FittedText } from '@dsplay/react-template-utils';
 import { reliefShadow } from '../../util/theme';
-import { fitText } from '../../util/fit';
 import './style.sass';
 
-/** H bar: one line "Name · 11–15 jul · Place" with the chip at the right; no logos, no relief (the 120 px bar lifts the chip). */
+/**
+ * H bar: "Name · 11–15 jul · Place" with the chip at the right; no logos, no relief (the 120 px bar lifts the chip). The line is a `FittedText`: the biggest size that fits,
+ * on two lines in the 120 px bar (12 rem, room for them) and on one in the thin 52 px one; only a text that does not fit even at the smallest size is cut.
+ */
 function BarH({
   stage, line, chip, theme,
 }) {
   const tall = stage.tall;
-  const base = tall ? 5.4 : 3.6;
-  const room = stage.w - 6 - (chip ? chip.text.length * 0.62 * base + 8 : 0);
-  const { size } = fitText(line.name + line.rest, {
-    width: room, height: base * 1.3, base, min: tall ? 3.4 : 2.8, maxLines: 1,
-  });
+  const base = tall ? 5.2 : 3.6;
+  const min = tall ? 3.2 : 2.8;
   const live = chip && chip.kind === 'live';
   const chipStyle = tall ? {
     backgroundColor: live ? '#3DDC84' : theme.base,
@@ -21,12 +21,14 @@ function BarH({
     padding: '0.8rem 1.8rem',
   } : { color: theme.text };
   return (
-    <div className="bar-h" style={{ color: theme.text, fontSize: `${size}rem`, padding: '0 3rem' }}>
+    <div className="bar-h" style={{ color: theme.text, fontSize: `${base}rem`, padding: '0 3rem' }}>
       <div className="bar-line">
-        {line.name && <b>{line.name}</b>}
-        <span style={{ color: theme.muted }}>{line.rest}</span>
+        <FittedText as="div" text={line.name + line.rest} max={1} min={min / base} lines={tall ? 2 : 1}>
+          {line.name && <b>{line.name}</b>}
+          <span style={{ color: theme.muted }}>{line.rest}</span>
+        </FittedText>
       </div>
-      {chip && <div className="bar-chip" style={{ ...chipStyle, fontSize: `${size}rem`, marginLeft: '3rem' }}>{chip.text}</div>}
+      {chip && <div className="bar-chip" style={{ ...chipStyle, marginLeft: '3rem' }}>{chip.text}</div>}
     </div>
   );
 }
