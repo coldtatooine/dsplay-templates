@@ -66,7 +66,9 @@ export default function useSettings() {
     showLogo: useTemplateBoolVal('show_logo', true),
     showMap: useTemplateBoolVal('show_map', true),
     zonesPerPage: zonesPerPage(useTemplateIntVal('zones_per_page', DEFAULT_ZONES_PER_PAGE)),
+    // the longest a page stays; the time itself comes from the media's duration (`pagePeriodMs`)
     pageInterval: pageInterval(useTemplateIntVal('page_interval', DEFAULT_PAGE_INTERVAL)),
+    durationMs: Number(media && media.duration),
     showPageIndicator: useTemplateBoolVal('show_page_indicator', true),
     animationEnabled: useTemplateBoolVal('animation_enabled', true),
   };

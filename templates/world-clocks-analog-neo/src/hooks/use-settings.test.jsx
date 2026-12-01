@@ -32,7 +32,7 @@ describe('useSettings', () => {
     expect(s.look.base).toBe('#E4E9F0');
     expect(s.look.second).toBe('#D94A22');
     expect(s.hour12).toBe(false);
-    expect([s.zonesPerPage, s.pageInterval]).toEqual([4, 30]);
+    expect([s.zonesPerPage, s.pageInterval]).toEqual([4, 20]);
     expect(s.showMap && s.showLogo && s.showDayOffset && s.showPageIndicator && s.animationEnabled).toBe(true);
     expect(s.logoBackground).toBe('#FFFFFF');
   });
@@ -70,10 +70,10 @@ describe('useSettings', () => {
     expect(JSON.stringify(s)).not.toContain('x.png');
   });
 
-  it('clamps zones_per_page to 1-4 (else 4) and page_interval to 10-120 (else 30)', () => {
+  it('clamps zones_per_page to 1-4 (else 4) and page_interval to 5-120 (else 20)', () => {
     expect(settingsFor({ zones_per_page: '2' }).zonesPerPage).toBe(2);
     expect(settingsFor({ zones_per_page: '9' }).zonesPerPage).toBe(4);
-    expect(settingsFor({ page_interval: '5' }).pageInterval).toBe(10);
+    expect(settingsFor({ page_interval: '2' }).pageInterval).toBe(5);
     expect(settingsFor({ page_interval: '500' }).pageInterval).toBe(120);
   });
 

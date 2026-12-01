@@ -2,12 +2,13 @@ import { describe, it, expect, vi, afterEach, beforeEach } from 'vitest';
 import { render, cleanup, act } from '@testing-library/react';
 
 let template = {};
+let media = {};
 vi.mock('@dsplay/react-template-utils', async () => {
   const { createContext } = await import('react');
   return {
     LoaderContext: createContext({ ready: true }),
     useTemplate: () => template,
-    useMedia: () => ({}),
+    useMedia: () => media,
     useConfig: () => ({ locale: 'pt_BR' }),
     useTemplateVal: (key, def) => (template[key] ? template[key] : def),
     useTemplateBoolVal: (key, def) => (template[key] ? ['true', '1'].includes(template[key]) : def),
@@ -99,7 +100,7 @@ describe('the pages and the cross-fade', () => {
     const { container } = render(<Main format="portrait" />);
     expect(container.querySelectorAll('.page')).toHaveLength(1);
     expect(container.querySelectorAll('.page-dot')).toHaveLength(2);
-    act(() => { vi.advanceTimersByTime(10000); });
+    act(() => { vi.advanceTimersByTime(9200); });
     const pages = container.querySelectorAll('.page');
     expect(pages).toHaveLength(2); // the new one below, the old one on top fading
     expect(pages[1].className).toContain('page-leaving');
@@ -110,11 +111,29 @@ describe('the pages and the cross-fade', () => {
     expect(container.querySelectorAll('.page')).toHaveLength(1);
   });
 
+  it("the pages share the media's duration: 60 s, 2 pages, a 20 s cap = 15 s each (the cross-fade included)", () => {
+    resize(1080, 1920);
+    media = { duration: 60000 };
+    template = cities(8, { page_interval: '20' });
+    const { container } = render(<Main format="portrait" />);
+    act(() => { vi.advanceTimersByTime(14199); });
+    expect(container.querySelector('.page-leaving')).toBeNull();
+    act(() => { vi.advanceTimersByTime(1); });
+    expect(container.querySelector('.page-leaving')).not.toBeNull();
+    act(() => { vi.advanceTimersByTime(800); });
+    // the second page stays the same 15 s, then the first comes back
+    act(() => { vi.advanceTimersByTime(14199); });
+    expect(container.querySelector('.page-leaving')).toBeNull();
+    act(() => { vi.advanceTimersByTime(1); });
+    expect(container.querySelector('.page-leaving')).not.toBeNull();
+    media = {};
+  });
+
   it('the leaving page keeps its geometry (wells stay, only their shadow goes)', () => {
     resize(1080, 1920);
     template = cities(8, { page_interval: '10' });
     const { container } = render(<Main format="portrait" />);
-    act(() => { vi.advanceTimersByTime(10000); });
+    act(() => { vi.advanceTimersByTime(9200); });
     const leaving = container.querySelector('.page-leaving');
     expect(leaving.querySelectorAll('.well')).toHaveLength(4);
   });

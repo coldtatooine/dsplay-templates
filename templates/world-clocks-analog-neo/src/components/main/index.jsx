@@ -14,7 +14,7 @@ import WorldMap from '../world-map';
 import './style.sass';
 import clockOffset from '../../utils/clock-offset';
 import layoutFor, { maxCities, bottomHeight } from '../../utils/layout';
-import paginate, { PAGE_FADE_MS } from '../../utils/paginate';
+import paginate, { PAGE_FADE_MS, pagePeriodMs } from '../../utils/paginate';
 import mapColor from '../../utils/map-color';
 import citiesMap from '../../services/cities-map';
 import useSettings from '../../hooks/use-settings';
@@ -62,9 +62,11 @@ function Main({ format }) {
   const shown = useMemo(() => loaded.slice(0, maxCities(format)), [loaded, format]);
   const pages = useMemo(() => paginate(shown, settings.zonesPerPage), [shown, settings.zonesPerPage]);
   const paged = pages.length > 1;
-  const { animationEnabled, pageInterval } = settings;
+  const { animationEnabled, pageInterval, durationMs } = settings;
+  // every page gets the same share of the media's duration, under the cap (`page_interval`); the cross-fade is part of it
+  const waitMs = Math.max(1000, pagePeriodMs(durationMs, pages.length, pageInterval) - (animationEnabled ? PAGE_FADE_MS : 0));
 
-  // M-011 §0.10: one page at a time, the next one after `page_interval` s (counted from the end of the cross-fade).
+  // M-011 §0.10: one page at a time, the next one after `waitMs` (counted from the end of the cross-fade).
   // `leaving` is the page that is fading out on top of the new one for PAGE_FADE_MS.
   const [turn, setTurn] = useState({
     page: 0, leaving: null, cities: shown, perPage: settings.zonesPerPage,
@@ -82,9 +84,9 @@ function Main({ format }) {
     if (!paged || turn.leaving !== null) return undefined;
     const id = setTimeout(() => {
       setTurn((cur) => ({ ...cur, page: (cur.page + 1) % pages.length, leaving: animationEnabled ? cur.page : null }));
-    }, pageInterval * 1000);
+    }, waitMs);
     return () => clearTimeout(id);
-  }, [paged, pages.length, pageInterval, animationEnabled, turn.page, turn.leaving]);
+  }, [paged, pages.length, waitMs, animationEnabled, turn.page, turn.leaving]);
 
   useEffect(() => {
     if (turn.leaving === null) return undefined;
