@@ -4,6 +4,7 @@ import {
   useMedia,
 } from '@dsplay/react-template-utils';
 import TideChart from '../tidechart';
+import upcomingTides from '../../util/upcoming-tides';
 import OSMap from '../osmap';
 import SolarData from '../solardata';
 import WindData from '../winddata';
@@ -26,7 +27,7 @@ function Main() {
             </h1>
           </div>
           <div className="row-span-5 col-span-3 rounded-lg ds-card p-6">
-            <TideChart tides={data.tides || []} />
+            <TideChart tides={upcomingTides(data.tides)} />
           </div>
           <div className="row-span-5 rounded-lg ds-card">
             <SolarData uv={data.uv} />
