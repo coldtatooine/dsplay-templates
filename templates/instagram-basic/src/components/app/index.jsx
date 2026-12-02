@@ -5,6 +5,7 @@ import {
 } from '@dsplay/react-template-utils';
 import Posts from '../posts';
 import i18n from '../../i18n';
+import useBodyBackground from '../../hooks/use-body-background';
 import logo from '../../images/ig-logo.png';
 
 // fonts to preload
@@ -22,14 +23,11 @@ function Content() {
     if (ready) document.querySelector('.App').classList.add('fadeIn');
   }, [ready]);
 
-  const horizontalBackground = useTemplateVal('bg_horizontal');
-  const verticalBackground = useTemplateVal('bg_vertical');
   const showLogo = useTemplateBoolVal('show_instagram_icon', true);
   const showInfo = useTemplateBoolVal('show_info', true);
   const primaryColor = useTemplateVal('primary_color', 'white');
 
   const { orientation, width, height } = useConfig();
-  const isVertical = orientation === 'portrait';
 
   const {
     result: {
@@ -42,16 +40,6 @@ function Content() {
     postCount = Math.max(1, Math.floor(duration / 10000)),
   } = useMedia();
 
-  useLayoutEffect(() => {
-    if (horizontalBackground) {
-      document.body.style.backgroundImage = `url("${horizontalBackground}")`;
-      if (verticalBackground && isVertical) {
-        document.body.style.backgroundImage = `url("${verticalBackground}")`;
-      }
-    } else if (verticalBackground) {
-      document.body.style.backgroundImage = `url("${verticalBackground}")`;
-    }
-  }, [horizontalBackground, verticalBackground, isVertical]);
 
   useLayoutEffect(() => {
     document.querySelector('.App').style.opacity = 1;
@@ -74,6 +62,7 @@ function Content() {
 }
 
 function App() {
+  useBodyBackground();
   const { locale } = useConfig();
   const [lng] = (locale || 'en').split('_');
   const horizontalBackground = useTemplateVal('bg_horizontal');

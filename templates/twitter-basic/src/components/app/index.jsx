@@ -7,6 +7,7 @@ import './style.sass';
 import UserProfile from '../user-profile';
 import Posts from '../posts';
 import i18n from '../../i18n';
+import useBodyBackground from '../../hooks/use-body-background';
 
 // fonts to preload
 // @font-face's must be defined in fonts.css or another in-use style file
@@ -24,15 +25,12 @@ function Content() {
   }, [ready]);
 
   const { orientation, width, height } = useConfig();
-  const isVertical = orientation === 'portrait';
   // a strip (1920x120): everything is sized by rem, so its base size follows the strip's height instead of 2vh (2.4 px on a 120 px strip, text nobody can read)
   const banner = window.innerWidth / Math.max(1, window.innerHeight) >= 6;
   useEffect(() => {
     document.documentElement.style.fontSize = banner ? '8vh' : '';
   }, [banner]);
 
-  const horizontalBackground = useTemplateVal('bg_horizontal');
-  const verticalBackground = useTemplateVal('bg_vertical');
 
   const primaryColor = useTemplateVal('primary_color', 'white');
   const userFullNameColor = useTemplateVal('user_full_name_color', primaryColor);
@@ -41,16 +39,6 @@ function Content() {
   const showTwitterIcon = useTemplateBoolVal('show_twitter_icon', true);
   const twitterIconColor = useTemplateVal('twitter_icon_color', secondaryColor);
 
-  useEffect(() => {
-    if (horizontalBackground) {
-      document.body.style.backgroundImage = `url("${horizontalBackground}")`;
-      if (verticalBackground && isVertical) {
-        document.body.style.backgroundImage = `url("${verticalBackground}")`;
-      }
-    } else if (verticalBackground) {
-      document.body.style.backgroundImage = `url("${verticalBackground}")`;
-    }
-  }, [horizontalBackground, verticalBackground, isVertical]);
 
   useEffect(() => {
     document.querySelector('.App').style.opacity = 1;
@@ -91,6 +79,7 @@ function Content() {
 }
 
 function App() {
+  useBodyBackground();
   const { locale } = useConfig();
   const [lng] = (locale || 'en').split('_');
   const horizontalBackground = useTemplateVal('bg_horizontal');

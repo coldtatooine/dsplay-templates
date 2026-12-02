@@ -5,6 +5,7 @@ import {
 } from '@dsplay/react-template-utils';
 import Posts from '../posts';
 import i18n from '../../i18n';
+import useBodyBackground from '../../hooks/use-body-background';
 
 // fonts to preload
 // @font-face's must be defined in fonts.css or another in-use style file
@@ -27,27 +28,9 @@ function Content() {
     height,
   } = useConfig();
   const media = useMedia();
-  const horizontalBackground = useTemplateVal('bg_horizontal');
-  const verticalBackground = useTemplateVal('bg_vertical');
   const primaryColor = useTemplateVal('primary_color', 'white');
   const showInstagramIcon = useTemplateBoolVal('show_instagram_icon', true);
-  const isVertical = orientation === 'portrait';
 
-  useLayoutEffect(() => {
-    let bgImage = null;
-    if (horizontalBackground) {
-      bgImage = `url('${horizontalBackground}')`;
-      if (verticalBackground && isVertical) {
-        bgImage = `url('${verticalBackground}')`;
-      }
-    } else if (verticalBackground) {
-      bgImage = `url('${verticalBackground}')`;
-    }
-
-    if (bgImage) {
-      document.body.style.backgroundImage = bgImage;
-    }
-  }, [horizontalBackground, verticalBackground, isVertical]);
 
   useLayoutEffect(() => {
     document.querySelector('.App').style.opacity = 1;
@@ -90,6 +73,7 @@ function Content() {
 }
 
 function App() {
+  useBodyBackground();
   const { locale } = useConfig();
   const [lng] = (locale || 'en').split('_');
   const horizontalBackground = useTemplateVal('bg_horizontal');
