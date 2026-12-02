@@ -9,7 +9,7 @@ const LONG_TITLE_LENGTH = 28;
 function Slide() {
   const kicker = useTemplateVal('kicker', 'Welcome');
   const title = useTemplateVal('title', 'Your company here');
-  const subtitle = useTemplateVal('subtitle', 'Upload your media in DSPlay');
+  const subtitle = useTemplateVal('subtitle', 'Upload your media');
 
   return (
     <div className="slide">

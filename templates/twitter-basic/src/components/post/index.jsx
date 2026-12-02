@@ -1,6 +1,6 @@
 import { Fragment } from 'react';
 import Info from '../info';
-import { useTemplateVal } from '@dsplay/react-template-utils';
+import { useTemplateVal, FittedText } from '@dsplay/react-template-utils';
 
 function highlight(text = '', { hashtagColor, linkColor, mentionColor }) {
 
@@ -27,12 +27,27 @@ function PostContent({
     text,
     info,
     ratio,
+    banner,
 }) {
     const hashtagColor = useTemplateVal('hashtag_color', '#FFFF99');
     const linkColor = useTemplateVal('link_color', '#B9D0FF');
     const mentionColor = useTemplateVal('mention_color', '#FFFF99');
     const primaryColor = useTemplateVal('primary_color', 'white');
     const textColor = useTemplateVal('text_color', primaryColor);
+
+    if (banner) {
+        // the strip: the text takes the biggest size that holds in three lines (measured as drawn), never the size by length of the other formats
+        return (
+            <Fragment>
+                <div className="text-wrapper" key={id}>
+                    <FittedText as="div" className="post-text" text={text} max={0.8} min={0.45} lines={3} style={{ color: textColor }}>
+                        <span dangerouslySetInnerHTML={{ __html: highlight(text, { hashtagColor, linkColor, mentionColor }) }} />
+                    </FittedText>
+                </div>
+                <Info {...info} />
+            </Fragment>
+        );
+    }
 
     return (
         <Fragment>
@@ -64,10 +79,11 @@ function Post({
     text = '',
     media,
     id,
+    banner,
     ...info
 }) {
 
-    const withMedia = media && media.length > 0;
+    const withMedia = !banner && media && media.length > 0;
 
     const sizeMap = {
         '20': 3,
@@ -94,7 +110,7 @@ function Post({
             { withMedia && <PostMedia {...media[0]} className="portrait" /> }
             
             <div className="content">
-                <PostContent id={id} text={text} info={info} ratio={ratio} />
+                <PostContent id={id} text={text} info={info} ratio={ratio} banner={banner} />
             </div>
 
             { withMedia && <PostMedia {...media[0]} className="landscape" /> }

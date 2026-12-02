@@ -1,7 +1,7 @@
 import { useState, useEffect, useMemo } from 'react';
 import { I18nextProvider } from 'react-i18next';
 import {
-  useMedia, Loader, useScreenInfo, useConfig,
+  useMedia, Loader, useScreenInfo, useConfig, screen,
 } from '@dsplay/react-template-utils';
 import MainContainer from '../main';
 import SecondaryContainer from '../secondary';
@@ -24,11 +24,13 @@ function App() {
     i18n.changeLanguage(lng);
   }, [lng]);
 
-  // pagination
+  // pagination: the places a page takes follow what the screen can show of them; a strip shows them side by side
   const viewHeight = window.innerHeight;
-  let itemsPerPage = 4;
-
-  if (viewHeight <= 720) {
+  const viewWidth = window.innerWidth;
+  let itemsPerPage;
+  if (screenFormat === screen.H_BANNER) {
+    itemsPerPage = Math.max(2, Math.min(6, Math.floor(viewWidth / (viewHeight * 5))));
+  } else if (viewHeight <= 720) {
     itemsPerPage = 3;
   } else if (viewHeight <= 1080) {
     itemsPerPage = 5;

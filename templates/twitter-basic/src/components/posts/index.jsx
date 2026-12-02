@@ -29,13 +29,13 @@ class Posts extends Component {
     }
 
     render() {
-        const { posts } = this.props;
+        const { posts, banner } = this.props;
         const { index } = this.state;
 
         if (index === -1) return null;
 
         return (
-            <Post key={index} {...posts[index]} />
+            <Post key={index} banner={banner} {...posts[index]} />
         );
     }
 }

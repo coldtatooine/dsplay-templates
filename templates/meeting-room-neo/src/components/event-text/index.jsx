@@ -1,3 +1,4 @@
+import { FittedText } from '@dsplay/react-template-utils';
 import { box } from '../../util/layout';
 import { fitText } from '../../util/fit';
 import './style.sass';
@@ -28,14 +29,15 @@ const dateString = (date) => (date.kind === 'multi-day' ? `${date.parts[0]} ~~ $
 
 /**
  * Marker + name + date (and, for the wide and the V bar, the place as plain text and the chip), laid out in one block.
- * The name is fitted to the largest size that holds the lines the format allows.
+ * The name and the place are `FittedText`s: the biggest size, from `max` down to `min`, at which the text, measured as the browser draws it, holds in the lines the format allows.
+ * Only a text that does not fit even at `min` is cut.
  */
 function EventText({
   L, name, date, place, theme, ended, marker, children,
 }) {
   const { sizes } = L;
   const stacked = Boolean(date && date.stack) && L.vbar;
-  const [, , w, h] = L.block;
+  const [, , w] = L.block;
   const textW = sizes.textW - (marker ? MARKER_GAP + MARKER_W : 0);
 
   const dateFit = date && (stacked
@@ -43,15 +45,6 @@ function EventText({
     : fitText(dateString(date), {
       width: textW, height: sizes.date * LINE * 2, base: sizes.date, min: sizes.dateMin, maxLines: 2, bold: false,
     }));
-  const dateH = date ? dateFit.size * LINE * dateFit.lines + 1.2 : 0;
-  const placeFit = place && fitText(place, {
-    width: textW, height: sizes.place * LINE * sizes.placeLines, base: sizes.place, min: sizes.placeMin, maxLines: sizes.placeLines, bold: false,
-  });
-  const placeH = place ? placeFit.size * LINE * placeFit.lines + 1.2 : 0;
-  const extra = children ? sizes.chip * 4.4 : 0;
-  const nameFit = name && fitText(name, {
-    width: textW, height: h - dateH - placeH - extra - 1, base: sizes.name, min: sizes.nameMin, maxLines: sizes.nameLines,
-  });
 
   return (
     <div className={`event-block ${L.align}`} style={{ ...box(L.block), width: `${w}rem` }}>
@@ -59,12 +52,15 @@ function EventText({
         {marker && <div className="marker" style={{ width: `${MARKER_W}rem`, marginRight: `${MARKER_GAP}rem`, backgroundColor: theme.accentText }} />}
         <div className="event-col" style={{ width: `${textW}rem`, color: theme.text }}>
           {name && (
-            <div
+            <FittedText
+              as="div"
               className="event-name"
-              style={{ fontSize: `${nameFit.size}rem`, WebkitLineClamp: nameFit.lines, opacity: ended ? 0.7 : 1 }}
-            >
-              {name}
-            </div>
+              text={name}
+              max={sizes.name}
+              min={sizes.nameMin}
+              lines={sizes.nameLines}
+              style={{ opacity: ended ? 0.7 : 1 }}
+            />
           )}
           {date && (
             <div className="event-date" style={{ fontSize: `${dateFit.size}rem`, color: theme.muted, marginTop: name ? '1.2rem' : 0 }}>
@@ -73,9 +69,15 @@ function EventText({
           )}
           {children}
           {place && (
-            <div className="event-place" style={{ fontSize: `${placeFit.size}rem`, WebkitLineClamp: placeFit.lines, marginTop: '1.2rem' }}>
-              {place}
-            </div>
+            <FittedText
+              as="div"
+              className="event-place"
+              text={place}
+              max={sizes.place}
+              min={sizes.placeMin}
+              lines={sizes.placeLines}
+              style={{ marginTop: '1.2rem' }}
+            />
           )}
         </div>
       </div>

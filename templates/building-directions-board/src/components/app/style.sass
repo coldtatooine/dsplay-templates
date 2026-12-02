@@ -1,12 +1,26 @@
+// Every size below is a share of the screen (`vh`, or `vw` on a narrow one), never a pixel: the template plays in a whole screen, in a side column and in a strip.
 body, html
   margin: 0
   padding: 0
   height: 100%
+  overflow: hidden
   background-color: #f0f0f0
 
 .app-container
-  min-height: 100%
-  padding: 20px
   box-sizing: border-box
+  width: 100vw
+  height: 100vh
   display: flex
   flex-direction: column
+  padding: 2vh
+
+.app-container.portrait
+  padding: 2vw
+
+.app-container.h-banner
+  flex-direction: row
+  align-items: stretch
+  padding: 0 3vh
+
+.app-container.v-banner
+  padding: 1vw

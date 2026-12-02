@@ -177,7 +177,7 @@ const alertSlides = (data, ctx) => {
     const title = [text(a.event), place].filter(Boolean).join(' · ');
     return {
       kind: `alert sev-${a.severity}`, isAlert: true, isTitled: true, hasTag: true, hasFacts: facts.length > 0, icon: ALERT_PATH, tagText: `${ctx.t.alert} · ${text(a.event)}`, title,
-      text: [until && `${ctx.t.until} ${until}`, shorten(a.description, 160)].filter(Boolean).join('. '), facts, line: `⚠ ${title}${until ? ` · ${ctx.t.until} ${until}` : ''}`,
+      text: [until && `${ctx.t.until} ${until}`, shorten(a.description, 160)].filter(Boolean).join('. '), facts, line: `${title}${until ? ` · ${ctx.t.until} ${until}` : ''}`,
     };
   });
 };
