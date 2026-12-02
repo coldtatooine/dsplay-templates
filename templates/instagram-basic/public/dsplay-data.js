@@ -196,9 +196,7 @@ var dsplay_template = {
   text_color: '#fff',
   border_color: '#51a8b1',
   overlay: 'https://ui-avatars.com/api/?name=Daily+Grind&size=256&background=51a8b1&color=fff&bold=true&format=png',
-  overlay_position: 'bottom-left',
-  user_screen_name: 'Frank Castle',
-  profile_picture: 'https://i.pravatar.cc/300?img=13'
+  overlay_position: 'bottom-left'
 };
 
 var dsplay_config = {

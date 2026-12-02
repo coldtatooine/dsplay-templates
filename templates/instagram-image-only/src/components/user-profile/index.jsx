@@ -12,9 +12,10 @@ function UserProfile({
   const secondaryColor = useTemplateVal('secondary_color', '#FFFF99');
   const screenNameColor = useTemplateVal('user_screen_name_color', secondaryColor);
 
-  // Template values override the account's own Instagram name/picture; empty means "use Instagram".
-  const finalPic = useTemplateVal('profile_picture') || pic;
-  const finalName = useTemplateVal('user_screen_name') || name;
+  // The name and the picture are the account's own, as the service answers them: no template value overrides them (the old `profile_picture` and `user_screen_name`
+  // are not read any more; a media that still holds them is shown with the account's).
+  const finalPic = pic;
+  const finalName = name;
 
   return (
     <div className={`user-profile ${className}`}>
