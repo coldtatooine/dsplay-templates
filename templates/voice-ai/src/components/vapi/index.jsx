@@ -1,12 +1,14 @@
 import { useEffect, useState, useRef } from 'react';
-import { useTemplateVal } from '@dsplay/react-template-utils';
+import { useMedia, useTemplateVal } from '@dsplay/react-template-utils';
 import { useTranslation } from 'react-i18next';
 import './anim.sass';
 import logger from '../../utils/logger';
+import vapiConfig from '../../utils/vapi-config';
 
 function VapiAssistant() {
-  const assistant = useTemplateVal('assistant_id');
-  const apiKey = useTemplateVal('api_key');
+  // the media's own assistant and key; the template variables are what a media made before them kept
+  const media = useMedia();
+  const { assistant, apiKey } = vapiConfig(media, useTemplateVal('assistant_id'), useTemplateVal('api_key'));
   const { t } = useTranslation();
   const [amplitudes, setAmplitudes] = useState(new Array(100).fill(0));
   const [callError, setCallError] = useState(false);
