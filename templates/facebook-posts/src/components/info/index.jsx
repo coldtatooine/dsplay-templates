@@ -33,7 +33,7 @@ function Reaction({
 }
 
 function Info({
-  link = 'https://dsplay.tv',
+  link = '',
   created = new Date().toDateString(),
   className = '',
   reactions: {

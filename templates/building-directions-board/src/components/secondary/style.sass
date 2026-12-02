@@ -1,81 +1,108 @@
+// The sizes of a format: the texts, the icon (logo and arrow) and the gap, in vh or vw (vw on a narrow screen).
+@mixin sizes($name, $description, $place, $icon, $gap, $right)
+  .left-content
+    width: $icon
+    padding-right: $gap
+
+    img
+      max-width: $icon
+      max-height: $icon
+
+  .center-content
+    padding: 0 $gap
+
+  .right-content
+    width: $right
+
+    img
+      width: $icon
+      height: $icon
+
+  .name
+    font-size: $name
+
+  .description
+    font-size: $description
+
+  .place
+    font-size: $place
+
 .secondary-container
   display: flex
   flex-wrap: nowrap
   flex: 1
+  min-height: 0
+  align-items: center
   background-color: rgb(255, 255, 255)
-  height: auto
-  margin-bottom: 5px
+  margin-bottom: 1vh
   overflow: hidden
-  padding-top: 5px
+  padding: 0 2vh
 
   .left-content
-    flex: 1
-    width: 100%
-    text-align: left
-    padding-right: 15px
-    padding: 15px
+    flex: none
+    box-sizing: border-box
+    display: flex
     align-items: center
-    margin: auto
+    justify-content: center
 
     img
-      max-width: 120px
-      max-height: 120px
       display: block
+      object-fit: contain
 
   .center-content
-    width: 100%
+    flex: 1
+    min-width: 0
+    box-sizing: border-box
     text-align: left
-    padding-left: 30px
 
   .right-content
-    margin-top: 0px
+    flex: none
+    min-width: 0
+    box-sizing: border-box
+    display: flex
+    flex-direction: column
+    align-items: center
+    justify-content: center
     text-align: center
-    min-height: 100px
-
-    p
-      color: orange
-      position: relative
-      z-index: 1
 
     img
-      max-width: 120px
-      max-height: 120px
+      display: block
+      object-fit: contain
       transform-origin: center
-      transform: rotate(45deg)
       transition: transform 0.5s
 
   p
-    font-size: 27px
-    margin: 0 0 0 0
-    color: orange
+    margin: 0
     font-weight: bold
+    line-height: 1.1
+
+  .name, .place
+    color: orange
 
   .description
-    font-size: 45px
     color: rgb(22, 22, 22)
-    margin: 5px 0 0 0
-    padding-top: 10px
-    padding-bottom: 5px
+    margin-top: 0.4vh
 
-@media (max-width: 768px)
-  .secondary-container
-    p
-      font-size: 20px
-      margin: 0 0 0 0
-      color: orange
-      font-weight: bold
+// landscape and square: the unit is 1% of the height
+.landscape .secondary-container, .square .secondary-container
+  @include sizes(3.2vh, 5vh, 3.2vh, 11vh, 2vh, 26vh)
 
-    .description
-      font-size: 18px
-      color: rgb(22, 22, 22)
-      margin: 5px 0 0 0
+// portrait, in a whole screen or a column: the unit is 1% of the width
+.portrait .secondary-container, .v-banner .secondary-container
+  margin-bottom: 1vw
+  padding: 0 2vw
+  @include sizes(5.6vw, 7.6vw, 5vw, 14vw, 2vw, 26vw)
+
+// the horizontal strip: the places side by side, the unit is 1% of the strip's height
+.h-banner .secondary-container
+  margin: 0 1.5vh 0 0
+  padding: 0 2vh
+  @include sizes(24vh, 34vh, 24vh, 64vh, 2vh, auto)
 
   .right-content
-    img
-      max-width: 90px !important
-      max-height: 90px !important
+    flex-direction: row
+    width: auto
 
-  .left-content
-    img
-      max-width: 90px !important
-      max-height: 90px !important
+    .place
+      max-width: 24vw
+      margin-right: 2vh

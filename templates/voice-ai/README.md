@@ -23,8 +23,8 @@ A [React](https://reactjs.org/) [HTML-based template](https://developers.dsplay.
 
 | Key                    | Type   | Description                                                                                     |
 |------------------------|--------|---------------------------------------------------------------------------------------------------|
-| `assistant_id`         | string | The Vapi assistant ID to connect to.                                                             |
-| `api_key`              | string | The Vapi API key used to authenticate the widget.                                                |
+| `assistant_id`         | string | The Vapi assistant ID. Only a fallback: the media's own `assistant_id` field wins (the media form holds it). |
+| `api_key`              | string | The Vapi key that authenticates the widget. Only a fallback: the media's own `api_key` field wins (the media form holds it, encrypted). |
 | `gradiente_color_1`    | string | Primary color of the visualizer's gradient.                                                      |
 | `gradiente_color_2`    | string | Secondary color of the visualizer's gradient.                                                    |
 | `background_media`     | string | Background image shown behind the visualizer. Falls back to `background_image_url` when unset.  |

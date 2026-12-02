@@ -1,76 +1,20 @@
- 
- 
-import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import axios from 'axios';
-import {
-  useTemplateVal,
-  FitText,
-} from '@dsplay/react-template-utils';
+import { FitText } from '@dsplay/react-template-utils';
 import PieChartRoseCompass from '../piechartrosecompass';
+import currentHour from '../../util/current-hour';
 
-const WindData = () => {
+/** The wind of the hour it is now, from `media.result.wind` (`{ time, speedMs, directionDeg }`). */
+const WindData = ({ wind }) => {
   const { t } = useTranslation();
-  const [windData, setWindData] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
-  const stormGlassAPIKey = useTemplateVal('storm_glass_api_key');
-  const latitude = useTemplateVal('latitude');
-  const longitude = useTemplateVal('longitude');
+  const hourData = currentHour(wind);
+  const windData = hourData ? {
+    hours: [{
+      time: hourData.time,
+      windSpeed: hourData.speedMs === null ? null : { noaa: hourData.speedMs },
+      windDirection: hourData.directionDeg === null ? null : { noaa: hourData.directionDeg },
+    }],
+  } : null;
 
-  useEffect(() => {
-    const fetchWindData = async () => {
-      const lat = latitude;
-      const lng = longitude;
-      const apiKey = stormGlassAPIKey;
-      const windStorageKey = 'windData';
-      const storageTimestampKey = 'windDataTimestamp';
-
-      const storedWindData = localStorage.getItem(windStorageKey);
-      const storedTimestamp = localStorage.getItem(storageTimestampKey);
-      const currentTime = new Date().getTime();
-      const params = ['windSpeed', 'windDirection'];
-
-      if (storedWindData && storedTimestamp) {
-        const lastUpdateTime = new Date(parseInt(storedTimestamp, 10)).getTime();
-
-        // Check if the stored data is less than 24 hours old
-        if (currentTime - lastUpdateTime < 2 * 60 * 60 * 1000) {
-          const windData = JSON.parse(storedWindData);
-          setWindData(windData);
-          setLoading(false);
-          return;
-        }
-      }
-
-      try {
-        const windEndpoint = `https://api.stormglass.io/v2/weather/point?lat=${lat}&lng=${lng}&params=${params}&start=${currentTime}&end=${currentTime}`;
-
-        const response = await axios.get(windEndpoint, {
-          headers: {
-            Authorization: apiKey,
-          },
-        });
-
-        const { data: windData } = response;
-
-        localStorage.setItem(windStorageKey, JSON.stringify(windData));
-        localStorage.setItem(storageTimestampKey, new Date().getTime().toString());
-
-        setWindData(windData);
-        setLoading(false);
-      } catch (err) {
-        console.error('Error fetching data:', err);
-        setError(err);
-        setLoading(false);
-      }
-    };
-
-    fetchWindData();
-  }, [latitude, longitude, stormGlassAPIKey]);
-
-  if (loading) return <div>{t('Loading...')}</div>;
-  if (error) return <div>{t('Error fetching data')}</div>;
   return (
     <div className="flex flex-col items-center">
       {windData && (

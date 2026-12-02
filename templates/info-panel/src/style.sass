@@ -1507,6 +1507,10 @@ body
 // the thin strip too: what follows a widget, and the divider the style draws after it, never touch (the strip's list has no wrapper with a margin of its own)
 .fmt-slim.flat > * + *
   margin-left: 1em
+// the background is not a widget: in the neo styles a <style> comes before it, so it is "what follows" and would be pushed away from the edge, leaving a hole in the corner
+.fmt-band.flat > .bg,
+.fmt-slim.flat > .bg
+  margin-left: 0
 
 // the weather alert (the service's severity, CAP scale): the tag and the tile take the severity's color in every style, so a screen from afar reads yellow, orange or red
 .ip .ri.sev-moderate .tag

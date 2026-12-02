@@ -25,6 +25,11 @@ function Content() {
   }, [ready]);
 
   const { orientation, width, height } = useConfig();
+  // a strip (1920x120): everything is sized by rem, so its base size follows the strip's height instead of 2vh (2.4 px on a 120 px strip, text nobody can read)
+  const banner = window.innerWidth / Math.max(1, window.innerHeight) >= 6;
+  useEffect(() => {
+    document.documentElement.style.fontSize = banner ? '8vh' : '';
+  }, [banner]);
 
 
   const primaryColor = useTemplateVal('primary_color', 'white');
@@ -64,11 +69,11 @@ function Content() {
   const pageDuration = Math.floor((duration - 500) / Math.max(1, selectedPosts.length));
 
   return (
-    <div className="App">
+    <div className={`App${banner ? ' banner' : ''}`}>
       <div id="logo"><i className="flaticon-twitter"></i></div>
       <div className="debug">{orientation}({width}x{height})</div>
       <UserProfile {...user} />
-      <Posts posts={selectedPosts} pageDuration={pageDuration} />
+      <Posts posts={selectedPosts} pageDuration={pageDuration} banner={banner} />
     </div>
   );
 }

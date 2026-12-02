@@ -319,3 +319,57 @@ body
   z-index: 1000
   display: none
 
+
+// The strip (1920x120): one row, the user at the left, the post in the middle, the date and the QR at the right. The base size (rem) is set in app/index.jsx.
+.App.banner
+  display: flex
+  flex-direction: row
+  align-items: center
+
+  #logo
+    display: none
+
+  .user-profile
+    flex: none
+    width: 46rem
+    height: 100%
+
+  .post
+    flex: 1
+    min-width: 0
+    height: 100%
+    display: flex
+    align-items: center
+
+  .content
+    flex: 1
+    width: auto
+    min-width: 0
+    height: auto
+    display: flex
+    align-items: center
+
+  .text-wrapper
+    flex: 1
+    min-width: 0
+    height: auto
+    padding: 0 2rem
+    font-size: 34vh
+    text-align: left
+
+  .info-container
+    position: relative
+    flex: none
+    height: auto
+    width: auto
+    margin: 0
+
+  .info-box
+    position: relative
+    bottom: auto
+    width: auto
+
+  // the QR is drawn with a size in pixels from the smaller side of the screen (20 px on a strip): the strip sizes it by its height
+  .qrcode-container svg
+    width: 9rem !important
+    height: 9rem !important

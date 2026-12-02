@@ -27,16 +27,12 @@ function renderWith(values) {
 describe('UserProfile', () => {
   afterEach(cleanup);
 
-  it("shows the account's Instagram name and picture when no override is set", () => {
+  it("shows the account's Instagram name and picture", () => {
     expect(renderWith({})).toEqual({ name: 'Instagram Name', pic: 'url("https://cdn.example/ig.jpg")' });
   });
 
-  it('uses the template values as overrides when filled in', () => {
+  it('ignores the old template values (a media made before may still hold them): the account\'s name and picture always show', () => {
     expect(renderWith({ user_screen_name: 'Custom Name', profile_picture: 'https://cdn.example/custom.png' }))
-      .toEqual({ name: 'Custom Name', pic: 'url("https://cdn.example/custom.png")' });
-  });
-
-  it('overrides only the field that was filled in', () => {
-    expect(renderWith({ user_screen_name: 'Custom Name' })).toEqual({ name: 'Custom Name', pic: 'url("https://cdn.example/ig.jpg")' });
+      .toEqual({ name: 'Instagram Name', pic: 'url("https://cdn.example/ig.jpg")' });
   });
 });

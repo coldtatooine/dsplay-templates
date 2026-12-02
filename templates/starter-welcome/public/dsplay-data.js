@@ -20,6 +20,6 @@ var dsplay_template = {
   logo: '',
   kicker: 'Welcome',
   title: 'Your company here',
-  subtitle: 'Upload your media in DSPlay',
+  subtitle: 'Upload your media',
   locale: 'en-US',
 };

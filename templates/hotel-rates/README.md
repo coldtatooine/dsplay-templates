@@ -12,28 +12,26 @@ A [React](https://reactjs.org/) [HTML-based template](https://developers.dsplay.
 |-----------|--------|
 | ![Landscape](docs/screenshots/landscape.png) | ![Square](docs/screenshots/square.png) |
 
+## Data
+
+The rooms (up to five, with price and a highlighted amenity), the counter title, the city, the exchange card and the local weather are **the media's own** and reach the template as `media.result`, the `hotel-rates/1` answer of the DSPLAY player gateway: the template fetches nothing. A rate on the exchange card is the day's quote unless the user typed their own value; the weather is the current temperature at the media's place (the card shows the city only when there is none). The card is left out when the media has no exchange card, and an image card takes its place (the same for the weather).
+
+Only players that speak the gateway protocol can play it: old Android builds do not receive this media.
+
 ## Template variables
 
-| Key                        | Type   | Description                                                                                     |
-|-----------------------------|--------|---------------------------------------------------------------------------------------------------|
-| `logo`                      | string | Hotel logo, shown in a circular badge and preloaded before the intro dismisses.                  |
-| `background_color`          | string | Background color behind the whole layout.                                                        |
-| `image_01`, `image_02`, `image_03` | string | Photos shown in the three image cards.                                                    |
-| `primary_card_color` / `primary_card_font_color`     | string | Background/text color for the primary-styled cards.                          |
-| `secondary_card_color` / `secondary_card_font_color` | string | Background/text color for the secondary-styled cards.                        |
-| `counter_title`             | string | Title shown below the hotel logo.                                                                 |
-| `arrow_direction`           | string | Direction of the arrow icon shown under `counter_title` — `up` / `down` / `left` / `right`.      |
-| `room_01`..`room_05`        | string | Room name, e.g. "Master Room".                                                                    |
-| `room_01_price`..`room_05_price` | string | Room price, e.g. "R$ 650,00".                                                              |
-| `room_01_desc`..`room_05_desc`  | string | Room's highlighted amenity, e.g. "Wi-fi".                                                    |
-| `exchange_card_title`       | string | Title of the currency exchange card.                                                              |
-| `exchange_rate_usd`         | string | Displayed USD exchange rate value.                                                                |
-| `exchange_rate_eur`         | string | Displayed EUR exchange rate value.                                                                |
-| `city`                      | string | City name shown above the weather widget.                                                        |
-| `latitude`, `longitude`     | string | Coordinates used to fetch the local weather. The weather widget is hidden entirely if either is unset. |
+| Key                        | Type   | Description                                                                     |
+|-----------------------------|--------|-----------------------------------------------------------------------------------|
+| `logo`                      | string | Hotel logo, shown in a circular badge and preloaded before the intro dismisses. Optional. |
+| `background_color`          | string | Background color behind the whole layout.                                        |
+| `image_01`..`image_10`      | string | The media's photos (files), shown in the image cards; with more than three the cards walk through them every 8 seconds. Empty slots are skipped. |
+| `primary_card_color` / `primary_card_font_color`     | string | Background/text color for the primary-styled cards.   |
+| `secondary_card_color` / `secondary_card_font_color` | string | Background/text color for the secondary-styled cards. |
+| `arrow_direction`           | string | Direction of the arrow icon shown under the counter title: `up` / `down` / `left` / `right`. |
 
-> Remember to also register these as Template Vars (same name and type) when configuring this template in the DSPLAY CMS.
-> New variable names should use `snake_case` (e.g. `background_color`, not `backgroundColor`) — the DSPLAY CMS Manager auto-generates each variable's label from its key, and snake_case reads more naturally there.
+> Remember to also register these as Template Vars (same name and type) when configuring this template in the DSPLAY CMS (`image_04`..`image_10` are new).
+
+> New variable names should use `snake_case` (e.g. `background_color`, not `backgroundColor`).
 
 ## Local development
 

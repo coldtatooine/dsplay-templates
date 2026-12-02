@@ -21,12 +21,12 @@ src/
   components/
     app/                      <-- top-level component (loader in reveal mode, fonts, i18n)
     main/                     <-- grid layout: title + tidechart + solardata + osmap + winddata
-    tidechart/                <-- fetches tide extremes from Storm Glass, renders a recharts AreaChart
-    solardata/                <-- fetches UV index from Storm Glass, renders piechartuvgauge per hour
-    winddata/                 <-- fetches wind speed/direction from Storm Glass, renders piechartrosecompass per hour
+    tidechart/                <-- renders `media.result.tides` as a recharts AreaChart
+    solardata/                <-- renders the current hour of `media.result.uv` with piechartuvgauge
+    winddata/                 <-- renders the current hour of `media.result.wind` with piechartrosecompass
     piechartuvgauge/          <-- recharts gauge (half pie + needle) for UV index
     piechartrosecompass/      <-- recharts gauge (full pie + needle) for wind direction
-    osmap/                    <-- react-leaflet map centered on the configured coordinate
+    osmap/                    <-- react-leaflet map centered on `media.result.place`
 scripts/
   pack.mjs                   <-- zips the Vite build output into template.zip (Windows/macOS/Linux)
 ```
@@ -65,10 +65,10 @@ Skip a numbered section entirely rather than including it empty.
 ## Runtime model
 
 - `public/dsplay-data.js` defines `dsplay_config`/`dsplay_media`/`dsplay_template` mock globals used only in **development**. `scripts/pack.mjs` blanks its content in the production build — the DSPLAY Android app injects the real `window.DSPLAY.getData()` before any script runs.
-- [`@dsplay/react-template-utils`](https://github.com/dsplay/dsplay-templates/tree/main/packages/react-template-utils) exposes `useTemplateVal` (used for `latitude`/`longitude`/`storm_glass_api_key`).
+- [`@dsplay/react-template-utils`](https://github.com/dsplay/dsplay-templates/tree/main/packages/react-template-utils) exposes `useTemplateVal` (`useMedia` gives `result`).
 - **Always read template data through `@dsplay/react-template-utils`'s hooks (`useTemplateVal`/`useTemplateBoolVal`/`useTemplateIntVal`/`useTemplateFloatVal`/`useTemplate()`/`useMedia()`/`useConfig()`), called inside the function component that uses the value — never call [`@dsplay/template-utils`](https://github.com/dsplay/dsplay-templates/tree/main/packages/template-utils)'s vanilla `tval`/`tbval`/`tival`/`tfval`/`config`/`media`/`template` directly, and never read them at module scope as a one-time constant. `@dsplay/template-utils` should not appear as a direct dependency in this template's `package.json` (it's still pulled in transitively via `@dsplay/react-template-utils`).
 - **New `dsplay_template` variable keys should use `snake_case`** (e.g. `background_color`, not `backgroundColor`) — the DSPLAY CMS Manager auto-generates each variable's on-screen label from its key name, and snake_case reads more naturally there. This only applies to variables added from now on — never rename this template's existing keys just to match, since they're already registered/in use in production CMS configurations.
-- `tidechart`, `solardata`, and `winddata` each independently call the Storm Glass API on mount and cache the response in `localStorage` for a couple of hours — this duplication predates this migration and was left alone; only structure/naming/dependency hygiene and i18n were touched, not runtime/fetch behavior.
+- The template fetches nothing and has no variables: `main` reads `media.result` (the `tide/1` answer of the player gateway) and hands each card its part. Stormglass is called by the gateway with DSPLAY's own key.
 - `src/components/osmap/index.jsx` renders a `react-leaflet` map; Leaflet's own CSS/JS are loaded via `<link>`/`<script>` tags in `index.html` from a CDN (unpkg) rather than an npm import, to avoid any risk of regressing marker-icon asset resolution under Vite's bundler — this predates the migration and was kept as-is.
 
 ## Template variable manifest

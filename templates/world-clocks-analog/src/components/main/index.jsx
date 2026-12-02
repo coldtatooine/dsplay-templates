@@ -12,7 +12,7 @@ import {
 import City from '../city';
 import './style.sass';
 import clockOffset from '../../utils/clock-offset';
-import { LOCAL_CITY } from '../../utils/constants';
+import { BANNER_MARGIN_VW, LOCAL_CITY } from '../../utils/constants';
 import gridLayout from '../../utils/grid-layout';
 import usableImage from '../../utils/usable-image';
 
@@ -39,8 +39,10 @@ function Main() {
   const shownCities = cities.slice(0, maxCities);
   // every city (and the brand) takes one equal cell; the grid fits their number to the shape of the screen
   const layout = gridLayout(shownCities.length + (brandImage ? 1 : 0), w, h);
+  // the horizontal banner keeps a margin on both sides, so the first and the last clock never touch the edge of the screen: the cells share what is left
+  const banner = screenFormat === screen.H_BANNER;
   const cellStyle = {
-    width: `${layout.cellWidthPercent}vw`,
+    width: banner ? `calc((100vw - ${BANNER_MARGIN_VW * 2}vw) * ${layout.cellWidthPercent / 100})` : `${layout.cellWidthPercent}vw`,
     height: `${layout.cellHeightPercent}vh`,
   };
   const clockStyle = { width: `${layout.clockPercent}%` };
@@ -62,7 +64,7 @@ function Main() {
       className={`main ${useTemplateVal('theme')}`}
       style={background ? { backgroundImage: `url(${background})` } : undefined}
     >
-      <div className="ds-container">
+      <div className="ds-container" style={banner ? { boxSizing: 'border-box', padding: `0 ${BANNER_MARGIN_VW}vw` } : undefined}>
         {
           brandImage
           && (
@@ -85,7 +87,7 @@ function Main() {
               clockStyle={clockStyle}
               cityStyle={cityStyle}
               dateStyle={dateStyle}
-              side={screenFormat === screen.H_BANNER}
+              side={banner}
               clockClassName={city.name === LOCAL_CITY ? 'local-timezone' : ''}
               name={city.name === LOCAL_CITY ? t('Local Time') : city.name}
             />
