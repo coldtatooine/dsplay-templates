@@ -10,6 +10,7 @@ import {
 } from '@dsplay/react-template-utils';
 import './style.sass';
 import ImageCard from '../imagecard';
+import { useColor } from '../../utils/colors';
 import WeatherCard from '../weathercard';
 import DirectionArrows from '../directionarrows';
 import {
@@ -43,10 +44,10 @@ function Main() {
   const data = result || {};
   const template = useTemplate();
   const hotelLogo = useTemplateVal('logo');
-  const primaryCardColor = useTemplateVal('primary_card_color');
-  const primaryCardFontColor = useTemplateVal('primary_card_font_color');
-  const secondaryCardColor = useTemplateVal('secondary_card_color');
-  const secondaryCardFontColor = useTemplateVal('secondary_card_font_color');
+  const primaryCardColor = useColor('primary_card_color');
+  const primaryCardFontColor = useColor('primary_card_font_color');
+  const secondaryCardColor = useColor('secondary_card_color');
+  const secondaryCardFontColor = useColor('secondary_card_font_color');
   const arrowDirection = useTemplateVal('arrow_direction');
 
   const rooms = roomsOf(data);

@@ -4,13 +4,11 @@ import {
   FaAngleRight,
   FaAngleUp,
 } from 'react-icons/fa';
-import {
-  useTemplateVal,
-} from '@dsplay/react-template-utils';
+import { useColor } from '../../utils/colors';
 import './style.sass';
 
 function DirectionArrows({ number }) {
-  const primaryCardFontColor = useTemplateVal('primary_card_font_color');
+  const primaryCardFontColor = useColor('primary_card_font_color');
 
   const renderIcon = () => {
     switch (number) {
