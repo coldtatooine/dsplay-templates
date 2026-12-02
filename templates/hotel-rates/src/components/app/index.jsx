@@ -4,6 +4,7 @@ import {
   Loader, useScreenInfo, useTemplateVal, useConfig,
 } from '@dsplay/react-template-utils';
 import Main from '../main';
+import { useColor } from '../../utils/colors';
 import i18n from '../../i18n';
 import './style.sass';
 
@@ -15,7 +16,7 @@ const tasks = [
 function App() {
   const { screenFormat } = useScreenInfo();
   const logo = useTemplateVal('logo');
-  const bgColor = useTemplateVal('background_color');
+  const bgColor = useColor('background_color');
   const { locale } = useConfig();
 
   // images to preload
